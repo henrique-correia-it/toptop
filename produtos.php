@@ -469,8 +469,8 @@ include 'templates/header.php';
                 </div>
                 
                 <?php if (!empty($categorias)): ?>
-                    <div class="filtro-grupo aberto">
-                        <button type="button" class="filtro-titulo" aria-expanded="true">Categoria <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="filtro-grupo">
+                        <button type="button" class="filtro-titulo" aria-expanded="false">Categoria <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         <div class="filtro-conteudo">
                             <div class="filtro-conteudo-inner">
                                 <ul class="lista-filtros">
@@ -488,11 +488,9 @@ include 'templates/header.php';
                     </div>
                 <?php endif; ?>
 
-                <?php foreach ($filtros_disponiveis as $nome_grupo => $valores):
-                    $grupoTemAtivo = !empty($atributos_selecionados[$nome_grupo]);
-                ?>
-                    <div class="filtro-grupo<?php echo $grupoTemAtivo ? ' aberto' : ''; ?>">
-                        <button type="button" class="filtro-titulo" aria-expanded="<?php echo $grupoTemAtivo ? 'true' : 'false'; ?>"><?php echo htmlspecialchars($nome_grupo); ?> <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <?php foreach ($filtros_disponiveis as $nome_grupo => $valores): ?>
+                    <div class="filtro-grupo">
+                        <button type="button" class="filtro-titulo" aria-expanded="false"><?php echo htmlspecialchars($nome_grupo); ?> <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         <div class="filtro-conteudo">
                             <div class="filtro-conteudo-inner">
                                 <ul class="lista-filtros">

@@ -1,7 +1,6 @@
 /* Estilos exclusivos da página de produtos e filtros. */
 .pagina-produtos {
     --p-accent: var(--cor-accent);
-    --p-accent-soft: var(--cor-accent-soft);
     --p-ink: var(--tema-ink);
     --p-display: var(--font-serif);
 }
@@ -179,7 +178,7 @@
 }
 
 .filtro-titulo:hover {
-    color: var(--cor-accent);
+    color: var(--cor-preto);
 }
 
 .filtro-titulo svg {
@@ -258,7 +257,7 @@
 }
 
 .filtro-checkbox input[type="checkbox"]:focus-visible + .custom-checkbox {
-    outline: 2px solid var(--cor-accent);
+    outline: 2px solid var(--cor-preto-suave);
     outline-offset: 2px;
 }
 
