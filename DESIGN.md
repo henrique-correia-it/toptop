@@ -148,8 +148,8 @@ Every UI element on the site MUST be composed from these **16 minimal composable
 
 ### 1. Button (`ui_button` / `.ui-btn`, `ui_select_mode_button`)
 - **Geometry:** Controlled centrally via `--button-radius: var(--radius-btn, 14px)` in `public/css/base/_variables.css` + `public/css/theme.css`. Legacy `_buttons.css`, `_admin-buttons.css`, and `_button-system.css` were removed.
-- **Variants:** `default` (white surface, subtle border), `primary` (`--cor-cta-bg` / `--cor-cta-hover` / `--cor-cta-texto`), `danger` (soft red), `ghost` (transparent), `active` (indigo active filter/mode).
-- **Options:** `size` (`sm`, `md`), `full`, `plus` (rotating `+`), `icon`, `html`, `href`, `target`, `type`, `name`, `value`, `disabled`, `onclick`, `style`, `attrs`.
+- **Variants:** `default` (white surface, subtle border), `primary` (`--cor-cta-bg` / `--cor-cta-hover` / `--cor-cta-texto`), `inverse` (light surface for dark/photo hero CTAs with `--cor-accent` hover), `danger` (soft red), `ghost` (transparent), `active` (indigo active filter/mode).
+- **Options:** `size` (`sm`, `md`, `lg`), `full`, `plus` (rotating `+`), `arrow` (sliding `→` indicator), `icon`, `html`, `href`, `target`, `type`, `name`, `value`, `disabled`, `onclick`, `style`, `attrs`.
 - `ui_select_mode_button($opts)`: Canonical `#btn-sel-mode` multi-select toggle button used across admin/dev table toolbars.
 
 ### 2. Icon & Close Buttons (`ui_icon_button`, `ui_close_button`)

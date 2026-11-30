@@ -66,9 +66,14 @@ if (!function_exists('ui_button')) {
             }
             if ($size === 'sm') {
                 $classes[] = 'ui-btn--sm';
+            } elseif ($size === 'lg') {
+                $classes[] = 'ui-btn--lg';
             }
             if (!empty($opts['plus'])) {
                 $classes[] = 'ui-btn--plus';
+            }
+            if (!empty($opts['arrow'])) {
+                $classes[] = 'ui-btn--arrow';
             }
         }
         if (!empty($opts['full'])) {

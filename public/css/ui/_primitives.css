@@ -25,7 +25,7 @@
     text-transform: none;
     letter-spacing: 0;
     cursor: pointer;
-    transition: var(--button-transition);
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     -webkit-appearance: none;
     appearance: none;
     white-space: nowrap;
@@ -36,11 +36,11 @@
     border-color: var(--button-hover-border);
     color: var(--button-hover-color);
     box-shadow: var(--button-hover-shadow);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 .ui-btn:active:not(:disabled) {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.985);
 }
 
 .ui-btn:focus-visible {
@@ -66,6 +66,14 @@
     font-size: var(--text-xs);
 }
 
+.ui-btn--lg {
+    padding: 13px 26px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    gap: 10px;
+    letter-spacing: 0.01em;
+}
+
 .ui-btn--full {
     width: 100%;
 }
@@ -84,6 +92,21 @@
     background: var(--cor-cta-hover);
     border-color: var(--cor-cta-hover);
     color: var(--cor-cta-texto);
+    box-shadow: 0 10px 24px -10px rgba(17, 17, 17, 0.45);
+}
+
+.ui-btn--inverse {
+    background: var(--cor-branco);
+    border-color: var(--cor-branco);
+    color: var(--cor-texto);
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.45);
+}
+
+.ui-btn--inverse:hover:not(:disabled) {
+    background: var(--cor-accent);
+    border-color: var(--cor-accent);
+    color: var(--cor-branco);
+    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.5);
 }
 
 .ui-btn--danger {
@@ -159,6 +182,27 @@
 .ui-btn--plus:hover::before,
 .ui-btn--plus:hover svg {
     transform: rotate(90deg);
+}
+
+.ui-btn--arrow::after {
+    content: "\2192";
+    display: inline-block;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-btn--arrow:hover:not(:disabled)::after {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-btn,
+    .ui-btn:hover:not(:disabled),
+    .ui-btn:active:not(:disabled),
+    .ui-btn--arrow::after,
+    .ui-btn--arrow:hover:not(:disabled)::after {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* ── 2. CARD (.ui-card) ── */

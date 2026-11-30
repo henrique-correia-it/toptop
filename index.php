@@ -206,7 +206,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
         <div class="hero-content">
             <h1 class="<?php echo $homeEditClass; ?>" data-chave="home_hero_title"><?php echo htmlspecialchars(getLojaConfig('home_hero_title', 'O Teu Estilo Começa Aqui')); ?></h1>
             <p class="<?php echo $homeEditClass; ?>" data-chave="home_hero_subtitle"><?php echo htmlspecialchars(getLojaConfig('home_hero_subtitle', 'Descubra peças exclusivas para um look inconfundível. Alta qualidade, design moderno e conforto em cada detalhe.')); ?></p>
-            <?php echo ui_button(getLojaConfig('home_hero_btn', 'Ver Nova Coleção'), ['href' => '/produtos', 'class' => 'button-hero']); ?>
+            <?php echo ui_button(getLojaConfig('home_hero_btn', 'Ver Nova Coleção'), ['href' => '/produtos', 'variant' => 'inverse', 'size' => 'lg', 'arrow' => true, 'class' => 'hero-cta']); ?>
         </div>
         <div class="hero-scroll" aria-hidden="true">
             <span class="hero-scroll-line"></span>
@@ -339,7 +339,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
             endforeach; ?>
         </div>
         <div class="btn-ver-mais-container" data-reveal>
-            <?php echo ui_button('Ver Todos os Produtos', ['href' => '/produtos', 'variant' => 'primary']); ?>
+            <?php echo ui_button('Ver Todos os Produtos', ['href' => '/produtos', 'variant' => 'primary', 'size' => 'lg', 'arrow' => true]); ?>
         </div>
     </section>
     <?php endif; ?>
