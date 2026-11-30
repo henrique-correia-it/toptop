@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const SEARCH_HISTORY_KEY = "toptop_search_history";
+  const SEARCH_HISTORY_KEY = `${(window.LOJA_BRAND && window.LOJA_BRAND.slug) || "toptop"}_search_history`;
   const MAX_HISTORY_ITEMS = 6;
 
   const searchBtnMobile = document.getElementById("search-btn-mobile");

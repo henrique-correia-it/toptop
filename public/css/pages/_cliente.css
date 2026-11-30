@@ -1161,7 +1161,7 @@ main.cliente-area-page {
     padding: 8px 16px;
 }
 
-/* BotÃµes .btn-edit-single e .btn-del-single herdam diretamente de components/_admin-buttons.css (DRY) */
+/* Botões .btn-edit-single e .btn-del-single herdam diretamente de ui/_primitives.css (DRY) */
 
 @media (max-width: 480px) {
     .cliente-address-list {

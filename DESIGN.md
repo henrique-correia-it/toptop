@@ -1,6 +1,6 @@
 ---
 name: TopTop Design System
-version: 1.0.0
+version: 2.0.0
 brand: TopTop Clothing Store (toptop.pt)
 aesthetic: Warm Minimalist Editorial Boutique
 stack: PHP 8 + Vanilla JS + Modular CSS (no framework)
@@ -24,29 +24,37 @@ tokens:
     sm: "4px"
     md: "10px"
     lg: "16px"
+    btn: "14px"
+    card: "16px"
+    input: "10px"
     pill: "999px"
   spacing_base: "4px"
 components_library:
   php: "includes/ui/ui.php"
   css: "public/css/ui/_primitives.css"
   tokens_css: "public/css/base/_variables.css"
+  theme_css: "public/css/theme.css"
+  brand_config: "config/brand.php"
 ---
 
 # DESIGN.md — TopTop Design System
 
 ## Overview
 
-TopTop (`toptop.pt`) is a Portuguese fashion e-commerce boutique built on **Warm Minimalism meets Tactile Clarity**.
-The storefront pairs a warm, editorial canvas (`#FAF8F4` by default, configurable by the store admin via `--cor-fundo-pagina`) with crisp elevated white surfaces (`#FFFFFF`), high-contrast ink typography (`#1C1C1C`), and refined pill-shaped interactive controls.
-The backoffice (`/admin`, `/dev`) shares the exact same design tokens and component primitives, keeping cognitive load low and making the entire codebase predictable for both humans and AI coding agents.
+TopTop (`toptop.pt`) is a Portuguese fashion e-commerce boutique built on a **white-label storefront + neutral backoffice architecture**.
+The storefront uses brand tokens from `public/css/theme.css` (warm editorial canvas `#FAF8F4` by default, typography, accent, and `--radius-btn` at `14px`, with runtime DB overrides from the admin) paired with crisp elevated white surfaces (`#FFFFFF`) and high-contrast ink typography (`#1C1C1C`).
+The backoffice (`/admin`, `/dev`) applies `body.is-backoffice` in `public/css/theme.css` for a fixed neutral slate palette while sharing the exact same `.ui-*` component primitives from `includes/ui/ui.php` and `public/css/ui/_primitives.css`, keeping the codebase minimal, white-label ready, and predictable for humans and AI coding agents.
 
 ---
 
 ## Colors
 
-All colors MUST come from CSS custom properties defined in `public/css/base/_variables.css`. Never hardcode hex values in component or page stylesheets.
+All colors MUST come from CSS custom properties arranged in a **3-layer token model**. Never hardcode hex values or font names in component or page stylesheets:
+1. **`public/css/base/_variables.css`**: Neutral slate scale, semantic state/alert/badge/icon/social tokens, spacing/typography/z-index scales, and `--button-*` tokens.
+2. **`public/css/theme.css`**: White-label brand canvas, accent, CTA button, typography, and radius defaults (`:root`), plus the fixed neutral `body.is-backoffice` override for `/admin` and `/dev`.
+3. **Runtime DB Overrides (`templates/header.php`)**: Admin-configured overrides from `header_config`, `footer_config`, and `loja_configuracoes` injected inline after the bundled stylesheet.
 
-### Dynamic Theme Tokens (Injected by `templates/header.php`)
+### Brand & Dynamic Theme Tokens (`public/css/theme.css` + `templates/header.php`)
 | Token | Default | Role |
 |---|---|---|
 | `--cor-fundo-pagina` | `#FAF8F4` | Global page canvas (admin-configurable) |
@@ -56,6 +64,9 @@ All colors MUST come from CSS custom properties defined in `public/css/base/_var
 | `--cor-accent-soft` | `#C9A989` | Soft accent for subtle highlights and hover tints |
 | `--cor-superficie-cartao` | `#FFFFFF` | Elevated card surface (always crisp and legible) |
 | `--cor-borda-cartao` | `rgba(28,28,28,0.16)` | Subtle hairline border on elevated surfaces |
+| `--cor-cta-bg` | `var(--cor-preto-suave)` | Primary `.ui-btn-primary` background color |
+| `--cor-cta-hover` | `var(--cor-cinza-escuro)` | Primary `.ui-btn-primary` hover background color |
+| `--cor-cta-texto` | `var(--cor-branco)` | Primary `.ui-btn-primary` label/icon color |
 
 ### Neutral & Semantic Scale (`base/_variables.css`)
 | Role | Token | Value | Usage |
@@ -122,9 +133,12 @@ Depth is expressed through **tonal surface contrast + soft hairline borders** ra
 | Token | Value | Usage |
 |---|---|---|
 | `--radius-sm` | `4px` | Micro indicators, small tags |
-| `--radius-md` | `10px` | Inputs, selects, textareas, icon action buttons |
-| `--radius-lg` | `16px` | Cards, panels, modals, product image containers |
-| `--radius-pill` | `999px` | All text buttons (`.ui-btn`), badges (`.ui-badge`), toggles (`.switch-premium`) |
+| `--radius-md` | `10px` | Default input/select/textarea/icon-button corner scale |
+| `--radius-lg` | `16px` | Default card/panel/modal/product container scale |
+| `--radius-btn` | `14px` (`theme.css`) | Canonical button radius (`--button-radius: var(--radius-btn, 14px)`) |
+| `--radius-card` | `16px` (`theme.css`) | White-label card radius override |
+| `--radius-input` | `10px` (`theme.css`) | White-label input radius override |
+| `--radius-pill` | `999px` | Badges (`.ui-badge`), pills, search inputs, and switches (`.switch-premium`) |
 
 ---
 
@@ -133,7 +147,8 @@ Depth is expressed through **tonal surface contrast + soft hairline borders** ra
 Every UI element on the site MUST be composed from these **16 minimal composable primitives (31 component functions)** defined in `includes/ui/ui.php` and styled in `public/css/ui/_primitives.css`.
 
 ### 1. Button (`ui_button` / `.ui-btn`, `ui_select_mode_button`)
-- **Variants:** `default` (white pill, subtle border), `primary` (solid dark ink `#111111`), `danger` (soft red), `ghost` (transparent), `active` (indigo active filter/mode).
+- **Geometry:** Controlled centrally via `--button-radius: var(--radius-btn, 14px)` in `public/css/base/_variables.css` + `public/css/theme.css`. Legacy `_buttons.css`, `_admin-buttons.css`, and `_button-system.css` were removed.
+- **Variants:** `default` (white surface, subtle border), `primary` (`--cor-cta-bg` / `--cor-cta-hover` / `--cor-cta-texto`), `danger` (soft red), `ghost` (transparent), `active` (indigo active filter/mode).
 - **Options:** `size` (`sm`, `md`), `full`, `plus` (rotating `+`), `icon`, `html`, `href`, `target`, `type`, `name`, `value`, `disabled`, `onclick`, `style`, `attrs`.
 - `ui_select_mode_button($opts)`: Canonical `#btn-sel-mode` multi-select toggle button used across admin/dev table toolbars.
 
@@ -217,10 +232,10 @@ Every UI element on the site MUST be composed from these **16 minimal composable
 ## Agentic Development Guide
 
 When an AI agent builds or modifies any page in TopTop:
-1. **Read `DESIGN.md` first** to align with tokens, shapes, and the 9 primitives.
+1. **Read `DESIGN.md` first** to align with tokens, shapes, and the **16 primitives (31 functions)**. See `WHITELABEL.md` for launching new stores or extracting `/dev`.
 2. **Never duplicate markup** — call `ui_button()`, `ui_card()`, `ui_badge()`, `ui_field()`, `ui_alert()`, `ui_empty_state()`, `ui_page_header()`, `ui_modal()`, or `ui_product_card()` from `includes/ui/ui.php`.
 3. **Need a new variant?** Add a minimal modifier to `public/css/ui/_primitives.css` and document it in `DESIGN.md` instead of creating a one-off page style.
-4. **Keep storefront fast:** Storefront visitors load `public/css/style.php?scope=public`; admin-only styles stay in `$adminOnlyPartials`.
+4. **Respect CSS bundle scopes (`public/css/style.php`):** Storefront visitors load `?scope=public`, admins without `/dev` load `?scope=admin`, and enabled developers load `?scope=full`. Admin-only partials belong in `$adminOnlyPartials` and `/dev`-only partials belong in `$devOnlyPartials`.
 
 ---
 
@@ -248,7 +263,7 @@ Every single UI-rendering file in the repository (50 PHP views + 15 JS modules +
 | File | UI Components Used | Library Primitive(s) |
 |---|---|---|
 | `templates/header.php` | Global site header bar, desktop/mobile navs, search overlay, account dropdown (with POST logout), cart badge | Global layout chrome singleton (auto-loads `includes/ui/ui.php`) |
-| `templates/footer.php` | Global 4-column footer, toast popup (`#popupMensagem`), confirmation modal, size-guide modal, side-cart drawer, back-to-top FAB, admin header/footer editor modals | Global chrome singletons + `ui_modal`, `ui_alert`, `ui_field`, `ui_button`, `ui_close_button` |
+| `templates/footer.php` | Global 4-column footer, toast popup (`#popupMensagem`), confirmation modal, size-guide modal, side-cart drawer, back-to-top FAB; includes `templates/partials/footer_global_edit.php` for admin inline/header/footer editor modals | Global chrome singletons + `ui_modal`, `ui_alert`, `ui_field`, `ui_button`, `ui_close_button` |
 | `templates/cliente-sidebar.php` | Customer avatar header + 4 account nav links | Account layout sidebar partial |
 | `entrar.php` | Auth card, profile choice buttons, login fields (password toggle), Caps Lock warning, submit button | `ui_card`, `ui_field` (`password_toggle`), `ui_alert`, `ui_button` |
 | `registar.php` | Auth card, registration fields (password toggle), pending verification state, submit button | `ui_card`, `ui_field` (`password_toggle`), `ui_alert`, `ui_button` |

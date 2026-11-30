@@ -1137,7 +1137,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const dadosPartilha = {
         title: nomeProduto,
-        text: `Espreita este produto incrível da TopTop: ${nomeProduto}`,
+        text: `Espreita este produto incrível da ${(window.LOJA_BRAND && window.LOJA_BRAND.name) || document.title}: ${nomeProduto}`,
         url: urlParaPartilhar,
       };
 
