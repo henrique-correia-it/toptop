@@ -424,27 +424,8 @@ include 'templates/header.php';
 ?>
 <main class="pagina-produtos animate-entry">
     <div class="loja-header">
-        <div class="loja-header-title">
-            <p class="loja-kicker"><?php echo !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo'; ?></p>
-            <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
-        </div>
-        <div class="loja-header-controls">
-            <?php echo ui_button('Só promoções', [
-                'id'    => 'btn-promo-desktop',
-                'class' => 'loja-promo-btn' . (!empty($promocao_selecionada) ? ' is-active' : ''),
-                'attrs' => [
-                    'aria-pressed' => !empty($promocao_selecionada) ? 'true' : 'false',
-                    'title'        => 'Mostrar apenas produtos em promoção',
-                ],
-            ]); ?>
-            <div class="ordenar-container">
-                <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, [
-                    'id'      => 'ordenar',
-                    'variant' => 'toolbar',
-                    'attrs'   => ['aria-label' => 'Ordenar produtos'],
-                ]); ?>
-            </div>
-        </div>
+        <p class="loja-kicker"><?php echo !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo'; ?></p>
+        <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
     </div>
     <div class="mobile-filter-bar">
         <?php
@@ -470,25 +451,21 @@ include 'templates/header.php';
 
             <form id="form-filtros" method="GET">
                 <input type="hidden" name="q" value="<?php echo htmlspecialchars($termo_pesquisa); ?>">
-                <!-- Checkbox real que controla o filtro -->
-                <input type="checkbox" name="promocao" id="promocao-real" value="1" <?php echo !empty($promocao_selecionada) ? 'checked' : ''; ?> style="display: none;">
 
                 <div class="filtros-card-head">
                     <span class="filtros-card-title">Filtros</span>
                     <a href="/produtos" class="filtros-clear-link" id="filtro-acoes-limpar" data-clear-filters<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>Limpar</a>
                 </div>
 
-                <div class="sidebar-promo-toggle">
-                    <?php echo ui_switch('', 'Só Promoções', !empty($promocao_selecionada), [
-                        'id'          => false,
-                        'input_class' => 'promocao-toggle-sync',
-                        'attrs'       => ['data-target' => 'sidebar'],
-                    ]); ?>
+                <div class="filtro-sort-block">
+                    <label for="ordenar">Ordenar por</label>
+                    <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar']); ?>
                 </div>
-                
-                <div class="filtro-sort-mobile">
-                    <label for="ordenar-mobile">Ordenar por</label>
-                    <?php echo ui_select('', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar-mobile']); ?>
+
+                <div class="sidebar-promo-toggle">
+                    <?php echo ui_switch('promocao', 'Só promoções', !empty($promocao_selecionada), [
+                        'id' => 'filtro-promocao',
+                    ]); ?>
                 </div>
                 
                 <?php if (!empty($categorias)): ?>
@@ -703,14 +680,13 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
         const fecharFiltrosBtn = document.getElementById('fechar-filtros-btn');
         const filtrosCountBadge = document.getElementById('filtros-count-badge');
         const clearFilterElements = document.querySelectorAll('[data-clear-filters]');
-        const btnPromoDesktop = document.getElementById('btn-promo-desktop');
 
         let pedidoProdutosController = null;
         let queryRenderizada = window.location.search;
 
         function atualizarContadorFiltros() {
             if (!formFiltros) return;
-            const promoAtiva = document.getElementById('promocao-real')?.checked ? 1 : 0;
+            const promoAtiva = document.getElementById('filtro-promocao')?.checked ? 1 : 0;
             const totalMarcados = formFiltros.querySelectorAll('input[name="categorias[]"]:checked, input[name^="atributos["]:checked').length;
             const total = promoAtiva + totalMarcados;
             if (filtrosCountBadge) {
@@ -722,27 +698,9 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
             });
         }
 
-        function sincronizarEstadoPromocao(isChecked) {
-            const promoReal = document.getElementById('promocao-real');
-            if (promoReal) promoReal.checked = isChecked;
-            document.querySelectorAll('.promocao-toggle-sync').forEach(t => {
-                if (t.checked !== isChecked) t.checked = isChecked;
-            });
-            if (btnPromoDesktop) {
-                btnPromoDesktop.classList.toggle('is-active', isChecked);
-                btnPromoDesktop.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
-            }
-        }
-
         function atualizarProdutos(pagina = 1) {
             atualizarContadorFiltros();
             const formData = new FormData(formFiltros);
-
-            const ordenarMobileSelect = document.getElementById('ordenar-mobile');
-            const ordenarDesktopSelect = document.getElementById('ordenar');
-            const usarOrdenarMobile = ordenarMobileSelect && window.matchMedia('(max-width: 768px)').matches;
-            const ordenarValue = usarOrdenarMobile ? ordenarMobileSelect.value : (ordenarDesktopSelect ? ordenarDesktopSelect.value : '');
-            formData.set('ordenar', ordenarValue);
             formData.set('pagina', pagina);
 
             const paramsPublicos = new URLSearchParams(formData);
@@ -816,42 +774,9 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
         }
 
         if (formFiltros && produtosContainer) {
-            // Ouvir mudanças no formulário para categorias e atributos
-            formFiltros.addEventListener('change', (e) => {
-                // Toggles de promoção são tratados pela delegação global abaixo
-                if (e.target.classList.contains('promocao-toggle-sync')) return;
-                if (e.target.id === 'ordenar-mobile') {
-                    const ordenarDesktopSelect = document.getElementById('ordenar');
-                    if (ordenarDesktopSelect) ordenarDesktopSelect.value = e.target.value;
-                }
+            formFiltros.addEventListener('change', () => {
                 atualizarProdutos(1);
             });
-
-            // Sincronizar o botão desktop e o switch mobile de promoções com o checkbox real
-            if (btnPromoDesktop) {
-                btnPromoDesktop.addEventListener('click', () => {
-                    const promoReal = document.getElementById('promocao-real');
-                    const nextState = !(promoReal && promoReal.checked);
-                    sincronizarEstadoPromocao(nextState);
-                    atualizarProdutos(1);
-                });
-            }
-
-            document.addEventListener('change', (e) => {
-                if (e.target.classList.contains('promocao-toggle-sync')) {
-                    sincronizarEstadoPromocao(e.target.checked);
-                    atualizarProdutos(1);
-                }
-            });
-
-            const ordenarDesktopSelect = document.getElementById('ordenar');
-            if (ordenarDesktopSelect) {
-                ordenarDesktopSelect.addEventListener('change', function () {
-                    const ordenarMobileSelect = document.getElementById('ordenar-mobile');
-                    if (ordenarMobileSelect) ordenarMobileSelect.value = this.value;
-                    atualizarProdutos(1);
-                });
-            }
 
             paginacaoContainer.addEventListener('click', function (event) {
                 const link = event.target.closest('.page-link');
