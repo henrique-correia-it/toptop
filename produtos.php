@@ -519,10 +519,10 @@ include 'templates/header.php';
             <div id="produtos-grid-container">
                 <?php echo $html_produtos; // Renderiza o HTML dos produtos que já foi gerado ?>
             </div>
-            <div id="paginacao-container">
-                <?php echo renderCatalogPagination((int)$pagina_atual, (int)$total_paginas); // Renderiza a paginação inicial ?>
-            </div>
         </div>
+    </div>
+    <div id="paginacao-container">
+        <?php echo renderCatalogPagination((int)$pagina_atual, (int)$total_paginas); // Renderiza a paginação inicial ?>
     </div>
 </main>
 

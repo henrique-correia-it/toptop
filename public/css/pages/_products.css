@@ -61,16 +61,32 @@
     box-shadow: var(--sombra-subtil);
     padding: 20px;
     position: sticky;
-    top: calc(var(--site-header-height, 81px) + 20px);
-    max-height: calc(100vh - var(--site-header-height, 81px) - 40px);
+    top: calc(var(--site-header-height, 81px) + 12px);
+    max-height: calc(100vh - var(--site-header-height, 81px) - 24px);
     overflow-y: auto;
     z-index: 90;
+    transition: top 0.4s cubic-bezier(.22, .61, .25, 1), max-height 0.4s cubic-bezier(.22, .61, .25, 1);
 }
 
 @media (min-width: 769px) {
     .filtros-sidebar:has(.select-wrapper.is-open) {
         overflow: visible;
         z-index: calc(var(--z-modal, 2000) + 30);
+    }
+
+    body:has(.site-header.is-hidden) .filtros-sidebar {
+        top: 16px;
+        max-height: calc(100vh - 32px);
+    }
+
+    .pagina-produtos #paginacao-container {
+        margin-left: 292px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filtros-sidebar {
+        transition: none;
     }
 }
 
