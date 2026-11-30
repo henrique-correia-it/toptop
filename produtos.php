@@ -374,9 +374,8 @@ if ($is_ajax_request) {
     header('Expires: 0');
     header('Vary: X-Requested-With, Sec-Fetch-Dest');
     echo json_encode([
-        'html_produtos'    => $html_produtos,
-        'html_paginacao'   => $html_paginacao,
-        'total_resultados' => $total_resultados,
+        'html_produtos'  => $html_produtos,
+        'html_paginacao' => $html_paginacao,
     ]);
     exit;
 }
@@ -427,10 +426,7 @@ include 'templates/header.php';
     <div class="loja-header">
         <div class="loja-header-title">
             <p class="loja-kicker"><?php echo !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo'; ?></p>
-            <div class="loja-title-row">
-                <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
-                <span class="loja-count" id="catalogo-total-count"><?php echo (int)$total_resultados . ' ' . ($total_resultados === 1 ? 'artigo' : 'artigos'); ?></span>
-            </div>
+            <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
         </div>
         <div class="loja-header-controls">
             <?php echo ui_button('Só promoções', [
@@ -477,6 +473,11 @@ include 'templates/header.php';
                 <!-- Checkbox real que controla o filtro -->
                 <input type="checkbox" name="promocao" id="promocao-real" value="1" <?php echo !empty($promocao_selecionada) ? 'checked' : ''; ?> style="display: none;">
 
+                <div class="filtros-card-head">
+                    <span class="filtros-card-title">Filtros</span>
+                    <a href="/produtos" class="filtros-clear-link" id="filtro-acoes-limpar" data-clear-filters<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>Limpar</a>
+                </div>
+
                 <div class="sidebar-promo-toggle">
                     <?php echo ui_switch('', 'Só Promoções', !empty($promocao_selecionada), [
                         'id'          => false,
@@ -491,8 +492,8 @@ include 'templates/header.php';
                 </div>
                 
                 <?php if (!empty($categorias)): ?>
-                    <div class="filtro-grupo">
-                        <button type="button" class="filtro-titulo" aria-expanded="false">Categoria <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="filtro-grupo aberto">
+                        <button type="button" class="filtro-titulo" aria-expanded="true">Categoria <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         <div class="filtro-conteudo">
                             <div class="filtro-conteudo-inner">
                                 <ul class="lista-filtros">
@@ -510,9 +511,11 @@ include 'templates/header.php';
                     </div>
                 <?php endif; ?>
 
-                <?php foreach ($filtros_disponiveis as $nome_grupo => $valores): ?>
-                    <div class="filtro-grupo">
-                        <button type="button" class="filtro-titulo" aria-expanded="false"><?php echo htmlspecialchars($nome_grupo); ?> <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <?php foreach ($filtros_disponiveis as $nome_grupo => $valores):
+                    $grupoTemAtivo = !empty($atributos_selecionados[$nome_grupo]);
+                ?>
+                    <div class="filtro-grupo<?php echo $grupoTemAtivo ? ' aberto' : ''; ?>">
+                        <button type="button" class="filtro-titulo" aria-expanded="<?php echo $grupoTemAtivo ? 'true' : 'false'; ?>"><?php echo htmlspecialchars($nome_grupo); ?> <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         <div class="filtro-conteudo">
                             <div class="filtro-conteudo-inner">
                                 <ul class="lista-filtros">
@@ -530,7 +533,7 @@ include 'templates/header.php';
                     </div>
                 <?php endforeach; ?>
 
-                <div class="filtro-acoes" id="filtro-acoes-limpar"<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>
+                <div class="filtro-acoes filtro-acoes-mobile" id="filtro-acoes-limpar-mobile" data-clear-filters<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>
                     <?php echo ui_button('Limpar filtros', ['href' => '/produtos', 'variant' => 'ghost', 'size' => 'sm', 'class' => 'link-limpar']); ?>
                 </div>
             </form>
@@ -699,9 +702,8 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
         const botaoFiltrosMobile = document.querySelector('.botao-filtros-mobile');
         const fecharFiltrosBtn = document.getElementById('fechar-filtros-btn');
         const filtrosCountBadge = document.getElementById('filtros-count-badge');
-        const filtroAcoesLimpar = document.getElementById('filtro-acoes-limpar');
+        const clearFilterElements = document.querySelectorAll('[data-clear-filters]');
         const btnPromoDesktop = document.getElementById('btn-promo-desktop');
-        const catalogoTotalCount = document.getElementById('catalogo-total-count');
 
         let pedidoProdutosController = null;
         let queryRenderizada = window.location.search;
@@ -715,9 +717,9 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
                 filtrosCountBadge.textContent = String(total);
                 filtrosCountBadge.hidden = total <= 0;
             }
-            if (filtroAcoesLimpar) {
-                filtroAcoesLimpar.hidden = total <= 0;
-            }
+            clearFilterElements.forEach(el => {
+                el.hidden = total <= 0;
+            });
         }
 
         function sincronizarEstadoPromocao(isChecked) {
@@ -787,9 +789,6 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 
                     produtosGridContainer.innerHTML = data.html_produtos;
                     paginacaoContainer.innerHTML = data.html_paginacao;
-                    if (catalogoTotalCount && typeof data.total_resultados === 'number') {
-                        catalogoTotalCount.textContent = `${data.total_resultados} ${data.total_resultados === 1 ? 'artigo' : 'artigos'}`;
-                    }
 
                     if (urlPublico !== window.location.pathname + window.location.search) {
                         history.pushState({ produtosFiltros: true }, '', urlPublico);
