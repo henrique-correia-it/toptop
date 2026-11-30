@@ -183,6 +183,9 @@ Every UI element on the site MUST be composed from these **16 minimal composable
 ### 11. Dashboard Cards (`ui_stat_card`, `ui_nav_card`)
 - `ui_stat_card($value, $label, $opts)`: KPI / interactive toggle stat cards (`admin.php`, `dev.php`).
 - `ui_nav_card($title, $description, $href, $opts)`: Dashboard navigation cards (`admin.php`, `dev.php`).
+- Both card types are styled centrally in `public/css/ui/_primitives.css`; `public/css/pages/_dashboard.css` is reserved for dashboard layout.
+- Keep navigation-card descriptions at 40 characters or fewer.
+- Use 24×24 inline SVGs with `currentColor`; the component CSS applies the shared outline weight, caps, and joins.
 
 ### 12–16. Composable Widgets (`ui_tabs`, `ui_accordion`, `ui_progress_bar`, `ui_qty_stepper`, `ui_kv_list`)
 - `ui_tabs($tabs, $activeKey)`: Pill tab bar with optional badge counts.

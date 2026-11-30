@@ -131,7 +131,7 @@ $recent_logs = getRecentAppLogs(5);
             <form id="backup-db-form" method="post" action="ajax_backup_db.php" style="display:inline; margin:0;">
                 <?php echo csrf_input(); ?>
                 <input type="hidden" name="current_password" value="">
-                <?php echo ui_button('Cópia de Segurança (DB)', ['class' => 'action-btn-pill btn-backup', 'title' => 'Gerar dump SQL completo', 'onclick' => "document.getElementById('backup-password-dialog').showModal()", 'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ']); ?>
+                <?php echo ui_button('Cópia de Segurança (DB)', ['class' => 'btn-backup', 'title' => 'Gerar dump SQL completo', 'onclick' => "document.getElementById('backup-password-dialog').showModal()", 'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ']); ?>
             </form>
             <dialog id="backup-password-dialog" class="ui-dialog">
                 <div class="qe-card">
@@ -223,7 +223,7 @@ $recent_logs = getRecentAppLogs(5);
             }
             </script>
             <div class="simulate-wrap" style="position:relative;">
-                <?php echo ui_button('Simular Encomenda', ['id' => 'btn-criar-encomenda-fake', 'class' => 'action-btn-pill btn-simulate', 'title' => 'Gerar encomenda fictícia', 'html' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Simular Encomenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; margin-left: 2px; transition: transform 0.2s;" id="simulate-chevron"><polyline points="6 9 12 15 18 9"/></svg>']); ?>
+                <?php echo ui_button('Simular Encomenda', ['id' => 'btn-criar-encomenda-fake', 'class' => 'btn-simulate', 'title' => 'Gerar encomenda fictícia', 'html' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Simular Encomenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; margin-left: 2px; transition: transform 0.2s;" id="simulate-chevron"><polyline points="6 9 12 15 18 9"/></svg>']); ?>
                 <div id="simulate-dropdown" class="simulate-dropdown" style="display:none;">
                     <div class="simulate-dropdown-item" data-estado="pago">
                         <span class="sim-dot" style="background:#10b981;"></span>
@@ -295,10 +295,10 @@ $recent_logs = getRecentAppLogs(5);
                 <h3 class="dashboard-section-title">Gestão de Ativos</h3>
                 <div class="dashboard-grid">
                     <?php
-                    echo ui_nav_card('Galeria do Servidor', 'Gestão centralizada de todas as imagens.', 'galeria_imagens.php', [
+                    echo ui_nav_card('Galeria do Servidor', 'Consultar imagens no servidor.', 'galeria_imagens.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
                     ]);
-                    echo ui_nav_card('Uso de Armazenamento', 'Análise detalhada do espaço em disco.', 'uso_armazenamento.php', [
+                    echo ui_nav_card('Uso de Armazenamento', 'Ver ocupação do armazenamento.', 'uso_armazenamento.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
                     ]);
                     ?>
@@ -309,13 +309,13 @@ $recent_logs = getRecentAppLogs(5);
                 <h3 class="dashboard-section-title section-spacer">Segurança & Logs</h3>
                 <div class="dashboard-grid">
                     <?php
-                    echo ui_nav_card('Registos de Login', 'Histórico de acessos administrativos.', 'login_logs.php', [
+                    echo ui_nav_card('Registos de Login', 'Consultar acessos administrativos.', 'login_logs.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>',
                     ]);
-                    echo ui_nav_card('Registos de Erros', 'Logs de App, SQL, Email, Stripe, Segurança e JS.', 'ver_logs.php', [
+                    echo ui_nav_card('Registos de Erros', 'Consultar erros da aplicação.', 'ver_logs.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
                     ]);
-                    echo ui_nav_card('Desenvolvedores', 'Criar e gerir contas de programador.', 'listar_devs.php', [
+                    echo ui_nav_card('Desenvolvedores', 'Gerir contas de programador.', 'listar_devs.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
                     ]);
                     ?>
@@ -326,10 +326,10 @@ $recent_logs = getRecentAppLogs(5);
                 <h3 class="dashboard-section-title section-spacer">Ferramentas de Programador</h3>
                 <div class="dashboard-grid">
                     <?php
-                    echo ui_nav_card('Developer Previews', 'Visualizar templates com dados simulados.', 'previews.php', [
+                    echo ui_nav_card('Developer Previews', 'Pré-visualizar templates com dados.', 'previews.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
                     ]);
-                    echo ui_nav_card('Emails de Sistema', 'Autenticação, segurança e alertas internos.', 'emails_sistema.php', [
+                    echo ui_nav_card('Emails de Sistema', 'Consultar emails do sistema.', 'emails_sistema.php', [
                         'icon' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
                     ]);
                     ?>
@@ -338,23 +338,23 @@ $recent_logs = getRecentAppLogs(5);
         </div>
 
         <!-- Coluna Direita: Sidebar -->
-        <div class="activity-col">
+        <div class="activity-col ui-card ui-card--padded">
             <!-- Área: Logs Sidebar -->
             <aside class="grid-area-logs">
                 <h3 class="dashboard-section-title">Logs Recentes</h3>
                 <div class="activity-feed-container">
                     <?php if (empty($recent_logs)): ?>
-                        <p style="font-size: 0.8rem; color: #64748b; padding: 10px;">Sem registos recentes.</p>
+                        <p class="activity-empty">Sem registos recentes.</p>
                     <?php else: ?>
                         <?php foreach ($recent_logs as $log):
                             $icon_class = 'dev-terminal';
                             $is_error   = (bool)preg_match('/^(ERROR|FATAL|PHP-ERROR|SQL|EMAIL|JS-|HTTP-5)/i', $log['level']);
                             $is_warn    = !$is_error && (bool)preg_match('/^(WARNING|NOTICE|DEPRECATED|SECURITY|404|PHP-SYS)/i', $log['level']);
-                            if ($is_error) $icon_class = 'encomenda'; // Vermelho
-                            elseif ($is_warn) $icon_class = 'mensagem'; // Azul
+                            if ($is_error) $icon_class = 'dev-log-error';
+                            elseif ($is_warn) $icon_class = 'dev-log-warning';
                         ?>
-                            <a href="ver_logs.php" class="activity-item" style="text-decoration: none; color: inherit; cursor: pointer;">
-                                <div class="activity-icon-wrapper <?php echo $icon_class; ?>" style="<?php echo $is_error ? 'background:#fee2e2;color:#ef4444;' : ''; ?>">
+                            <a href="ver_logs.php" class="activity-item">
+                                <div class="activity-icon-wrapper <?php echo $icon_class; ?>">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
                                 </div>
                                 <div class="activity-content">

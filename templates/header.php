@@ -65,7 +65,7 @@ $portes_gratis_minimo = get_free_shipping_threshold($conn);
 $isAdminHeader = is_global_edit_mode();
 // Header dinâmico (esconde no scroll para baixo; desativado em modo de edição)
 $headerAutoHide = !$isAdminHeader;
-$headerLogoSrc = getHeaderLogo('/public/assets/logo1.jpg');
+$headerLogoSrc = getHeaderLogo('/public/assets/logo1_branco.jpg');
 $headerLogoAlt = getHeaderText('logo_alt', 'Logo TopTop');
 $headerNavHome = getHeaderText('nav_home', 'Home');
 $headerNavProdutos = getHeaderText('nav_produtos', 'Produtos');

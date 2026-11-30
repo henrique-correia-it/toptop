@@ -5,6 +5,13 @@ $titulo_pagina = "Página Inicial";
 $descricao_pagina = "Bem-vindo à TopTop (Top Top)! Descubra as últimas tendências em roupa de mulher, moda e acessórios. Envios rápidos para todo o país.";
 require_once __DIR__ . '/config/url_helpers.php';
 require_once __DIR__ . '/config/formatters.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/header_functions.php';
+
+$_logo_path = getHeaderLogo('/public/assets/logo1_branco.jpg');
+$_logo_url = preg_match('#^https?://#i', $_logo_path)
+    ? $_logo_path
+    : 'https://toptop.pt/' . ltrim($_logo_path, '/');
 
 $_ld = [
     '@context' => 'https://schema.org',
@@ -27,7 +34,7 @@ $_ld = [
             '@id' => 'https://toptop.pt/#organization',
             'name' => 'TopTop',
             'url' => 'https://toptop.pt/',
-            'logo' => ['@type' => 'ImageObject', 'url' => 'https://toptop.pt/public/assets/logo1.jpg'],
+            'logo' => ['@type' => 'ImageObject', 'url' => $_logo_url],
             'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'url' => 'https://toptop.pt/contacto'],
         ],
     ],
@@ -142,7 +149,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
     
     <!-- Conteúdo -->
     <div class="preloader-content" id="preloader-content">
-        <img src="<?php echo htmlspecialchars($headerLogoSrc ?? '/public/assets/logo1.jpg', ENT_QUOTES, 'UTF-8'); ?>" alt="TopTop" class="preloader-logo-img">
+        <img src="<?php echo htmlspecialchars($headerLogoSrc ?? '/public/assets/logo1_branco.jpg', ENT_QUOTES, 'UTF-8'); ?>" alt="TopTop" class="preloader-logo-img">
     </div>
 </div>
 

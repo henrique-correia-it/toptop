@@ -37,6 +37,17 @@ if ($msg === '' && $source === '' && $endpoint === '') {
     exit;
 }
 
+$ua = trim((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+
+if (
+    ($source !== '' && preg_match('#^(?:iabjs|chrome-extension|moz-extension|safari-extension|safari-web-extension|webkit-masked-url|about):#i', $source))
+    || ($stack !== '' && preg_match('#\b(?:iabjs|chrome-extension|moz-extension|safari-extension|safari-web-extension)://#i', $stack))
+    || ($ua !== '' && preg_match('/\b(?:bot|crawler|spider|slurp|stripebot|googlebot|bingbot|facebookexternalhit|meta-externalagent|headlesschrome|lighthouse|pagespeed|curl|wget)\b/i', $ua))
+) {
+    http_response_code(204);
+    exit;
+}
+
 $nivel = match ($tipoRaw) {
     'unhandledrejection' => 'JS-PROMISE',
     'fetch_error'        => 'JS-FETCH',
@@ -69,7 +80,6 @@ if ($stack !== '') {
     $partes[] = 'stack:' . $trunc($firstLine, 220);
 }
 
-$ua = trim((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
 if ($ua !== '') {
     $partes[] = 'ua:' . $trunc($ua, 120);
 }

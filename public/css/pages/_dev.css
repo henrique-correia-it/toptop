@@ -1,35 +1,45 @@
 /* â”€â”€ Painel Dev Overrides â”€â”€ */
 
 .dev-badge {
-    background: var(--cor-preto);
-    color: #10b981;
+    background: var(--cor-superficie-cartao);
+    color: var(--cor-accent);
     padding: 4px 12px;
-    border-radius: 6px;
+    border-radius: var(--radius-pill);
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-left: 15px;
     vertical-align: middle;
-    border: 1px solid #10b981;
+    border: 1px solid var(--cor-borda-cartao);
 }
 
 
 /* Estilo para simular o terminal no Ã­cone de atividade */
 .activity-icon-wrapper.dev-terminal {
-    background: var(--cor-preto) !important;
-    color: #10b981 !important;
+    background: var(--tema-accent-tinte);
+    color: var(--cor-accent);
+}
+
+.activity-icon-wrapper.dev-log-error {
+    background: var(--cor-perigo-bg);
+    color: var(--cor-perigo);
+}
+
+.activity-icon-wrapper.dev-log-warning {
+    background: var(--tema-accent-tinte);
+    color: var(--cor-accent);
 }
 
 /* â”€â”€ Cores do Card Stripe â”€â”€ */
 .stat-card.stripe-live .stat-card-icon {
-    background: #ecfdf5 !important;
-    color: #10b981 !important;
+    background: var(--cor-sucesso-bg);
+    color: var(--cor-sucesso);
 }
 
 .stat-card.stripe-test .stat-card-icon {
-    background: #fffbeb !important;
-    color: #f59e0b !important;
+    background: var(--tema-accent-tinte);
+    color: var(--cor-accent);
 }
 
 @media (min-width: 993px) {
@@ -56,22 +66,18 @@
         width: 100%;
     }
 
-    .dev-dashboard .header-actions .action-btn-pill,
-    .dev-dashboard .header-actions .simulate-wrap,
-    .dev-dashboard .header-actions .simulate-wrap button {
-        width: 100% !important;
-        margin: 0 !important;
-        font-size: 0.78rem !important;
-        padding: 10px 12px !important;
-        white-space: nowrap;
-    }
-
-    .dev-dashboard .header-actions .btn-backup {
-        grid-column: span 2;
-    }
-    
+    .dev-dashboard .header-actions #backup-db-form,
     .dev-dashboard .header-actions .simulate-wrap {
         grid-column: span 2;
+        width: 100%;
+        margin: 0;
+    }
+
+    .dev-dashboard .header-actions .ui-btn {
+        width: 100%;
+        font-size: 0.78rem;
+        padding: 10px 12px;
+        white-space: nowrap;
     }
 }
 
@@ -81,35 +87,35 @@
     top: calc(100% + 6px);
     right: 0;
     background: var(--cor-branco);
-    border: 1px solid var(--cor-slate-200);
-    border-radius: 14px;
-    box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--sombra-media);
     min-width: 260px;
     max-width: calc(100vw - 24px);
     max-height: min(360px, 60vh);
     overflow-y: auto;
     overscroll-behavior: contain;
     z-index: 500;
-    padding: 6px;
+    padding: var(--space-1);
 }
 
 .simulate-dropdown-item {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 12px;
-    border-radius: 9px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
     cursor: pointer;
     font-family: var(--font-sans);
     transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .simulate-dropdown-item + .simulate-dropdown-item {
-    margin-top: 3px;
+    margin-top: var(--space-1);
 }
 
 .simulate-dropdown-item:hover {
-    background: var(--cor-slate-100);
+    background: var(--tema-tinte);
 }
 
 .simulate-dropdown-item .sim-dot {
@@ -129,18 +135,18 @@
 .simulate-dropdown-item strong {
     font-size: 0.86rem;
     font-weight: 500;
-    color: var(--cor-slate-700);
+    color: var(--tema-ink);
     line-height: 1.3;
     transition: color 0.14s ease;
 }
 
 .simulate-dropdown-item:hover strong {
-    color: var(--cor-slate-900);
+    color: var(--tema-ink);
 }
 
 .simulate-dropdown-item span {
     font-size: 0.74rem;
-    color: var(--cor-slate-400);
+    color: var(--tema-muted);
     font-weight: 400;
     line-height: 1.25;
 }
@@ -148,12 +154,12 @@
 /* â”€â”€ Fim das AÃ§Ãµes RÃ¡pidas â”€â”€ */
 
 .btn-customer {
-    background: #eff6ff !important;
-    border-color: #bfdbfe !important;
-    color: #1d4ed8 !important;
+    background: var(--tema-accent-tinte);
+    border-color: var(--cor-accent);
+    color: var(--cor-texto);
 }
 
 .btn-customer:hover {
-    background: #dbeafe !important;
-    border-color: #93c5fd !important;
+    background: var(--tema-tinte);
+    border-color: var(--cor-accent);
 }

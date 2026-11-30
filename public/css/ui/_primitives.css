@@ -201,6 +201,136 @@ a.ui-card--interactive:hover,
     background: var(--cor-slate-50);
 }
 
+/* ── Dashboard cards (.stat-card / .nav-card) ── */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-lg);
+    background: var(--cor-superficie-cartao);
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stat-card:hover,
+.stat-card:focus-visible {
+    border-color: var(--cor-accent);
+    background: var(--tema-tinte);
+}
+
+.stat-card-icon,
+.nav-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: var(--cor-accent);
+    background: var(--tema-accent-tinte);
+}
+
+.stat-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+}
+
+.stat-card-icon svg,
+.nav-card-icon svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stat-card-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-card-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.stat-card-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.stat-card-info .stat-number {
+    color: var(--tema-ink);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.stat-card-info .stat-label {
+    color: var(--tema-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ui-stat-sub {
+    margin-top: var(--space-1);
+    color: var(--tema-muted);
+    font-size: var(--text-xs);
+}
+
+.nav-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-lg);
+    background: var(--cor-superficie-cartao);
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-card:hover,
+.nav-card:focus-visible {
+    border-color: var(--cor-accent);
+    background: var(--tema-tinte);
+}
+
+.nav-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+}
+
+.nav-card-body {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.nav-card-body h3 {
+    margin: 0 0 var(--space-1);
+    color: var(--tema-ink);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.nav-card-body p {
+    margin: 0;
+    color: var(--tema-muted);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+}
+
 /* ── 2b. FORM CARD (.form-card - componente global de cartões de formulário/detalhe) ── */
 .admin-form-grid {
     display: grid;

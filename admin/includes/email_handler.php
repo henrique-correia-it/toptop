@@ -198,7 +198,7 @@ function enviarEmailEncomenda($tipo, $dados) {
         $mail->Subject = $assunto_final;
 
         $doc_root = $_SERVER['DOCUMENT_ROOT'] ?? realpath(__DIR__ . '/../../');
-        $logo_path_web = getHeaderLogo('/public/assets/logo1.jpg');
+        $logo_path_web = getHeaderLogo('/public/assets/logo1_branco.jpg');
         $caminho_logo = rtrim($doc_root, '/\\') . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $logo_path_web), DIRECTORY_SEPARATOR);
         if (file_exists($caminho_logo)) {
             $mail->addEmbeddedImage($caminho_logo, 'logo_toptop');
@@ -312,7 +312,7 @@ function enviarEmailNotificacaoLoja($tipo, $dados) {
         $mail->Subject = $assunto_final;
 
         $doc_root = $_SERVER['DOCUMENT_ROOT'] ?? realpath(__DIR__ . '/../../');
-        $logo_path_web = getHeaderLogo('/public/assets/logo1.jpg');
+        $logo_path_web = getHeaderLogo('/public/assets/logo1_branco.jpg');
         $caminho_logo = rtrim($doc_root, '/\\') . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $logo_path_web), DIRECTORY_SEPARATOR);
         if (file_exists($caminho_logo)) {
             $mail->addEmbeddedImage($caminho_logo, 'logo_toptop');
@@ -387,7 +387,7 @@ function enviarEmailTemplate($template_key, $to_email, $to_name, $placeholders =
         $mail->Subject = $assunto_final;
 
         $doc_root = $_SERVER['DOCUMENT_ROOT'] ?? realpath(__DIR__ . '/../../');
-        $logo_path_web = getHeaderLogo('/public/assets/logo1.jpg');
+        $logo_path_web = getHeaderLogo('/public/assets/logo1_branco.jpg');
         $caminho_logo = rtrim($doc_root, '/\\') . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $logo_path_web), DIRECTORY_SEPARATOR);
 
         if (file_exists($caminho_logo)) {

@@ -250,6 +250,14 @@ if ($is_ajax_request) {
     ob_start();
 }
 
+$opcoes_ordenar_loja = [
+    ''          => 'Destaques',
+    'categoria' => 'Por Categoria',
+    'recentes'  => 'Mais Recentes',
+    'asc'       => 'Preço Crescente',
+    'desc'      => 'Preço Decrescente',
+];
+
 // O HTML dos produtos e da ordenação é gerado aqui
 ob_start(); // Inicia um novo buffer para o HTML dos produtos
 ?>
@@ -265,16 +273,7 @@ ob_start(); // Inicia um novo buffer para o HTML dos produtos
         </div>
         <div class="ordenar-container">
             <label for="ordenar">Ordenar por:</label>
-            <?php
-            $opcoes_ordenar_loja = [
-                ''          => 'Destaques',
-                'categoria' => 'Por Categoria',
-                'recentes'  => 'Mais Recentes',
-                'asc'       => 'Preço Crescente',
-                'desc'      => 'Preço Decrescente',
-            ];
-            echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar']);
-            ?>
+            <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar']); ?>
         </div>
     </div>
     <div class="produtos-grid">

@@ -227,8 +227,7 @@ input[type="submit"]:hover {
 }
 
 .btn-sel-mode.active,
-.filtro-btn.ativo,
-.action-btn-pill.btn-edit-active {
+.filtro-btn.ativo {
     --button-bg: #eef2ff;
     --button-border: #818cf8;
     --button-color: #4338ca;
@@ -237,6 +236,18 @@ input[type="submit"]:hover {
     --button-hover-border: #818cf8;
     --button-hover-color: #4338ca;
     --button-hover-icon-color: #4f46e5;
+}
+
+.action-btn-pill.btn-edit-active,
+.ui-btn.btn-edit-active {
+    --button-bg: var(--tema-accent-tinte);
+    --button-border: var(--cor-accent);
+    --button-color: var(--cor-texto);
+    --button-icon-color: var(--cor-accent);
+    --button-hover-bg: var(--tema-accent-tinte);
+    --button-hover-border: var(--cor-accent);
+    --button-hover-color: var(--cor-texto);
+    --button-hover-icon-color: var(--cor-accent);
 }
 
 .button:disabled,

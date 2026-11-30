@@ -7,7 +7,7 @@ require_once __DIR__ . '/templates/header.php';
 $req404 = (string)($_SERVER['REQUEST_URI'] ?? '');
 $path404 = (string)(parse_url($req404, PHP_URL_PATH) ?? '');
 $ignorar404 = $path404 === '' || (bool)preg_match(
-    '#^/(?:\.well-known/|apple-touch-icon[^/]*\.png$|security\.txt$|llms\.txt$|ads\.txt$|sitemap_index\.xml$|wp-(?:sitemap\.xml|login\.php|admin|content/|includes/)|xmlrpc\.php$)|\.(?:ico|map)$#i',
+    '#^/(?:\.well-known/|apple-touch-icon[^/]*\.png$|security\.txt$|llms\.txt$|ads\.txt$|403\.shtml$|meta\.json$|sitemap_index\.xml$|wp-(?:sitemap\.xml|login\.php|admin|content/|includes/)|xmlrpc\.php$)|\.(?:ico|map)$#i',
     $path404
 );
 if (!$ignorar404 && function_exists('log_app')) {

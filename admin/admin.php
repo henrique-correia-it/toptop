@@ -61,7 +61,7 @@ $atividade_recente = array_slice($atividade_recente, 0, 5);
             $editAtivo = !empty($_SESSION['global_edit_mode']);
             echo ui_button($editAtivo ? 'Desativar Edição' : 'Ativar Edição do Site', [
                 'id'    => 'toggleGlobalEditBtn',
-                'class' => 'action-btn-pill' . ($editAtivo ? ' btn-edit-active' : ''),
+                'class' => $editAtivo ? 'btn-edit-active' : '',
                 'icon'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4L18.5 2.5z"></path></svg> ',
             ]);
             ?>
@@ -110,15 +110,15 @@ $atividade_recente = array_slice($atividade_recente, 0, 5);
                     'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>',
                 ]);
 
-                echo ui_nav_card('Reservas de Stock', 'Ver produtos temporariamente reservados no checkout.', 'reservas_stock.php', [
-                    'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>',
+                echo ui_nav_card('Reservas de Stock', 'Ver reservas temporárias de stock.', 'reservas_stock.php', [
+                    'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="m4.5 7.5 7.5 4 7.5-4"></path><path d="M12 12v9"></path></svg>',
                 ]);
 
-                echo ui_nav_card('Gerir Encomendas', 'Processar e atualizar estado dos pedidos.', 'encomendas.php', [
+                echo ui_nav_card('Gerir Encomendas', 'Gerir o estado das encomendas.', 'encomendas.php', [
                     'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
                 ]);
 
-                echo ui_nav_card('Contas de Clientes', 'Ver, gerir e remover contas de clientes registados.', 'clientes.php', [
+                echo ui_nav_card('Contas de Clientes', 'Gerir contas de clientes.', 'clientes.php', [
                     'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
                 ]);
                 ?>
@@ -148,14 +148,14 @@ $atividade_recente = array_slice($atividade_recente, 0, 5);
                     'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
                 ]);
 
-                echo ui_nav_card('Configurações de Portes', 'Gerir preços de envio por peso.', 'portes.php', [
-                    'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
+                echo ui_nav_card('Configurações de Portes', 'Configurar portes por peso.', 'portes.php', [
+                    'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v17"></path><path d="M5 7h14"></path><path d="m5 7-3 6h6L5 7z"></path><path d="m19 7-3 6h6l-3-6z"></path><path d="M8 21h8"></path></svg>',
                 ]);
                 ?>
             </div>
             <?php endif; ?>
         </div>
-        <div class="activity-col">
+        <div class="activity-col ui-card ui-card--padded">
             <h3 class="dashboard-section-title">Atividade Recente</h3>
             <div class="activity-feed-container">
                 <?php if (!empty($atividade_recente)): ?>
