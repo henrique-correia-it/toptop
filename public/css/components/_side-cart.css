@@ -43,7 +43,7 @@
     align-items: center;
     gap: 16px;
     padding: 22px 24px 18px;
-    border-bottom: 1px solid #eef2f7;
+    border-bottom: 1px solid var(--cor-slate-150);
     background: var(--cor-branco);
     flex-shrink: 0;
 }
@@ -158,13 +158,13 @@
     line-height: 1.45;
 }
 
-.side-cart-vazio .button {
+.side-cart-vazio .ui-btn {
     min-width: 190px;
 }
 
 .side-cart-footer {
     padding: 18px 24px 22px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid var(--cor-slate-150);
     background: var(--cor-branco);
     box-shadow: 0 -12px 28px rgba(15, 23, 42, 0.06);
     flex-shrink: 0;
@@ -193,7 +193,7 @@
 
 .side-cart-subtotal > span:last-of-type {
     min-width: 0;
-    color: #020617;
+    color: var(--cor-slate-900);
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.15;
@@ -229,46 +229,15 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #16a34a;
+    background: var(--cor-sucesso);
 }
 
-.side-cart-footer .button {
-    display: flex !important;
-    width: 100%;
+.side-cart-footer .ui-btn {
     min-height: 46px;
-    align-items: center;
-    justify-content: center;
     margin-bottom: 10px;
-    border-radius: 8px !important;
 }
 
-.side-cart-footer .add-btn {
-    background: var(--cor-gray-900) !important;
-    border-color: var(--cor-gray-900) !important;
-    color: var(--cor-branco) !important;
-    box-shadow: 0 8px 18px rgba(17, 24, 39, 0.18) !important;
-}
-
-.side-cart-footer .add-btn:hover {
-    background: #020617 !important;
-    border-color: #020617 !important;
-    color: var(--cor-branco) !important;
-}
-
-.side-cart-footer .voltar-btn {
-    background: var(--cor-branco) !important;
-    border-color: var(--cor-slate-200) !important;
-    color: #334155 !important;
-    box-shadow: none !important;
-}
-
-.side-cart-footer .voltar-btn:hover {
-    background: var(--cor-slate-50) !important;
-    border-color: var(--cor-slate-300) !important;
-    color: var(--cor-gray-900) !important;
-}
-
-.side-cart-footer .button:last-child {
+.side-cart-footer .ui-btn:last-child {
     margin-bottom: 0;
 }
 

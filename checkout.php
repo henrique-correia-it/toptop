@@ -119,7 +119,7 @@ $portes_por_pais = $portes_js ?? [];
                             </div>
                         </div>
                     </div>
-                    <div id="info-recolha" style="display:none; background:#f9f9f9; padding:15px; border-radius:7px; font-size:.85rem; border:1px solid #eee;">
+                    <div id="info-recolha" class="ck-pickup-box" style="display:none;">
                         <strong>Ponto de Recolha:</strong><br><?php echo htmlspecialchars((string)brand('address.pickup_label'), ENT_QUOTES, 'UTF-8'); ?>.
                     </div>
                 </div>
@@ -135,7 +135,7 @@ $portes_por_pais = $portes_js ?? [];
             <div id="stripe-container">
                 <div class="ck-pay-hd"><h3>Pagamento Seguro</h3></div>
                 <div id="payment-element"></div>
-                <div id="payment-errors" style="display:none; background:#fff1f1; border:1px solid #fecaca; color:#991b1b; padding:12px; border-radius:7px; font-size:.85rem; margin-top:15px; line-height:1.4;"></div>
+                <div id="payment-errors" class="ui-alert ui-alert--danger" style="display:none; margin-top:15px;"></div>
                 <?php echo ui_button('Pagar agora', ['id' => 'btn-pagar', 'variant' => 'primary', 'full' => true, 'class' => 'ck-btn', 'style' => 'margin-top:18px;']); ?>
             </div>
         </div>
@@ -367,7 +367,9 @@ function updateValidacao() {
     if (!avisoZona) {
         avisoZona = document.createElement('div');
         avisoZona.id = 'aviso-zona';
-        avisoZona.style.cssText = 'display:none; background:#fff1f1; border:1px solid #fecaca; color:#991b1b; padding:12px; border-radius:7px; font-size:.85rem; margin-bottom:15px; line-height:1.4;';
+        avisoZona.className = 'ui-alert ui-alert--danger';
+        avisoZona.style.display = 'none';
+        avisoZona.style.marginBottom = '15px';
         avisoZona.innerHTML = 'Só fazemos encomendas diretas para os países listados. Se é de fora, por favor contacte-nos através de <strong><?php echo htmlspecialchars((string)brand('email'), ENT_QUOTES, 'UTF-8'); ?></strong> para processarmos o seu pedido manualmente.';
         camposMorada.append(avisoZona);
     }

@@ -4,7 +4,7 @@
     --p-accent: var(--cor-accent);
     --p-accent-soft: var(--cor-accent-soft);
     --p-ink: var(--tema-ink);
-    --p-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --p-display: var(--font-serif);
 }
 
 .pagina-produtos .loja-header {
@@ -68,7 +68,7 @@
     width: 4px;
 }
 .filtros-sidebar::-webkit-scrollbar-thumb {
-    background-color: #ddd;
+    background-color: var(--cor-slate-200);
     border-radius: 4px;
 }
 
@@ -140,7 +140,7 @@
     border: none !important;
     box-shadow: none !important;
     transform: none !important;
-    color: var(--p-accent, #475569);
+    color: var(--p-accent);
 }
 
 .filtro-titulo svg {
@@ -278,7 +278,7 @@
 
 .filtro-checkbox:hover input[type="checkbox"]:checked + .custom-checkbox {
     background-color: var(--cor-slate-50);
-    border-color: #000000;
+    border-color: var(--cor-preto);
     transform: scale(1.06);
     box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
 }
@@ -325,7 +325,7 @@
     transition: color 0.2s ease;
 }
 .filtro-acoes .link-limpar:hover {
-    color: var(--p-accent, #111) !important;
+    color: var(--p-accent);
     background: transparent !important;
     transform: none !important;
 }
@@ -518,7 +518,7 @@
         width: 42px;
         height: 4px;
         border-radius: 999px;
-        background: #d9dde4;
+        background: var(--cor-slate-300);
         transform: translateX(-50%);
     }
     .filtros-mobile-header:active {

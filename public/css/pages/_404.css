@@ -7,7 +7,7 @@
     text-align: center;
     background-color: var(--cor-branco);
     color: var(--cor-ink);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .container-404 {
@@ -26,8 +26,8 @@
 .gold-hanger {
     width: 120px;
     height: 120px;
-    color: #D4AF37; /* Elegant Gold */
-    filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.2));
+    color: var(--cor-accent);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
     animation: gentleSwing 6s ease-in-out infinite;
     transform-origin: 50% 10%;
 }
@@ -40,7 +40,7 @@
 /* Content */
 .error-code {
     display: block;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-display);
     font-size: 120px;
     font-weight: 900;
     line-height: 1;
@@ -50,7 +50,7 @@
 }
 
 .titulo-404 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-display);
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 700;
     color: var(--cor-ink);
@@ -90,7 +90,7 @@
 }
 
 .game-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-display);
     font-size: 1.5rem;
     margin-bottom: 30px;
     color: var(--cor-ink);
@@ -148,28 +148,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #eee;
+    border: 1px solid var(--cor-slate-200);
     border-radius: 8px;
     background: var(--cor-branco);
 }
 
 .card-front {
-    background: #f9f9f9;
-    border: 1px solid #e0e0e0;
+    background: var(--cor-slate-50);
+    border: 1px solid var(--cor-slate-200);
     transform: rotateY(0deg);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .memory-card:not(.flipped):not(.matched):hover .card-front {
-    border-color: #D4AF37;
-    background: #ffffff;
+    border-color: var(--cor-accent);
+    background: var(--cor-branco);
 }
 
 .card-front::after {
     content: '';
     width: 20px;
     height: 20px;
-    background: #D4AF37;
+    background: var(--cor-accent);
     border-radius: 50%;
     opacity: 0.3;
 }
@@ -178,12 +178,12 @@
     background: var(--cor-branco);
     transform: rotateY(180deg);
     font-size: 2rem;
-    border-color: #D4AF37;
+    border-color: var(--cor-accent);
 }
 
 .memory-card.matched .card-back {
-    background: #fffdf5;
-    border-color: #D4AF37;
+    background: var(--tema-accent-tinte);
+    border-color: var(--cor-accent);
 }
 
 .game-info {
@@ -242,7 +242,7 @@
 }
 
 .win-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-display);
     font-size: 2rem;
     margin-bottom: 15px;
     color: var(--cor-ink);
@@ -256,7 +256,7 @@
 
 #final-attempts {
     font-weight: 700;
-    color: #D4AF37;
+    color: var(--cor-accent);
 }
 
 /* Responsiveness */

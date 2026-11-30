@@ -11,9 +11,9 @@
     --i-line: var(--tema-linha);
     --i-accent: var(--cor-accent);
     --i-accent-soft: var(--cor-accent-soft);
-    --i-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --i-display: var(--font-serif);
     --i-ease: cubic-bezier(.22, .61, .25, 1);
-    --i-radius: 18px;
+    --i-radius: var(--radius-card);
 
     max-width: 1100px;
     margin-inline: auto;
@@ -510,9 +510,9 @@
     margin-bottom: 1.2rem;
     padding: .9rem 1rem;
     border-radius: 12px;
-    background: #FCEFEF;
-    border: 1px solid #E9C9C9;
-    color: var(--cor-erro, #c0392b);
+    background: var(--cor-perigo-bg);
+    border: 1px solid var(--cor-perigo-borda-forte);
+    color: var(--cor-erro);
     font-size: .9rem;
     text-align: left;
 }
@@ -605,8 +605,8 @@
     opacity: 1;
 }
 .troca-card .troca-del-card:hover {
-    background: var(--cor-erro, #c0392b);
-    border-color: var(--cor-erro, #c0392b);
+    background: var(--cor-erro);
+    border-color: var(--cor-erro);
     color: var(--cor-branco);
 }
 
@@ -644,8 +644,8 @@
     opacity: 1;
 }
 .troca-item .troca-del-item:hover {
-    background: color-mix(in srgb, var(--cor-erro, #c0392b) 14%, transparent);
-    color: var(--cor-erro, #c0392b);
+    background: color-mix(in srgb, var(--cor-erro) 14%, transparent);
+    color: var(--cor-erro);
 }
 
 /* BotÃƒÂ£o "adicionar linha" */

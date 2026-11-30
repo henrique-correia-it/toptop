@@ -104,7 +104,7 @@
 }
 
 .guia-ctrl-btn.remove:hover {
-    background: #fee2e2;
+    background: var(--cor-perigo-borda);
     color: var(--cor-perigo);
 }
 

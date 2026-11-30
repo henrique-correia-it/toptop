@@ -4,22 +4,23 @@ main.sucesso-main {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px !important;
-    max-width: none !important;
-    background: #f9f9f9;
+    padding: 40px 20px;
+    max-width: none;
+    background: var(--cor-fundo-pagina);
 }
 
 .sc-card {
-    background: var(--cor-branco);
-    border-radius: 20px;
-    box-shadow: 0 8px 40px rgba(0,0,0,.08);
+    background: var(--cor-superficie-cartao);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    box-shadow: var(--sombra-subtil);
     max-width: 520px;
     width: 100%;
     padding: 56px 48px;
     text-align: center;
 }
 
-/* â”€â”€ Icon â”€â”€ */
+/* ── Icon ── */
 .sc-icon-wrap {
     width: 88px;
     height: 88px;
@@ -29,9 +30,9 @@ main.sucesso-main {
     justify-content: center;
     margin: 0 auto 32px;
 }
-.sc-icon-wrap.verde   { background: #eafaf0; }
-.sc-icon-wrap.laranja { background: #fff8ec; }
-.sc-icon-wrap.vermelho{ background: #fff0f0; }
+.sc-icon-wrap.verde   { background: var(--cor-sucesso-bg); }
+.sc-icon-wrap.laranja { background: var(--cor-aviso-alert-bg); }
+.sc-icon-wrap.vermelho{ background: var(--cor-perigo-bg); }
 
 /* Checkmark animation */
 .sc-icon-wrap.verde svg { animation: pop .4s cubic-bezier(.18,.89,.32,1.28) both; }
@@ -56,8 +57,9 @@ main.sucesso-main {
 }
 
 .sc-card h1 {
-    font-size: 1.65rem;
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    font-weight: 500;
     color: var(--cor-preto-suave);
     margin: 0 0 14px;
     line-height: 1.2;

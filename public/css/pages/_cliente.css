@@ -17,7 +17,7 @@ main.cliente-area-page {
     align-items: center;
     justify-content: center;
     padding: 56px 18px;
-    background: var(--cor-slate-50);
+    background: var(--cor-fundo-pagina);
 }
 
 .cliente-auth-page .login-container {
@@ -27,13 +27,15 @@ main.cliente-area-page {
 .cliente-auth-page .login-card {
     width: 100%;
     padding: 34px;
-    border: 1px solid #e6eaf0;
-    border-radius: 12px;
-    background: var(--cor-branco);
-    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--sombra-subtil);
 }
 
 .cliente-auth-page .login-card h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
     margin: 0 0 8px;
     color: var(--cor-gray-900);
     font-size: 1.65rem;
@@ -42,7 +44,7 @@ main.cliente-area-page {
 
 .cliente-auth-copy {
     margin: 0 0 22px;
-    color: #667085;
+    color: var(--cor-slate-500);
     font-size: 0.92rem;
     line-height: 1.5;
 }
@@ -78,16 +80,16 @@ main.cliente-area-page {
 
 .cliente-auth-page .auth-message.error,
 .cliente-area-page .auth-message.error {
-    border: 1px solid #fee2e2;
+    border: 1px solid var(--cor-perigo-borda);
     background: var(--cor-perigo-bg);
-    color: #b91c1c;
+    color: var(--cor-perigo-texto);
 }
 
 .cliente-auth-page .auth-message.success,
 .cliente-area-page .auth-message.success {
-    border: 1px solid #dcfce7;
+    border: 1px solid var(--cor-sucesso-borda);
     background: var(--cor-sucesso-bg);
-    color: #15803d;
+    color: var(--cor-sucesso-texto);
 }
 
 /* --- CHECKBOX --- */
@@ -102,7 +104,7 @@ main.cliente-area-page {
 }
 
 .cliente-check-text {
-    color: #4b5563;
+    color: var(--cor-slate-600);
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.4;
@@ -179,7 +181,7 @@ main.cliente-area-page {
 
 .cliente-check:hover input:checked ~ .cliente-custom-check {
     background-color: var(--cor-slate-50);
-    border-color: #000000;
+    border-color: var(--cor-preto);
     transform: scale(1.06);
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
 }
@@ -293,10 +295,10 @@ main.cliente-area-page {
     gap: 10px;
     min-height: 48px;
     padding: 0 32px;
-    border: 1px solid var(--cor-texto, #111);
+    border: 1px solid var(--cor-cta-bg);
     border-radius: 99px;
-    background: var(--cor-texto, #111);
-    color: var(--cor-fundo, #fff);
+    background: var(--cor-cta-bg);
+    color: var(--cor-cta-texto);
     font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
@@ -305,15 +307,15 @@ main.cliente-area-page {
 }
 
 .btn-premium:hover {
-    background: var(--cor-cinza-escuro);
-    border-color: var(--cor-cinza-escuro);
+    background: var(--cor-cta-hover);
+    border-color: var(--cor-cta-hover);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .btn-premium-secondary {
     background: var(--cor-branco);
-    color: var(--cor-texto, #111);
+    color: var(--cor-texto);
     border-color: var(--cor-slate-200);
 }
 
@@ -365,7 +367,7 @@ main.cliente-area-page {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--cor-gray-900), #374151);
+    background: linear-gradient(135deg, var(--cor-gray-900), var(--cor-slate-700));
     color: var(--cor-branco);
     font-size: 1.2rem;
     font-weight: 700;
@@ -449,7 +451,7 @@ main.cliente-area-page {
 
 .cliente-sidebar nav a.logout-link:hover {
     background: var(--cor-perigo-bg);
-    color: #dc2626;
+    color: var(--cor-perigo-hover);
 }
 
 /* =============================================
@@ -497,17 +499,17 @@ main.cliente-area-page {
     flex-direction: column;
     gap: 4px;
     padding: 24px;
-    border: 1px solid #e6eaf0;
-    border-radius: 16px;
-    background: var(--cor-branco);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--sombra-subtil);
     color: inherit;
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .cliente-card:hover {
-    border-color: var(--cor-texto, #111);
+    border-color: var(--cor-texto);
     box-shadow: 0 12px 34px rgba(15, 23, 42, 0.12);
     transform: translateY(-3px);
 }
@@ -560,19 +562,19 @@ main.cliente-area-page {
 .cliente-panel {
     margin-bottom: 24px;
     padding: 0;
-    border: 1px solid var(--cor-slate-200);
-    border-radius: 20px;
-    background: var(--cor-branco);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--sombra-subtil);
     overflow: hidden;
 }
 
 .cliente-panel-danger {
-    border-color: var(--cor-erro, #c0392b);
+    border-color: var(--cor-erro);
 }
 
 .cliente-panel-danger .cliente-panel-head h2 {
-    color: var(--cor-erro, #c0392b);
+    color: var(--cor-erro);
 }
 
 .cliente-form-grid input:disabled {
@@ -580,7 +582,7 @@ main.cliente-area-page {
     color: var(--cor-slate-400);
     cursor: not-allowed;
     pointer-events: none;
-    border-color: #e9eef4;
+    border-color: var(--cor-slate-150);
     opacity: 1;
 }
 
@@ -596,7 +598,7 @@ main.cliente-area-page {
 .dados-inline-erro {
     min-height: 1.4em;
     margin: 8px 0 4px;
-    color: var(--cor-erro, #c0392b);
+    color: var(--cor-erro);
     font-size: 0.85rem;
     font-weight: 600;
 }
@@ -705,16 +707,16 @@ main.cliente-area-page {
 .cliente-orders-table {
     width: 100%;
     border-collapse: collapse;
-    color: #334054;
+    color: var(--cor-slate-700);
     font-size: 0.9rem;
 }
 
 .cliente-orders-table th {
     height: 44px;
     padding: 0 18px;
-    border-bottom: 1px solid #eef2f7;
+    border-bottom: 1px solid var(--cor-slate-150);
     background: var(--cor-slate-50);
-    color: #667085;
+    color: var(--cor-slate-500);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -737,7 +739,7 @@ main.cliente-area-page {
 }
 
 .cliente-orders-table tbody tr:hover {
-    background: #fcfdfe;
+    background: var(--cor-slate-50);
 }
 
 .cliente-orders-table tbody tr:last-child td {
@@ -924,37 +926,37 @@ main.cliente-area-page {
 
 .status-pago {
     background: var(--cor-sucesso-bg);
-    color: #15803d;
+    color: var(--cor-sucesso-texto);
 }
 
 .status-em-processamento {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--cor-info-bg);
+    color: var(--cor-info-texto);
 }
 
 .status-enviado {
-    background: #f0f9ff;
-    color: #0369a1;
+    background: var(--cor-info-bg);
+    color: var(--cor-info-texto);
 }
 
 .status-entregue {
     background: var(--cor-sucesso-bg);
-    color: #15803d;
+    color: var(--cor-sucesso-texto);
 }
 
 .status-cancelada {
     background: var(--cor-perigo-bg);
-    color: #dc2626;
+    color: var(--cor-perigo-hover);
 }
 
 .status-a-aguardar-pagamento {
-    background: #fefce8;
-    color: #a16207;
+    background: var(--cor-badge-accent-bg);
+    color: var(--cor-badge-accent-texto);
 }
 
 .status-incompleta {
-    background: #f9fafb;
-    color: #6b7280;
+    background: var(--cor-slate-50);
+    color: var(--cor-slate-500);
 }
 
 /* --- ITEM DE ENCOMENDA (detalhe) --- */
@@ -1064,7 +1066,7 @@ main.cliente-area-page {
 
 .cliente-address-card.is-principal {
     border-color: var(--cor-gray-900);
-    background: #fcfdfe;
+    background: var(--cor-slate-50);
     border-width: 1.5px;
 }
 
@@ -1183,7 +1185,7 @@ main.cliente-area-page {
 .cliente-form-grid .cliente-form-field {
     display: grid;
     gap: 6px;
-    color: #475467;
+    color: var(--cor-slate-600);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -1258,7 +1260,7 @@ main.cliente-area-page {
 
 .cliente-morada-text {
     margin: 0;
-    color: #334054;
+    color: var(--cor-slate-700);
     font-size: 0.9rem;
     line-height: 1.7;
     text-align: left;
@@ -1319,7 +1321,7 @@ main.cliente-area-page {
     margin-left: 8px;
     padding: 2px 8px;
     background: var(--cor-sucesso-bg);
-    color: #15803d;
+    color: var(--cor-sucesso-texto);
     border-radius: 5px;
     font-size: 0.72rem;
     font-weight: 700;
@@ -1405,7 +1407,7 @@ main.cliente-area-page {
 
     .cliente-sidebar nav a.active {
         background: var(--cor-branco);
-        color: var(--cor-texto, #111);
+        color: var(--cor-texto);
         box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
     }
 

@@ -9,9 +9,9 @@
     --c-line: var(--tema-linha);
     --c-accent: var(--cor-accent);
     --c-accent-soft: var(--cor-accent-soft);
-    --c-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --c-display: var(--font-serif);
     --c-ease: cubic-bezier(.22, .61, .25, 1);
-    --c-radius: 18px;
+    --c-radius: var(--radius-card);
 
     max-width: 1180px;
     margin-inline: auto;
@@ -287,9 +287,9 @@
     border-color: transparent;
     color: var(--cor-branco);
 }
-.pagina-contacto .contacto-social-link.wa:hover { background: #25D366; }
-.pagina-contacto .contacto-social-link.ig:hover { background: #E1306C; }
-.pagina-contacto .contacto-social-link.fb:hover { background: #1877F2; }
+.pagina-contacto .contacto-social-link.wa:hover { background: var(--cor-social-wa); }
+.pagina-contacto .contacto-social-link.ig:hover { background: var(--cor-social-ig); }
+.pagina-contacto .contacto-social-link.fb:hover { background: var(--cor-social-fb); }
 
 /* ---- FORMULÃRIO ---- */
 .pagina-contacto .form-coluna label {

@@ -13,11 +13,12 @@
 
 .cart-header h1,
 .cart-header h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--cor-texto);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+    font-weight: 500;
+    color: var(--cor-texto-pagina);
+    text-transform: none;
+    letter-spacing: -0.01em;
     margin: 0;
 }
 
@@ -118,7 +119,7 @@
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #16a34a;
+    background: var(--cor-sucesso);
 }
 
 .cart-sum-row.total {
