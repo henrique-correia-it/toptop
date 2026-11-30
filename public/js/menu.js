@@ -53,15 +53,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (hamburgerBtn && menuNav && menuOverlay) {
-        const atualizarAlturaHeader = () => {
-            if (!siteHeader) return;
-            document.documentElement.style.setProperty('--site-header-height', `${siteHeader.offsetHeight}px`);
-        };
+    const atualizarAlturaHeader = () => {
+        if (!siteHeader) return;
+        document.documentElement.style.setProperty('--site-header-height', `${siteHeader.offsetHeight}px`);
+    };
 
+    const fixarHeaderVisivel = () => {
+        if (!siteHeader) return;
+        siteHeader.classList.remove('is-hidden', 'is-tracking-top');
+        siteHeader.style.transform = '';
+        atualizarAlturaHeader();
+    };
+    window.ttFixHeaderOnPanelOpen = fixarHeaderVisivel;
+
+    if (hamburgerBtn && menuNav && menuOverlay) {
         const abrirMenu = () => {
             window.dispatchEvent(new CustomEvent('app:close-side-cart'));
             window.dispatchEvent(new CustomEvent('app:close-search'));
+            fixarHeaderVisivel();
             menuNav.classList.add('ativo');
             menuOverlay.classList.add('ativo');
             hamburgerBtn.classList.add('ativo');
@@ -109,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         atualizarAlturaHeader();
+        window.addEventListener('load', atualizarAlturaHeader, { once: true });
         window.addEventListener('resize', onResize, { passive: true });
         window.addEventListener('orientationchange', onResize, { passive: true });
 

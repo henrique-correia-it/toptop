@@ -103,6 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.dispatchEvent(new CustomEvent("app:close-main-nav"));
     window.dispatchEvent(new CustomEvent("app:close-search"));
+    if (typeof window.ttFixHeaderOnPanelOpen === "function") {
+      window.ttFixHeaderOnPanelOpen();
+    }
     renderSideCart();
     if (sideCart) sideCart.classList.add("ativo");
     if (sideCartOverlay) sideCartOverlay.classList.add("ativo");

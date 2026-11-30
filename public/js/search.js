@@ -109,7 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarEstadoBotaoPesquisa(false);
     if (estavaAberto) {
       document.body.classList.remove("app-panel-open");
-      document.body.style.overflow = "";
+      if (window.ttScrollLock) window.ttScrollLock.unlock("search");
+      else document.body.style.overflow = "";
     }
 
     document.querySelectorAll(".search-results-container").forEach((container) => {
@@ -123,12 +124,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const openSearch = () => {
       window.dispatchEvent(new CustomEvent("app:close-main-nav"));
       window.dispatchEvent(new CustomEvent("app:close-side-cart"));
+      if (typeof window.ttFixHeaderOnPanelOpen === "function") {
+        window.ttFixHeaderOnPanelOpen();
+      }
       renderHistory();
       setAssistVisible(true);
       searchOverlay.classList.add("ativo");
       atualizarEstadoBotaoPesquisa(true);
       document.body.classList.add("app-panel-open");
-      document.body.style.overflow = "hidden";
+      if (window.ttScrollLock) window.ttScrollLock.lock("search");
+      else document.body.style.overflow = "hidden";
       setTimeout(() => searchInputMobile?.focus(), 260);
     };
 

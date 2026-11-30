@@ -633,6 +633,22 @@
 
     /* Reduz o espaÃƒÂ§o entre os ÃƒÂ­cones no mobile */
 
+    /* Evita quebra do sticky quando body está com overflow: hidden em scroll > 0 */
+    body.app-panel-open {
+        padding-top: var(--site-header-height, 65px);
+    }
+
+    body.app-panel-open .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        transform: none !important;
+        transition: none !important;
+        z-index: calc(var(--z-overlay, 1000) + 10);
+    }
+
     /* Overlay do Menu Hamburger */
     .menu-overlay {
         display: block;
@@ -644,7 +660,7 @@
         height: calc(100dvh - var(--site-header-height, 101px));
         background-color: rgba(0, 0, 0, 0.25);
         backdrop-filter: blur(4px);
-        z-index: 98;
+        z-index: var(--z-overlay, 1000);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.32s ease;
@@ -670,7 +686,7 @@
         max-height: calc(100dvh - var(--site-header-height, 101px));
         background-color: var(--cor-branco);
         box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
-        z-index: 99;
+        z-index: calc(var(--z-overlay, 1000) + 5);
         opacity: 0;
         pointer-events: none;
         transform: translateY(-24px);
@@ -948,7 +964,7 @@
     width: 100%;
     height: calc(100vh - var(--site-header-height, 101px));
     height: calc(100dvh - var(--site-header-height, 101px));
-    z-index: 99;
+    z-index: calc(var(--z-overlay, 1000) + 5);
     align-items: flex-start;
     justify-content: center;
     padding: 26px 18px;
@@ -1287,7 +1303,7 @@
 }
 
 .search-quick-links a::after {
-    content: "Ã¢â€ â€™";
+    content: "\2192";
     color: var(--cor-slate-300);
     font-size: 1rem;
     transition: color 0.2s ease, transform 0.2s ease;
