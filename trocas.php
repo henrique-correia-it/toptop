@@ -73,11 +73,14 @@ $troca_icone = function ($chave) use ($troca_icones, $troca_icone_default) {
 ?>
 
 <main class="pagina-info info-premium<?php echo $ed ? ' troca-editavel' : ''; ?>"<?php echo $ed ? ' data-troca-editor' : ''; ?>>
-    <div class="pagina-info-header">
-        <p class="info-kicker"<?php echo $ed ? ' data-field="kicker" contenteditable="true" data-placeholder="Kicker (ex: Apoio ao Cliente)"' : ''; ?>><?php echo htmlspecialchars($trocas['kicker']); ?></p>
-        <h2<?php echo $ed ? ' data-field="titulo" contenteditable="true" data-placeholder="Título da página"' : ''; ?>><?php echo htmlspecialchars($trocas['titulo']); ?></h2>
-        <p<?php echo $ed ? ' data-field="intro" contenteditable="true" data-placeholder="Texto introdutório"' : ''; ?>><?php echo htmlspecialchars($trocas['intro']); ?></p>
-    </div>
+    <?php echo ui_page_header((string)$trocas['titulo'], [
+        'layout'         => 'editorial',
+        'kicker'         => (string)$trocas['kicker'],
+        'subtitle'       => (string)$trocas['intro'],
+        'kicker_attrs'   => $ed ? ['data-field' => 'kicker', 'contenteditable' => 'true', 'data-placeholder' => 'Kicker (ex: Apoio ao Cliente)'] : [],
+        'title_attrs'    => $ed ? ['data-field' => 'titulo', 'contenteditable' => 'true', 'data-placeholder' => 'Título da página'] : [],
+        'subtitle_attrs' => $ed ? ['data-field' => 'intro', 'contenteditable' => 'true', 'data-placeholder' => 'Texto introdutório'] : [],
+    ]); ?>
 
     <div class="info-grid">
         <?php foreach ($trocas['cards'] as $card):

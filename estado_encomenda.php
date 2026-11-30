@@ -274,10 +274,11 @@ $data_formatada_pt = sprintf(
 <main class="pagina-info">
 <div class="acomp-wrap">
 
-    <div class="acomp-header">
-        <h1>Encomenda #<?php echo (int)$encomenda_id; ?></h1>
-        <p>Realizada em <?php echo htmlspecialchars($data_formatada_pt, ENT_QUOTES, 'UTF-8'); ?></p>
-    </div>
+    <?php echo ui_page_header('Encomenda #' . (int)$encomenda_id, [
+        'layout'   => 'editorial',
+        'kicker'   => 'Acompanhamento',
+        'subtitle' => 'Realizada em ' . $data_formatada_pt,
+    ]); ?>
 
     <!-- ── TIMELINE ── -->
     <div class="acomp-card">

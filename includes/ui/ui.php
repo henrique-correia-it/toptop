@@ -809,6 +809,47 @@ if (!function_exists('ui_page_header')) {
             return $html;
         }
 
+        if (($opts['layout'] ?? '') === 'editorial') {
+            $align = ($opts['align'] ?? 'left') === 'center' ? 'center' : 'left';
+            $cls = 'ui-editorial-header' . ($align === 'center' ? ' ui-editorial-header--center' : '');
+            if (!empty($opts['class'])) {
+                $cls .= ' ' . $opts['class'];
+            }
+            $wrapAttrs = is_array($opts['attrs'] ?? null) ? $opts['attrs'] : [];
+            $wrapAttrs['class'] = trim($cls . ' ' . ($wrapAttrs['class'] ?? ''));
+
+            $html = '<header' . ui_attrs($wrapAttrs) . '>';
+
+            $kicker = isset($opts['kicker']) ? (string)$opts['kicker'] : '';
+            $kickerAttrs = is_array($opts['kicker_attrs'] ?? null) ? $opts['kicker_attrs'] : [];
+            if ($kicker !== '' || !empty($kickerAttrs)) {
+                $kickerAttrs['class'] = trim('ui-editorial-header__kicker ' . ($kickerAttrs['class'] ?? ''));
+                $html .= '<p' . ui_attrs($kickerAttrs) . '>' . ui_e($kicker) . '</p>';
+            }
+
+            $tag = $opts['heading_tag'] ?? 'h1';
+            if (!in_array($tag, ['h1', 'h2', 'h3'], true)) {
+                $tag = 'h1';
+            }
+            $titleAttrs = is_array($opts['title_attrs'] ?? null) ? $opts['title_attrs'] : [];
+            $titleAttrs['class'] = trim('ui-editorial-header__title ' . ($titleAttrs['class'] ?? ''));
+            $html .= '<' . $tag . ui_attrs($titleAttrs) . '>' . ui_e($title) . '</' . $tag . '>';
+
+            $subtitle = isset($opts['subtitle']) ? (string)$opts['subtitle'] : '';
+            $subtitleAttrs = is_array($opts['subtitle_attrs'] ?? null) ? $opts['subtitle_attrs'] : [];
+            if ($subtitle !== '' || !empty($subtitleAttrs)) {
+                $subtitleAttrs['class'] = trim('ui-editorial-header__subtitle ' . ($subtitleAttrs['class'] ?? ''));
+                $html .= '<p' . ui_attrs($subtitleAttrs) . '>' . ui_e($subtitle) . '</p>';
+            }
+
+            if (!empty($opts['extra_html'])) {
+                $html .= '<div class="ui-editorial-header__extra">' . (string)$opts['extra_html'] . '</div>';
+            }
+
+            $html .= '</header>';
+            return $html;
+        }
+
         $center = !empty($opts['center']);
         $cls = 'ui-page-header' . ($center ? ' ui-page-header--center' : '');
         if (!empty($opts['class'])) {

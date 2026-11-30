@@ -423,10 +423,13 @@ if ($pagina_atual < $total_paginas) {
 include 'templates/header.php';
 ?>
 <main class="pagina-produtos animate-entry">
-    <div class="loja-header">
-        <p class="loja-kicker"><?php echo !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo'; ?></p>
-        <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
-    </div>
+    <?php echo ui_page_header(
+        !empty($termo_pesquisa) ? 'Resultados para "' . $termo_pesquisa . '"' : 'Produtos',
+        [
+            'layout' => 'editorial',
+            'kicker' => !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo',
+        ]
+    ); ?>
     <div class="mobile-filter-bar">
         <?php
         $badgeHtml = '<span class="filtros-count-badge" id="filtros-count-badge"' . ($total_filtros_ativos > 0 ? '' : ' hidden') . '>' . (int)$total_filtros_ativos . '</span>';

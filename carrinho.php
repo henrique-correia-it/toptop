@@ -6,9 +6,10 @@ $noindex = true;
 include 'templates/header.php';
 ?> 
 <main class="pagina-carrinho">
-    <div class="cart-header">
-        <h1>O Meu Carrinho</h1>
-    </div>
+    <?php echo ui_page_header('O Meu Carrinho', [
+        'layout' => 'editorial',
+        'kicker' => 'Cesto',
+    ]); ?>
 
     <noscript>
         <div class="ui-alert ui-alert--warning" role="alert" style="max-width:900px;margin:0 auto 20px;">

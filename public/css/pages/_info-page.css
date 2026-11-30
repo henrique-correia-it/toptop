@@ -24,60 +24,6 @@
     animation: fadeInPage 0.7s var(--i-ease, ease-out);
 }
 
-/* ---- CABEÃƒâ€¡ALHO (kicker + tÃƒÂ­tulo serif) ---- */
-.pagina-info-header {
-    text-align: center;
-    margin-bottom: clamp(2.6rem, 5vw, 4rem);
-}
-.pagina-info .info-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    max-width: none;
-    margin: 0 auto 1rem;
-    font-size: .7rem;
-    font-weight: 600;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: var(--i-accent);
-}
-.pagina-info .info-kicker::before,
-.pagina-info .info-kicker::after {
-    content: "";
-    width: 24px;
-    height: 1.5px;
-    background: currentColor;
-    opacity: .55;
-}
-.pagina-info-header h1,
-.pagina-info-header h2 {
-    display: block;
-    font-family: var(--i-display);
-    font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -.01em;
-    color: var(--i-ink);
-    text-transform: none;
-    margin: 0 0 1rem;
-    /* anula o gradient-clip antigo */
-    background: none;
-    -webkit-text-fill-color: currentColor;
-}
-.pagina-info-header p {
-    max-width: 38rem;
-    margin: 0 auto;
-    font-size: clamp(1rem, 1.3vw, 1.1rem);
-    line-height: 1.7;
-    color: var(--i-muted);
-}
-.pagina-info-header p a {
-    color: var(--i-accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-}
-
 /* ---- BLOCO GENÃƒâ€°RICO (ex.: formulÃƒÂ¡rio consultar-encomenda) ---- */
 .pagina-info .info-bloco {
     background: var(--i-surface);

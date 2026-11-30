@@ -42,14 +42,12 @@ include 'templates/header.php';
 ?>
 
 <main class="pagina-info info-premium">
-    <div class="pagina-info-header">
-        <p class="info-kicker">Acompanhamento</p>
-        <h1>Consultar Encomenda</h1>
-        <p>Insira o número da sua encomenda e o email utilizado na compra para aceder à página de acompanhamento.</p>
-        <?php if (is_cliente_logged_in()): ?>
-            <p><a href="/minha-conta/encomendas">Ver encomendas da minha conta</a></p>
-        <?php endif; ?>
-    </div>
+    <?php echo ui_page_header('Consultar Encomenda', [
+        'layout'     => 'editorial',
+        'kicker'     => 'Acompanhamento',
+        'subtitle'   => 'Insira o número da sua encomenda e o email utilizado na compra para aceder à página de acompanhamento.',
+        'extra_html' => is_cliente_logged_in() ? '<p><a href="/minha-conta/encomendas">Ver encomendas da minha conta</a></p>' : '',
+    ]); ?>
 
     <div class="info-bloco info-bloco-estreito">
         <?php if ($erro): ?>

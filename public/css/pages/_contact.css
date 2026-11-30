@@ -18,11 +18,7 @@
     padding: clamp(2.6rem, 5vw, 4.6rem) clamp(20px, 5vw, 40px) clamp(4rem, 7vw, 6.5rem);
 }
 
-/* ---- HERO / INTRO ---- */
-.contacto-hero {
-    text-align: center;
-    margin-bottom: clamp(2.6rem, 5vw, 4rem);
-}
+/* ---- TÍTULO DE SECÇÃO INTERNA (ex.: mapa) ---- */
 .pagina-contacto .contacto-kicker {
     display: inline-flex;
     align-items: center;
@@ -52,14 +48,6 @@
     letter-spacing: -.01em;
     color: var(--c-ink);
     margin: 0 0 1rem;
-}
-.pagina-contacto .contacto-sub {
-    max-width: 38rem;
-    margin: 0 auto;
-    font-size: clamp(1rem, 1.3vw, 1.1rem);
-    line-height: 1.7;
-    color: var(--c-muted);
-    text-align: center;
 }
 
 /* ---- GRID (dois cartÃµes) ---- */
