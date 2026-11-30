@@ -545,13 +545,22 @@
 /* ==========================================================================
    ANIMAÇÃO DE CORTINAS (HOME PRELOADER)
    ========================================================================== */
+html.home-preloader-active,
+body.home-preloader-active {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+}
+
 .premium-preloader {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     z-index: calc(var(--z-modal, 2000) + 50);
-    pointer-events: none;
+    pointer-events: auto;
+    touch-action: none;
     overflow: hidden;
     display: flex;
     align-items: center;

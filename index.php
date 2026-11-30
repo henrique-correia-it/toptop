@@ -178,20 +178,81 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
     var tenMinutes = 10 * 60 * 1000;
 
     if (lastVisit && (now - parseInt(lastVisit, 10) < tenMinutes)) {
-        preloader.style.display = 'none';
-    } else {
-        try {
-            localStorage.setItem(curtainKey, String(now));
-        } catch (e) {}
+        preloader.remove();
+        return;
+    }
 
-        document.addEventListener("DOMContentLoaded", function() {
-            setTimeout(function() {
-                preloader.classList.add('open');
-                setTimeout(function() {
-                    preloader.remove();
-                }, 1600);
-            }, 800);
-        });
+    try {
+        localStorage.setItem(curtainKey, String(now));
+    } catch (e) {}
+
+    var rootEl = document.documentElement;
+    var bodyEl = document.body;
+    var finished = false;
+    var failsafeTimer = null;
+    var scrollKeys = {
+        ArrowUp: true,
+        ArrowDown: true,
+        PageUp: true,
+        PageDown: true,
+        Home: true,
+        End: true,
+        ' ': true,
+        Spacebar: true
+    };
+
+    var preventScrollEvent = function(event) {
+        event.preventDefault();
+    };
+
+    var preventScrollKeys = function(event) {
+        if (scrollKeys[event.key]) {
+            event.preventDefault();
+        }
+    };
+
+    rootEl.classList.add('home-preloader-active');
+    if (bodyEl) {
+        bodyEl.classList.add('home-preloader-active');
+    }
+    window.scrollTo(0, 0);
+
+    window.addEventListener('wheel', preventScrollEvent, { passive: false });
+    window.addEventListener('touchmove', preventScrollEvent, { passive: false });
+    window.addEventListener('keydown', preventScrollKeys);
+
+    var finishPreloader = function() {
+        if (finished) return;
+        finished = true;
+        if (failsafeTimer) {
+            clearTimeout(failsafeTimer);
+            failsafeTimer = null;
+        }
+        rootEl.classList.remove('home-preloader-active');
+        if (bodyEl) {
+            bodyEl.classList.remove('home-preloader-active');
+        }
+        window.removeEventListener('wheel', preventScrollEvent);
+        window.removeEventListener('touchmove', preventScrollEvent);
+        window.removeEventListener('keydown', preventScrollKeys);
+        window.removeEventListener('pagehide', finishPreloader);
+        preloader.remove();
+    };
+
+    var startPreloader = function() {
+        setTimeout(function() {
+            preloader.classList.add('open');
+            setTimeout(finishPreloader, 1350);
+        }, 800);
+    };
+
+    failsafeTimer = setTimeout(finishPreloader, 4000);
+    window.addEventListener('pagehide', finishPreloader, { once: true });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startPreloader, { once: true });
+    } else {
+        startPreloader();
     }
 })();
 </script>
