@@ -141,7 +141,7 @@ if (!isset($_GET['dev_preview'])) {
 }
 
 $titulo_pagina = 'Encomenda Confirmada';
-$descricao_pagina = 'Obrigado pela tua compra na TopTop! A tua encomenda foi recebida com sucesso.';
+$descricao_pagina = 'Obrigado pela tua compra na ' . brand('name') . '! A tua encomenda foi recebida com sucesso.';
 include 'templates/header.php';
 ?>
 
@@ -177,11 +177,12 @@ include 'templates/header.php';
             <div class="sc-btns">
                 <?php if ($encomenda_id && $token): ?>
                     <?php echo ui_button('Acompanhar Encomenda', [
-                        'href'  => '/estado_encomenda?id=' . $encomenda_id . '&token=' . urlencode($token),
-                        'class' => 'sc-btn-primary',
+                        'href'    => '/estado_encomenda?id=' . $encomenda_id . '&token=' . urlencode($token),
+                        'variant' => 'primary',
+                        'full'    => true,
                     ]); ?>
                 <?php endif; ?>
-                <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'class' => 'sc-btn-secondary']); ?>
+                <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'full' => true]); ?>
             </div>
 
         <?php elseif ($estado === 'aguardar'): ?>
@@ -208,11 +209,12 @@ include 'templates/header.php';
             <div class="sc-btns">
                 <?php if ($encomenda_id && $token): ?>
                     <?php echo ui_button('Ver Estado da Encomenda', [
-                        'href'  => '/estado_encomenda?id=' . $encomenda_id . '&token=' . urlencode($token),
-                        'class' => 'sc-btn-primary',
+                        'href'    => '/estado_encomenda?id=' . $encomenda_id . '&token=' . urlencode($token),
+                        'variant' => 'primary',
+                        'full'    => true,
                     ]); ?>
                 <?php endif; ?>
-                <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'class' => 'sc-btn-secondary']); ?>
+                <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'full' => true]); ?>
             </div>
 
         <?php else: /* falhou */ ?>
@@ -238,7 +240,7 @@ include 'templates/header.php';
             <hr class="sc-divider">
 
             <div class="sc-btns">
-                <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'class' => 'sc-btn-primary']); ?>
+                <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'variant' => 'primary', 'full' => true]); ?>
             </div>
 
         <?php endif; ?>

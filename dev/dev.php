@@ -1,13 +1,10 @@
 <?php
-require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/formatters.php';
 require_once __DIR__ . '/../config/csrf.php';
 
-// Segurança: Apenas DEVs podem entrar
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true || $_SESSION['admin_role'] !== 'desenvolvedor') {
-    header("Location: /admin/admin.php");
-    exit;
-}
+// Segurança: Apenas DEVs podem entrar (quando o painel dev local estiver ativo)
+require_developer('/admin/admin.php');
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/cliente_auth.php';

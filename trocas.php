@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/config/brand.php';
 $titulo_pagina = 'Trocas e Devoluções';
-$descricao_pagina = 'Política de trocas da TopTop: prazos, condições e como proceder. Trocas simples até 6 dias após a receção da tua encomenda.';
+$descricao_pagina = 'Política de trocas da ' . brand('name') . ': prazos, condições e como proceder. Trocas simples até 6 dias após a receção da tua encomenda.';
 include 'templates/header.php';
 
 // Modo de edição global (definido via is_global_edit_mode() no header.php).

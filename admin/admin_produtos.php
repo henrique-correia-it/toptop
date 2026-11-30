@@ -92,7 +92,7 @@ $ordem    = ['col' => $sort_map[$sort_by], 'dir' => strtoupper($sort_dir)];
     <!-- ── Toolbar ── -->
     <?php echo ui_table_toolbar([
         'form_id'        => 'form-ordenar',
-        'primary_action' => ui_button('Adicionar Produto', ['href' => 'adicionar.php?return_to=admin_produtos', 'class' => 'button btn-with-plus btn-with-plus-text']),
+        'primary_action' => ui_button('Adicionar Produto', ['href' => 'adicionar.php?return_to=admin_produtos', 'plus' => true]),
         'filter'         => ['name' => 'categoria', 'options' => $cats_filtro, 'value' => $filtro_cat, 'title' => 'Filtrar por categoria'],
         'search'         => ['name' => 'q', 'value' => $filtro_q],
     ]); ?>

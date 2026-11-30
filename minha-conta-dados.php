@@ -172,7 +172,7 @@ include __DIR__ . '/templates/header.php';
                                 <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="d-pw-confirm" style="background:none;border:none;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
                             </span>
                         </label>
-                        <?php echo ui_button('Alterar palavra-passe', ['type' => 'submit', 'class' => 'button']); ?>
+                        <?php echo ui_button('Alterar palavra-passe', ['type' => 'submit', 'variant' => 'primary']); ?>
                     </form>
                 </div>
             </div>
@@ -181,7 +181,7 @@ include __DIR__ . '/templates/header.php';
                 <div class="cliente-panel-head"><h2>Zona de perigo</h2></div>
                 <div class="cliente-form-wrap">
                     <p class="danger-zone-text">Ao apagares a conta, todos os teus dados pessoais e moradas são removidos permanentemente. As tuas encomendas ficam guardadas para que possas continuar a acompanhá-las.</p>
-                    <?php echo ui_button('Apagar conta', ['id' => 'btn-abrir-apagar-conta', 'class' => 'button delete-btn']); ?>
+                    <?php echo ui_button('Apagar conta', ['id' => 'btn-abrir-apagar-conta', 'variant' => 'danger']); ?>
                 </div>
             </div>
         </section>

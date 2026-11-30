@@ -118,7 +118,7 @@ $result = $stmt->get_result();
     <?php endif; ?>
 
     <?php echo ui_table_toolbar([
-        'primary_action' => ui_button('Adicionar Admin', ['href' => 'adicionar_admin.php?return_to=listar_admins', 'class' => 'button btn-with-plus btn-with-plus-text']),
+        'primary_action' => ui_button('Adicionar Admin', ['href' => 'adicionar_admin.php?return_to=listar_admins', 'plus' => true]),
         'filter'         => ['name' => 'role', 'options' => ['' => 'Todas as funções', 'admin' => 'Admin', 'superadmin' => 'Superadmin'], 'value' => $filtro_role, 'title' => 'Filtrar por função'],
         'search'         => ['name' => 'q', 'value' => $filtro_q],
     ]); ?>

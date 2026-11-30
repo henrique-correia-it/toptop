@@ -2,11 +2,13 @@
 // --- BLOCO 1: Início de Sessão e Configuração ---
 require_once __DIR__ . '/../config/session.php';
 require_once __DIR__ . '/../config/auth.php';
+require_once __DIR__ . '/../config/brand.php';
 require_once __DIR__ . '/../config/limpar_abandonadas.php';
 // --- CARREGAMENTO DE COMPONENTES ---
 require_once __DIR__ . '/../includes/ui/ui.php';
 $requestPathHeader = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-if (str_starts_with($requestPathHeader, '/admin') || str_starts_with($requestPathHeader, '/dev')) {
+$isBackofficeRoute = str_starts_with($requestPathHeader, '/admin') || str_starts_with($requestPathHeader, '/dev');
+if ($isBackofficeRoute) {
     require_once __DIR__ . '/../admin/components/back_button.php';
     require_once __DIR__ . '/../admin/components/context_menu.php';
     require_once __DIR__ . '/../admin/components/quick_edit_modal.php';
@@ -49,11 +51,11 @@ $noindex_page = (isset($noindex) && $noindex)
 // Páginas definem $titulo_pagina/$descricao_pagina antes de incluir o header.
 // Quando não definem, usa-se um fallback genérico da loja (e NÃO a descrição da 404).
 $meta_titulo = isset($titulo_pagina)
-    ? $titulo_pagina . ' | TopTop'
-    : 'TopTop - Loja de Roupa Online';
+    ? $titulo_pagina . ' | ' . brand('name')
+    : brand('name') . ' - ' . brand('tagline');
 $meta_descricao = isset($descricao_pagina)
     ? trim(mb_substr($descricao_pagina, 0, 160))
-    : 'A tua loja de moda online: roupa feminina, acessórios e peças para bebé com curadoria exclusiva. Entregas rápidas em Portugal e em toda a Europa.';
+    : (string)brand('description');
 
 // --- BLOCO 3: Configurações de Portes para JS ---
 require_once __DIR__ . '/../config/database.php';
@@ -65,8 +67,8 @@ $portes_gratis_minimo = get_free_shipping_threshold($conn);
 $isAdminHeader = is_global_edit_mode();
 // Header dinâmico (esconde no scroll para baixo; desativado em modo de edição)
 $headerAutoHide = !$isAdminHeader;
-$headerLogoSrc = getHeaderLogo('/public/assets/logo1_branco.jpg');
-$headerLogoAlt = getHeaderText('logo_alt', 'Logo TopTop');
+$headerLogoSrc = getHeaderLogo((string)brand('logo_fallback', '/public/assets/logo1_branco.jpg'));
+$headerLogoAlt = getHeaderText('logo_alt', 'Logo ' . brand('name'));
 $headerNavHome = getHeaderText('nav_home', 'Home');
 $headerNavProdutos = getHeaderText('nav_produtos', 'Produtos');
 $headerNavContacto = getHeaderText('nav_contacto', 'Contacto');
@@ -74,12 +76,13 @@ $headerNavAdmin = getHeaderText('nav_admin', 'Painel Admin');
 $clienteHeaderLogado = is_cliente_logged_in();
 $isAdminLogado = is_admin_logged_in();
 $isDevLogado = is_developer();
+$isDevPanelVisible = $isDevLogado && is_dev_panel_enabled();
 $isAnyLogado = $clienteHeaderLogado || $isAdminLogado;
 
 $clienteHeaderUrl = $clienteHeaderLogado ? '/minha-conta' : ($isAdminLogado ? '/admin' : '/entrar');
 $clienteHeaderLabel = $clienteHeaderLogado ? 'Minha conta' : ($isAdminLogado ? 'Painel Admin' : 'Entrar');
 
-if ($isDevLogado && !$clienteHeaderLogado) {
+if ($isDevPanelVisible && !$clienteHeaderLogado) {
     $clienteHeaderUrl = '/dev';
     $clienteHeaderLabel = 'Painel Dev';
 }
@@ -94,15 +97,16 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="<?php echo htmlspecialchars((string)brand('lang', 'pt'), ENT_QUOTES, 'UTF-8'); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($meta_titulo, ENT_QUOTES, 'UTF-8'); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($meta_descricao, ENT_QUOTES, 'UTF-8'); ?>">
-    <link rel="icon" type="image/jpeg" href="/public/assets/logo1_branco.jpg">
-    <link rel="shortcut icon" type="image/jpeg" href="/public/assets/logo1_branco.jpg">
-    <link rel="apple-touch-icon" href="/public/assets/logo1_branco.jpg">
+    <?php $_faviconUrl = htmlspecialchars((string)brand('favicon', '/public/assets/logo1_branco.jpg'), ENT_QUOTES, 'UTF-8'); ?>
+    <link rel="icon" type="image/jpeg" href="<?php echo $_faviconUrl; ?>">
+    <link rel="shortcut icon" type="image/jpeg" href="<?php echo $_faviconUrl; ?>">
+    <link rel="apple-touch-icon" href="<?php echo $_faviconUrl; ?>">
     
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://unpkg.com">
@@ -120,41 +124,48 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
     <?php endif; ?>
     <script src="https://unpkg.com/popper.js@1" defer></script>
     <script src="https://unpkg.com/tippy.js@5" defer></script>
+    <?php $_shipDefaults = brand('shipping_free_defaults', ['country' => 'PT', 'cp_min' => 1000, 'cp_max' => 8999]); ?>
     <script>
         window.LOJA_CONFIG_PORTES = <?php echo json_encode($portes_js); ?>;
         window.LOJA_CONFIG_PORTES_GRATIS = <?php echo json_encode([
             'ativo' => $portes_gratis_ativo,
-            'pais' => 'PT',
+            'pais' => $_shipDefaults['country'] ?? 'PT',
             'valor_minimo' => $portes_gratis_minimo,
-            'cp_min' => 1000,
-            'cp_max' => 8999,
+            'cp_min' => (int)($_shipDefaults['cp_min'] ?? 1000),
+            'cp_max' => (int)($_shipDefaults['cp_max'] ?? 8999),
         ]); ?>;
     </script>
     
-    <?php $cssScope = (isset($_SESSION['admin_logado']) && $_SESSION['admin_logado'] === true) ? 'full' : 'public'; ?>
+    <?php
+    $cssScope = 'public';
+    if ($isAdminLogado) {
+        $cssScope = $isDevPanelVisible ? 'full' : 'admin';
+    }
+    ?>
     <link rel="stylesheet" href="/public/css/style.php?scope=<?php echo $cssScope; ?>&amp;v=<?php echo $versao_global; ?>">
     <?php if (isset($_SESSION['admin_logado']) && $_SESSION['admin_logado'] === true): ?>
     <!-- Cropper.js só é usado por admins (recorte de fotos de produto e logo no modo edição). -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
     <?php endif; ?>
 
-    <meta name="google-site-verification" content="Ojp_OX708v7vUvpub0aHPKnx1XKHF7sn86EpICZcMh4" />
-	<meta name="google-site-verification" content="Q3I4uZFr6bLSBI6UCuPvydE0sXvWaH_6st--lc0tT8I" />
-    <link rel="canonical" href="https://toptop.pt<?php echo isset($canonical_url) ? htmlspecialchars($canonical_url, ENT_QUOTES, 'UTF-8') : htmlspecialchars(strtok($_SERVER['REQUEST_URI'], '?') . (parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) ? '?' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) : ''), ENT_QUOTES, 'UTF-8'); ?>" />
+    <?php foreach ((array)brand('google_site_verifications', []) as $_gsvCode): ?>
+    <meta name="google-site-verification" content="<?php echo htmlspecialchars((string)$_gsvCode, ENT_QUOTES, 'UTF-8'); ?>" />
+    <?php endforeach; ?>
+    <link rel="canonical" href="<?php echo htmlspecialchars(brand_url(isset($canonical_url) ? $canonical_url : (strtok($_SERVER['REQUEST_URI'], '?') . (parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) ? '?' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY) : ''))), ENT_QUOTES, 'UTF-8'); ?>" />
     <?php if ($noindex_page): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
     <?php echo $head_extra ?? ''; ?>
 <?php
 $_og_title = htmlspecialchars($meta_titulo, ENT_QUOTES, 'UTF-8');
 $_og_desc  = htmlspecialchars($meta_descricao, ENT_QUOTES, 'UTF-8');
 $_og_path  = isset($canonical_url) ? $canonical_url : ($_SERVER['REQUEST_URI'] ?? '/');
-$_og_url   = 'https://toptop.pt' . htmlspecialchars($_og_path, ENT_QUOTES, 'UTF-8');
+$_og_url   = htmlspecialchars(brand_url((string)$_og_path), ENT_QUOTES, 'UTF-8');
 $_og_type  = (isset($produto) && is_array($produto)) ? 'product' : 'website';
 $_og_image = (isset($produto) && !empty($produto['foto_principal']))
-    ? 'https://toptop.pt/public/images/' . rawurlencode($produto['foto_principal'])
-    : 'https://toptop.pt' . htmlspecialchars($headerLogoSrc, ENT_QUOTES, 'UTF-8');
+    ? htmlspecialchars(brand_url('/public/images/' . rawurlencode($produto['foto_principal'])), ENT_QUOTES, 'UTF-8')
+    : htmlspecialchars(brand_url((string)$headerLogoSrc), ENT_QUOTES, 'UTF-8');
 ?>
-    <meta property="og:site_name" content="TopTop">
-    <meta property="og:locale" content="pt_PT">
+    <meta property="og:site_name" content="<?php echo htmlspecialchars((string)brand('name'), ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:locale" content="<?php echo htmlspecialchars((string)brand('locale', 'pt_PT'), ENT_QUOTES, 'UTF-8'); ?>">
     <meta property="og:type" content="<?php echo $_og_type; ?>">
     <meta property="og:url" content="<?php echo $_og_url; ?>">
     <meta property="og:title" content="<?php echo $_og_title; ?>">
@@ -165,7 +176,7 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
     <meta name="twitter:description" content="<?php echo $_og_desc; ?>">
     <meta name="twitter:image" content="<?php echo $_og_image; ?>">
 </head>
-<body class="<?php echo trim(($isAdminHeader ? 'global-edit-mode-active ' : '') . 'site-bg-light'); ?>">
+<body class="<?php echo trim(($isAdminHeader ? 'global-edit-mode-active ' : '') . ($isBackofficeRoute ? 'is-backoffice ' : '') . 'site-bg-light'); ?>">
 
 <header class="site-header<?php echo $headerAutoHide ? ' header-auto-hide' : ''; ?>">
    <div class="logo <?php echo $isAdminHeader ? 'header-editable' : ''; ?>" data-seccao="logo_src">
@@ -195,7 +206,7 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
 
             <?php if($isAdminLogado): ?>
                 <li><a href="/admin"><b class="<?php echo $isAdminHeader ? 'header-editable' : ''; ?>" data-seccao="nav_admin"><?php echo htmlspecialchars($headerNavAdmin, ENT_QUOTES, 'UTF-8'); ?></b></a></li>
-                <?php if($isDevLogado): ?>
+                <?php if($isDevPanelVisible): ?>
                     <li><a href="/dev"><b>Painel Dev</b></a></li>
                 <?php endif; ?>
             <?php endif; ?>
@@ -232,7 +243,7 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
                     <?php endif; ?>
 
                     <?php if ($isAdminLogado): ?>
-                        <a href="<?php echo $isDevLogado ? '/dev/perfil.php' : '/admin/editar_admin.php?id=' . (int)$_SESSION['admin_id']; ?>" class="account-dropdown-link">
+                        <a href="<?php echo $isDevPanelVisible ? '/dev/perfil.php' : '/admin/editar_admin.php?id=' . (int)$_SESSION['admin_id']; ?>" class="account-dropdown-link">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
                             Editar Perfil
                         </a>
@@ -269,7 +280,7 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
                 </div>
             </a>
             <?php endif; ?>
-            <?php if($isDevLogado): ?>
+            <?php if($isDevPanelVisible): ?>
                 <button type="button" id="btn-header-cache" class="header-icon-dev" title="Limpar Cache Global">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
                 </button>
@@ -379,7 +390,7 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
                         <b class="<?php echo $isAdminHeader ? 'header-editable' : ''; ?>" data-seccao="nav_admin"><?php echo htmlspecialchars($headerNavAdmin, ENT_QUOTES, 'UTF-8'); ?></b>
                     </a>
                 </li>
-                <?php if($isDevLogado): ?>
+                <?php if($isDevPanelVisible): ?>
                 <li>
                     <a href="/dev">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>

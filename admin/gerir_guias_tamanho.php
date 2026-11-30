@@ -73,7 +73,7 @@ include '../templates/header.php';
     <?php echo ui_page_header("Gerir Guias de Tamanho", ['layout' => 'admin', 'back_url' => '/admin', 'back_title' => 'Voltar ao Painel']); ?>
 
     <?php echo ui_table_toolbar([
-        'primary_action' => ui_button('Novo Guia', ['id' => 'btn-novo-guia', 'class' => 'button btn-with-plus btn-with-plus-text']),
+        'primary_action' => ui_button('Novo Guia', ['id' => 'btn-novo-guia', 'plus' => true]),
         'search'         => ['name' => 'q', 'value' => $filtro_q],
     ]); ?>
 

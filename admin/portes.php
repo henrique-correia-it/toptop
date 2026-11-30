@@ -50,8 +50,8 @@ $portes_por_pais = $portes_js ?? [];
 
         <?php echo ui_table_toolbar([
             'primary_action' => ui_button('Adicionar País', [
-                'id'    => 'btn-adicionar-pais',
-                'class' => 'button btn-with-plus btn-with-plus-text',
+                'id'   => 'btn-adicionar-pais',
+                'plus' => true,
             ]),
             'search'         => [
                 'name'        => 'q',
@@ -200,7 +200,7 @@ function renderSubrowConteudo(iso, subTr) {
                 <div class="portes-subrow-inner">
                     <div class="portes-subtable-panel">
                         <div class="portes-subtable-head">
-                            <button type="button" class="ui-btn ui-btn--default button btn-with-plus btn-with-plus-text" onclick="adicionarLinhaPeso('${iso}')">Adicionar Escalão</button>
+                            <button type="button" class="ui-btn ui-btn--plus" onclick="adicionarLinhaPeso('${iso}')">Adicionar Escalão</button>
                         </div>
                         <div class="weight-grid-head">
                             <span>Mín (g)</span>

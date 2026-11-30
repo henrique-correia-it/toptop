@@ -102,7 +102,7 @@ include __DIR__ . '/templates/header.php';
                 <form method="post" action="/verificar-email.php">
                     <?php echo csrf_input(); ?>
                     <input type="hidden" name="token" value="<?php echo htmlspecialchars($token_raw, ENT_QUOTES, 'UTF-8'); ?>">
-                    <?php echo ui_button('Confirmar a minha conta', ['type' => 'submit', 'class' => 'button add-btn', 'full' => true]); ?>
+                    <?php echo ui_button('Confirmar a minha conta', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
                 </form>
             <?php else: ?>
                 <?php echo ui_alert($erro, 'danger'); ?>

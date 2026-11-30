@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('resposta-email-cliente').value = tr.dataset.email;
         document.getElementById('resposta-meta-original').textContent = `${tr.dataset.nome} (${tr.dataset.email}) · ${tr.dataset.data}`;
         document.getElementById('resposta-texto-original').textContent = tr.dataset.mensagem;
-        document.getElementById('resposta-assunto').value = 'Re: Contacto via TopTop';
+        document.getElementById('resposta-assunto').value = <?php echo json_encode('Re: Contacto via ' . brand('name')); ?>;
         document.getElementById('resposta-mensagem').value = '';
 
         formResposta.querySelectorAll('.ui-field').forEach(f => {

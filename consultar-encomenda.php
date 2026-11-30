@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titulo_pagina = 'Consultar Encomenda';
-$descricao_pagina = 'Acompanha a tua encomenda TopTop. Insere o número da encomenda e o email da compra para veres o estado da entrega.';
+$descricao_pagina = 'Acompanha a tua encomenda ' . brand('name') . '. Insere o número da encomenda e o email da compra para veres o estado da entrega.';
 include 'templates/header.php';
 ?>
 
@@ -67,7 +67,7 @@ include 'templates/header.php';
                 <?php echo ui_input('cliente_email', ['type' => 'email', 'id' => 'cliente_email', 'value' => $cliente_email_input, 'autocomplete' => 'email', 'required' => true]); ?>
             </div>
             <div class="form-actions">
-                <?php echo ui_button('Consultar', ['type' => 'submit', 'class' => 'button add-btn', 'full' => true]); ?>
+                <?php echo ui_button('Consultar', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
             </div>
         </form>
     </div>

@@ -1,41 +1,42 @@
 <?php
 // Inclui o header da página
 // A variável $versao_global é definida dentro do header.php
+require_once __DIR__ . '/config/brand.php';
 $titulo_pagina = "Página Inicial";
-$descricao_pagina = "Bem-vindo à TopTop (Top Top)! Descubra as últimas tendências em roupa de mulher, moda e acessórios. Envios rápidos para todo o país.";
+$descricao_pagina = (string)brand('home_description');
 require_once __DIR__ . '/config/url_helpers.php';
 require_once __DIR__ . '/config/formatters.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/header_functions.php';
 
-$_logo_path = getHeaderLogo('/public/assets/logo1_branco.jpg');
+$_logo_path = getHeaderLogo((string)brand('logo_fallback', '/public/assets/logo1_branco.jpg'));
 $_logo_url = preg_match('#^https?://#i', $_logo_path)
     ? $_logo_path
-    : 'https://toptop.pt/' . ltrim($_logo_path, '/');
+    : brand_url($_logo_path);
 
 $_ld = [
     '@context' => 'https://schema.org',
     '@graph' => [
         [
             '@type' => 'WebSite',
-            '@id' => 'https://toptop.pt/#website',
-            'url' => 'https://toptop.pt/',
-            'name' => 'TopTop',
+            '@id' => brand_url('/#website'),
+            'url' => brand_url('/'),
+            'name' => (string)brand('name'),
             'description' => $descricao_pagina,
-            'inLanguage' => 'pt-PT',
+            'inLanguage' => str_replace('_', '-', (string)brand('locale', 'pt_PT')),
             'potentialAction' => [
                 '@type' => 'SearchAction',
-                'target' => ['@type' => 'EntryPoint', 'urlTemplate' => 'https://toptop.pt/produtos?q={search_term_string}'],
+                'target' => ['@type' => 'EntryPoint', 'urlTemplate' => brand_url('/produtos?q={search_term_string}')],
                 'query-input' => 'required name=search_term_string',
             ],
         ],
         [
             '@type' => 'Organization',
-            '@id' => 'https://toptop.pt/#organization',
-            'name' => 'TopTop',
-            'url' => 'https://toptop.pt/',
+            '@id' => brand_url('/#organization'),
+            'name' => (string)brand('name'),
+            'url' => brand_url('/'),
             'logo' => ['@type' => 'ImageObject', 'url' => $_logo_url],
-            'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'url' => 'https://toptop.pt/contacto'],
+            'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'url' => brand_url('/contacto')],
         ],
     ],
 ];
@@ -149,7 +150,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
     
     <!-- Conteúdo -->
     <div class="preloader-content" id="preloader-content">
-        <img src="<?php echo htmlspecialchars($headerLogoSrc ?? '/public/assets/logo1_branco.jpg', ENT_QUOTES, 'UTF-8'); ?>" alt="TopTop" class="preloader-logo-img">
+        <img src="<?php echo htmlspecialchars($headerLogoSrc ?? (string)brand('logo_fallback', '/public/assets/logo1_branco.jpg'), ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars((string)brand('name'), ENT_QUOTES, 'UTF-8'); ?>" class="preloader-logo-img">
     </div>
 </div>
 
@@ -158,7 +159,8 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
     var preloader = document.getElementById('premium-preloader');
     if (!preloader) return;
     
-    var lastVisit = localStorage.getItem('toptop_last_curtain');
+    var curtainKey = <?php echo json_encode((string)brand('slug', 'toptop') . '_last_curtain'); ?>;
+    var lastVisit = localStorage.getItem(curtainKey);
     var now = new Date().getTime();
     var tenMinutes = 10 * 60 * 1000; // 10 minutos em milissegundos
     
@@ -167,7 +169,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
         preloader.style.display = 'none'; // Esconde instantaneamente sem "piscar"
     } else {
         // Se já passaram 10 mins ou é a primeira visita, guarda o momento atual
-        localStorage.setItem('toptop_last_curtain', now);
+        localStorage.setItem(curtainKey, now);
         
         // E deixa correr a animação normalmente quando a página carrega
         document.addEventListener("DOMContentLoaded", function() {
@@ -192,7 +194,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
         <div class="hero-content">
             <h1 class="home-editable" data-chave="home_hero_title"><?php echo htmlspecialchars(getLojaConfig('home_hero_title', 'O Teu Estilo Começa Aqui')); ?></h1>
             <p class="home-editable" data-chave="home_hero_subtitle"><?php echo htmlspecialchars(getLojaConfig('home_hero_subtitle', 'Descubra peças exclusivas para um look inconfundível. Alta qualidade, design moderno e conforto em cada detalhe.')); ?></p>
-            <?php echo ui_button(getLojaConfig('home_hero_btn', 'Ver Nova Coleção'), ['href' => '/produtos', 'class' => 'button-hero']); ?>
+            <?php echo ui_button(getLojaConfig('home_hero_btn', 'Ver Nova Coleção'), ['href' => '/produtos', 'class' => 'button-hero', 'raw_class' => true]); ?>
         </div>
         <div class="hero-scroll" aria-hidden="true">
             <span class="hero-scroll-line"></span>
@@ -274,7 +276,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
                data-pos="<?php echo htmlspecialchars($cat_pos, ENT_QUOTES, 'UTF-8'); ?>"
                data-zoom="<?php echo htmlspecialchars($cat['foto_zoom'] ?? '1.0', ENT_QUOTES, 'UTF-8'); ?>">
                 <?php if ($isGlobalEditMode): ?>
-                    <?php echo ui_button('Ajustar', ['class' => 'btn-edit-framing', 'attrs' => ['data-cat-id' => (int)$cat['id']]]); ?>
+                    <?php echo ui_button('Ajustar', ['size' => 'sm', 'class' => 'btn-edit-framing', 'attrs' => ['data-cat-id' => (int)$cat['id']]]); ?>
                 <?php endif; ?>
                 <?php if ($cat_foto): ?>
                     <img src="<?php echo $cat_foto; ?>"
@@ -313,7 +315,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
             endforeach; ?>
         </div>
         <div class="btn-ver-mais-container" data-reveal>
-            <?php echo ui_button('Ver Todos os Produtos', ['href' => '/produtos', 'class' => 'btn-ver-mais']); ?>
+            <?php echo ui_button('Ver Todos os Produtos', ['href' => '/produtos', 'variant' => 'primary']); ?>
         </div>
     </section>
     <?php endif; ?>
@@ -371,8 +373,8 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
 
                 <div class="form-footer-actions">
                     <?php
-                    echo ui_button('Cancelar', ['class' => 'button voltar-btn', 'onclick' => 'fecharEditorHome()']);
-                    echo ui_button('Guardar Alterações', ['class' => 'button add-btn', 'onclick' => 'guardarAlteracaoHome()']);
+                    echo ui_button('Cancelar', ['onclick' => 'fecharEditorHome()']);
+                    echo ui_button('Guardar Alterações', ['variant' => 'primary', 'class' => 'add-btn', 'onclick' => 'guardarAlteracaoHome()']);
                     ?>
                 </div>
             <?php
@@ -396,8 +398,8 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
                 </div>
                 <div class="form-footer-actions">
                     <?php
-                    echo ui_button('Cancelar', ['class' => 'button voltar-btn', 'onclick' => 'fecharEditorCategoriaHome()']);
-                    echo ui_button('Guardar Alterações', ['class' => 'button add-btn', 'onclick' => 'guardarCategoriaHome()']);
+                    echo ui_button('Cancelar', ['onclick' => 'fecharEditorCategoriaHome()']);
+                    echo ui_button('Guardar Alterações', ['variant' => 'primary', 'class' => 'add-btn', 'onclick' => 'guardarCategoriaHome()']);
                     ?>
                 </div>
             <?php
@@ -773,8 +775,8 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
                     <span class="zoom-val">${curZoom.toFixed(2)}x</span>
                 </div>
                 <div class="focal-btns">
-                    <button type="button" class="focal-btn-cancel">Cancelar</button>
-                    <button type="button" class="focal-btn-save">Guardar</button>
+                    <button type="button" class="ui-btn ui-btn--sm focal-btn-cancel">Cancelar</button>
+                    <button type="button" class="ui-btn ui-btn--primary ui-btn--sm focal-btn-save">Guardar</button>
                 </div>`;
 
             card.appendChild(overlay);

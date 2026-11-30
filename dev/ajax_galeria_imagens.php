@@ -1,12 +1,12 @@
 <?php
-require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/csrf.php';
 require_once __DIR__ . '/../config/logger.php';
 require_once __DIR__ . '/includes/storage_helper.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true || $_SESSION['admin_role'] !== 'desenvolvedor') {
+if (!is_dev_panel_enabled() || !is_developer()) {
     http_response_code(403);
     echo json_encode(['sucesso' => false, 'mensagem' => 'Acesso negado.']);
     exit;

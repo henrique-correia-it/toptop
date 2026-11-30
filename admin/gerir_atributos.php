@@ -201,7 +201,7 @@ include '../templates/header.php';
     <?php echo ui_page_header("Gestão de Atributos", ['layout' => 'admin', 'back_url' => '/admin', 'back_title' => 'Voltar ao Painel']); ?>
 
     <?php echo ui_table_toolbar([
-        'primary_action' => ui_button('Novo Grupo', ['id' => 'btn-novo-grupo', 'class' => 'button btn-with-plus btn-with-plus-text']),
+        'primary_action' => ui_button('Novo Grupo', ['id' => 'btn-novo-grupo', 'plus' => true]),
         'filter'         => [
             'name'    => 'tipo',
             'options' => [
@@ -470,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div class="attr-subrow-inner">
                         <div class="attr-subtable-panel">
                             <div class="attr-subtable-head">
-                                <button type="button" class="ui-btn ui-btn--default button btn-with-plus btn-with-plus-text btn-add-subvalor" data-grupo-id="${gid}">Novo Valor</button>
+                                <button type="button" class="ui-btn ui-btn--plus btn-add-subvalor" data-grupo-id="${gid}">Novo Valor</button>
                                 ${btnOrdenarHtml}
                             </div>
                             <div class="attr-subtable-body">

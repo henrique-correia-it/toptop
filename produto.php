@@ -44,13 +44,13 @@ if ($produto) {
     if ($desc_limpa !== '') {
         $descricao_pagina = $desc_limpa;
     } else {
-        $descricao_pagina = 'Compra ' . $produto['nome'] . ' na TopTop por €' . number_format($preco_seo, 2, ',', '.') . '. Envio rápido para Portugal e Europa.';
+        $descricao_pagina = 'Compra ' . $produto['nome'] . ' na ' . brand('name') . ' por €' . number_format($preco_seo, 2, ',', '.') . '. Envio rápido para Portugal e Europa.';
     }
 
     $head_extra  = '    <meta property="product:price:amount" content="' . $preco_seo_fmt . '">' . "\n";
-    $head_extra .= '    <meta property="product:price:currency" content="EUR">' . "\n";
+    $head_extra .= '    <meta property="product:price:currency" content="' . htmlspecialchars((string)brand('currency', 'EUR'), ENT_QUOTES, 'UTF-8') . '">' . "\n";
     $head_extra .= '    <meta property="product:availability" content="' . ($stock_para_js > 0 ? 'in stock' : 'out of stock') . '">' . "\n";
-    $head_extra .= '    <meta property="product:brand" content="TopTop">' . "\n";
+    $head_extra .= '    <meta property="product:brand" content="' . htmlspecialchars((string)brand('name'), ENT_QUOTES, 'UTF-8') . '">' . "\n";
 } else {
     http_response_code(404);
     $noindex = true;
@@ -141,7 +141,7 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
                         <label for="modalQuantidade">Quantidade:</label>
                         <?php echo ui_qty_stepper(1, ['variant' => 'product', 'id' => 'modalQuantidade', 'min' => 1, 'max' => 10]); ?>
                     </div>
-                    <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'class' => 'button add-btn', 'disabled' => true]); ?>
+                    <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'class' => 'add-btn', 'disabled' => true]); ?>
                 </div>
             </div>
         </div>
@@ -163,18 +163,18 @@ $product_ld = [
     'sku' => (string)($produto['referencia'] ?? ''),
     'brand' => [
         '@type' => 'Brand',
-        'name' => 'TopTop',
+        'name' => (string)brand('name'),
     ],
     'offers' => [
         '@type' => 'Offer',
         'url' => $url_canonica_abs,
-        'priceCurrency' => 'EUR',
+        'priceCurrency' => (string)brand('currency', 'EUR'),
         'price' => $preco_seo_fmt,
         'itemCondition' => 'https://schema.org/NewCondition',
         'availability' => ($stock_para_js > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         'seller' => [
             '@type' => 'Organization',
-            'name' => 'TopTop',
+            'name' => (string)brand('name'),
         ],
     ],
 ];

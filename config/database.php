@@ -10,6 +10,7 @@ ini_set('log_errors', '1');
 
 require_once __DIR__ . '/logger.php';
 require_once __DIR__ . '/env.php';
+require_once __DIR__ . '/brand.php';
 
 $env_vars = tt_load_env();
 if (empty($env_vars)) {

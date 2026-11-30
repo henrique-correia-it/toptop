@@ -137,7 +137,7 @@ include '../templates/header.php';
                     'id'          => 'username',
                     'value'       => $admin['username'],
                     'required'    => true,
-                    'placeholder' => 'Ex: dev_toptop',
+                    'placeholder' => 'Ex: dev_' . (function_exists('brand') ? brand('slug', 'store') : 'store'),
                 ]) . ui_field('email', 'Endereço de Email', [
                     'type'        => 'email',
                     'id'          => 'email',

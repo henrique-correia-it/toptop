@@ -327,8 +327,8 @@ $portes_por_pais = $portes_js ?? [];
                         <?php echo ui_checkbox('principal', 'Definir como principal', false, ['id' => 'mor-principal', 'variant' => 'client', 'value' => '1']); ?>
                         <div class="form-morada-actions">
                             <?php
-                            echo ui_button('Guardar morada', ['type' => 'submit', 'id' => 'btn-submit-morada', 'class' => 'button']);
-                            echo ui_button('Cancelar', ['id' => 'btn-cancelar-edicao', 'class' => 'button voltar-btn', 'style' => 'display:none;', 'onclick' => 'cancelarEdicao()']);
+                            echo ui_button('Guardar morada', ['type' => 'submit', 'id' => 'btn-submit-morada', 'variant' => 'primary']);
+                            echo ui_button('Cancelar', ['id' => 'btn-cancelar-edicao', 'style' => 'display:none;', 'onclick' => 'cancelarEdicao()']);
                             ?>
                         </div>
                     </form>

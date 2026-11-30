@@ -73,7 +73,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
                     <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 15px;">A primeira imagem será a capa do produto. Pode carregar até 5 imagens.</p>
                     <input type="file" id="fotosInput" multiple accept="image/*" style="display:none;">
                     <?php echo ui_button('Carregar Fotos do Produto', [
-                        'class'   => 'btn-add-full',
+                        'full'    => true,
                         'onclick' => "document.getElementById('fotosInput').click();",
                         'icon'    => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> ',
                     ]); ?>
@@ -93,7 +93,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
                 <?php ob_start(); ?>
                 <div class="form-group">
                     <label for="referencia">Referência Principal (SKU)</label>
-                    <?php echo ui_input('referencia', ['id' => 'referencia', 'value' => $referencia_produto, 'placeholder' => 'Ex: TOPTOP-001', 'required' => true]); ?>
+                    <?php echo ui_input('referencia', ['id' => 'referencia', 'value' => $referencia_produto, 'placeholder' => 'Ex: ' . brand('sku_prefix', 'PROD') . '-001', 'required' => true]); ?>
                 </div>
                 <div class="form-group">
                     <label for="categoria">Categoria</label>
@@ -164,13 +164,13 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
                     $opcoes_grupos_std[(string)$grupo['id']] = $grupo['nome'];
                 }
                 echo ui_select('', $opcoes_grupos_std, '', ['id' => 'select-grupo-standard']);
-                echo ui_button('Adicionar Grupo', ['id' => 'btn-add-grupo-standard', 'class' => 'button btn-with-plus btn-with-plus-text']);
+                echo ui_button('Adicionar Grupo', ['id' => 'btn-add-grupo-standard', 'plus' => true]);
                 ?>
             </div>
             <div id="atributos-standard-container"></div>
             <hr class="atributos-divisor">
             <div id="atributos-personalizados-container"></div>
-            <?php echo ui_button('Adicionar Atributo Personalizado', ['id' => 'btn-add-atributo-personalizado', 'class' => 'button btn-add-full btn-with-plus btn-with-plus-text']); ?>
+            <?php echo ui_button('Adicionar Atributo Personalizado', ['id' => 'btn-add-atributo-personalizado', 'plus' => true, 'full' => true]); ?>
         </div>
         <input type="hidden" name="atributos_json" id="hidden-atributos-json">
         <?php

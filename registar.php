@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $token = customer_create_email_verification_token($conn, $customerId);
 
-                $app_base = rtrim($base_url ?: tt_env('APP_URL', 'https://toptop.pt'), '/');
+                $app_base = rtrim($base_url ?: tt_env('APP_URL', (string)brand('url')), '/');
                 $link = $app_base . '/verificar-email?token=' . urlencode($token);
 
                 require_once __DIR__ . '/admin/includes/email_handler.php';
@@ -131,7 +131,7 @@ include __DIR__ . '/templates/header.php';
                 </div>
 
                 <div style="margin-top: 10px;">
-                    <?php echo ui_button('Criar conta', ['type' => 'submit', 'class' => 'button add-btn', 'full' => true]); ?>
+                    <?php echo ui_button('Criar conta', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
                 </div>
             </form>
 

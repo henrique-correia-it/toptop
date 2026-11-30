@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/csrf.php';
 require_once __DIR__ . '/../config/rate_limit.php';
 
 // Segurança: Apenas DEVs
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true || $_SESSION['admin_role'] !== 'desenvolvedor') {
+if (!is_dev_panel_enabled() || !is_developer()) {
     http_response_code(403);
     exit("Acesso negado.");
 }
@@ -71,7 +71,7 @@ header('Expires: 0');
 // Abrir output stream
 $output = fopen('php://output', 'w');
 
-fwrite($output, "-- TopTop Database Backup\n");
+fwrite($output, "-- " . brand('name', 'Store') . " Database Backup\n");
 fwrite($output, "-- Gerado em: " . date('Y-m-d H:i:s') . "\n");
 fwrite($output, "-- Database: " . $dbname . "\n\n");
 fwrite($output, "SET NAMES utf8mb4;\n");

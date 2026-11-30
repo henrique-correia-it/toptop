@@ -1,0 +1,70 @@
+/* ==========================================================================
+   THEME.CSS - Camada de Identidade Visual (White-Label)
+   Altere este ficheiro (em conjunto com config/brand.php e .env) para criar
+   uma nova loja com cores, tipografia e raios próprios.
+   O backoffice (/admin e /dev) usa body.is-backoffice para manter sempre um
+   tema neutro, limpo e legível independentemente das cores da loja.
+   ========================================================================== */
+
+:root {
+    /* Cores Base da Marca (Storefront) */
+    --cor-fundo-pagina: #FAF8F4;
+    --cor-texto: #1C1C1C;
+    --cor-fundo: #FFFFFF;
+    --cor-borda-subtil: #E5E5E5;
+    --cor-texto-pagina: #1C1C1C;
+    --cor-texto-pagina-suave: #64748B;
+    --cor-divisor-pagina: rgba(28, 28, 28, 0.15);
+    --cor-divisor-pagina-forte: rgba(28, 28, 28, 0.24);
+    --cor-superficie-cartao: #FFFFFF;
+    --cor-borda-cartao: rgba(28, 28, 28, 0.16);
+    --cor-divisor-cartao: rgba(28, 28, 28, 0.11);
+
+    /* Cor de Acento & Tons Derivados */
+    --cor-accent: #B08968;
+    --cor-accent-soft: #C9A989;
+    --tema-superficie: var(--cor-superficie-cartao);
+    --tema-linha: color-mix(in srgb, var(--cor-fundo-pagina, #FAF8F4), #000 8%);
+    --tema-tinte: color-mix(in srgb, var(--cor-fundo-pagina, #FAF8F4), #fff 55%);
+    --tema-ink: var(--cor-texto-pagina, #1C1C1C);
+    --tema-ink-suave: color-mix(in srgb, var(--cor-texto-pagina, #1C1C1C) 76%, var(--cor-fundo-pagina, #FAF8F4));
+    --tema-muted: var(--cor-texto-pagina-suave, #8A857D);
+    --tema-accent-tinte: color-mix(in srgb, var(--cor-accent) 12%, transparent);
+
+    /* Tipografia da Marca */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+
+    /* Botão CTA Primário da Marca */
+    --cor-cta-bg: var(--cor-preto-suave);
+    --cor-cta-hover: var(--cor-cinza-escuro);
+    --cor-cta-texto: var(--cor-branco);
+
+    /* Raios de Forma da Marca */
+    --radius-btn: 14px;
+    --radius-card: 16px;
+    --radius-input: 10px;
+}
+
+/* Tema neutro fixo para /admin e /dev (independente da marca da loja) */
+body.is-backoffice {
+    --cor-fundo-pagina: var(--cor-slate-50);
+    --cor-texto: var(--cor-ink-base);
+    --cor-texto-pagina: var(--cor-slate-900);
+    --cor-texto-pagina-suave: var(--cor-slate-500);
+    --cor-superficie-cartao: var(--cor-branco);
+    --cor-borda-cartao: var(--cor-slate-200);
+    --cor-divisor-pagina: var(--cor-slate-200);
+    --cor-divisor-pagina-forte: var(--cor-slate-300);
+    --cor-divisor-cartao: var(--cor-slate-100);
+    --cor-accent: var(--cor-slate-800);
+    --cor-accent-soft: var(--cor-slate-500);
+    --cor-cta-bg: var(--cor-preto-suave);
+    --cor-cta-hover: var(--cor-cinza-escuro);
+    --cor-cta-texto: var(--cor-branco);
+    --font-display: var(--font-sans);
+    --radius-btn: 14px;
+    --radius-card: 16px;
+    --radius-input: 10px;
+}

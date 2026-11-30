@@ -335,7 +335,7 @@ include __DIR__ . '/templates/header.php';
                             Caps Lock ativo
                         </div>
                     </div>
-                    <?php echo ui_button('Entrar', ['type' => 'submit', 'class' => 'button add-btn', 'full' => true]); ?>
+                    <?php echo ui_button('Entrar', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
                 </form>
             <?php endif; ?>
 

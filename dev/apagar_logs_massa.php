@@ -1,11 +1,8 @@
 <?php
-require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/csrf.php';
 
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true || $_SESSION['admin_role'] !== 'desenvolvedor') {
-    header("Location: /admin/admin.php");
-    exit;
-}
+require_developer('/admin/admin.php');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_from_post()) {
     http_response_code(403);

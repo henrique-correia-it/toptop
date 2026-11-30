@@ -1,12 +1,9 @@
 <?php
-require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/formatters.php';
 require_once __DIR__ . '/../config/csrf.php';
 
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true || $_SESSION['admin_role'] !== 'desenvolvedor') {
-    header("Location: /admin/admin.php");
-    exit;
-}
+require_developer('/admin/admin.php');
 
 include '../config/database.php';
 include '../templates/header.php';

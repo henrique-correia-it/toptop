@@ -2,6 +2,15 @@
 // config/auth.php
 
 require_once __DIR__ . '/session.php';
+require_once __DIR__ . '/env.php';
+
+if (!function_exists('is_dev_panel_enabled')) {
+    function is_dev_panel_enabled(): bool
+    {
+        $raw = strtolower(trim(tt_env('DEV_PANEL_ENABLED', 'true')));
+        return !in_array($raw, ['0', 'false', 'off', 'no'], true);
+    }
+}
 
 if (!function_exists('is_admin_logged_in')) {
     function is_admin_logged_in(): bool
@@ -61,7 +70,7 @@ if (!function_exists('require_admin_manager')) {
 if (!function_exists('require_developer')) {
     function require_developer(string $redirect = '/admin'): void
     {
-        if (!is_developer()) {
+        if (!is_dev_panel_enabled() || !is_developer()) {
             header('Location: ' . $redirect);
             exit;
         }

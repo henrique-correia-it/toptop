@@ -1,12 +1,12 @@
 <?php
-// admin/ajax_criar_encomenda_fake.php
-require_once __DIR__ . '/../config/session.php';
+// dev/ajax_criar_encomenda_fake.php
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/csrf.php';
 include '../config/database.php';
 
 header('Content-Type: application/json');
 
-if (!isset($_SESSION['admin_logado']) || $_SESSION['admin_logado'] !== true || $_SESSION['admin_role'] !== 'desenvolvedor') {
+if (!is_dev_panel_enabled() || !is_developer()) {
     http_response_code(403);
     echo json_encode(['sucesso' => false, 'mensagem' => 'Acesso negado.']);
     exit;
@@ -71,7 +71,7 @@ try {
     );
     
     $nome = "Dev Test User " . rand(100, 999);
-    $email = "dev_test_" . rand(100, 999) . "@toptop.pt";
+    $email = "dev_test_" . rand(100, 999) . "@" . brand('domain', 'exemplo.pt');
     $tel = "912345678";
     $morada = "Rua do Desenvolvedor, 123";
     $entrega = "envio";

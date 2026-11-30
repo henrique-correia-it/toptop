@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </svg>
           <h5>O seu carrinho está vazio.</h5>
           <p>Explore a loja e adicione os seus produtos favoritos.</p>
-          <a href="/produtos.php" class="button voltar-btn">Explorar produtos</a>
+          <a href="/produtos.php" class="ui-btn">Explorar produtos</a>
         </div>`;
       sideCartSubtotal.parentElement.style.display = "none";
       if (finalizarSideCartBtn) finalizarSideCartBtn.style.display = "none";
@@ -475,7 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
             </svg>
             <p>O seu carrinho está vazio.</p>
-            <a href="/produtos.php" class="button voltar-btn" style="margin-top:20px; display:inline-block;">Explorar Produtos</a>
+            <a href="/produtos.php" class="ui-btn" style="margin-top:20px;">Explorar Produtos</a>
         </div>`;
       const cartContainer = document.querySelector('.cart-container');
       if (cartContainer) cartContainer.classList.add('vazio');

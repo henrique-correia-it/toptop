@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (guiaId && descricaoAcordeao) {
         const btnGuia = document.createElement("button");
         btnGuia.id = "btn-guia-tamanhos";
-        btnGuia.className = "button voltar-btn";
+        btnGuia.className = "ui-btn ui-btn--sm";
         btnGuia.textContent = "Guia de Tamanhos";
         btnGuia.style.marginTop = "8px";
         btnGuia.style.marginBottom = "15px";

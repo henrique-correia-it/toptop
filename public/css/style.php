@@ -4,41 +4,46 @@ header("Cache-Control: public, max-age=31536000, immutable");
 
 // Versão mantida por compatibilidade (cache-busting feito via ?v= no <link> do header).
 $v = isset($_GET['v']) ? preg_replace('/[^0-9]/', '', $_GET['v']) : '1';
-$scope = (($_GET['scope'] ?? 'full') === 'public') ? 'public' : 'full';
+$rawScope = $_GET['scope'] ?? 'full';
+$scope = in_array($rawScope, ['public', 'admin', 'full'], true) ? $rawScope : 'full';
 
-// Parciais exclusivamente usados no backoffice/dev ou por admins em modo de edição
+// Parciais exclusivamente usados no backoffice (/admin) ou por admins em modo de edição
 $adminOnlyPartials = [
-    'layout/_admin-layout.css'        => true,
-    'components/_admin-table.css'     => true,
-    'components/_admin-ui.css'        => true,
-    'components/_context-menu.css'    => true,
-    'components/_editable-content.css'=> true,
-    'pages/_gerir-atributos.css'      => true,
-    'pages/_dashboard.css'            => true,
-    'pages/_encomendas.css'           => true,
-    'pages/_gestor-emails.css'        => true,
-    'pages/_form-produto.css'         => true,
-    'pages/_mensagens.css'            => true,
-    'pages/_uso-armazenamento.css'    => true,
-    'pages/_editar-admin.css'         => true,
-    'pages/_login-logs.css'           => true,
-    'pages/_portes.css'               => true,
-    'pages/_admin-produtos.css'       => true,
-    'pages/_galeria-imagens.css'      => true,
-    'pages/_gerir_categorias.css'     => true,
-    'pages/_ver-logs.css'             => true,
+    'layout/_admin-layout.css'         => true,
+    'components/_admin-table.css'      => true,
+    'components/_admin-ui.css'         => true,
+    'components/_context-menu.css'     => true,
+    'components/_editable-content.css' => true,
+    'pages/_gerir-atributos.css'       => true,
+    'pages/_dashboard.css'             => true,
+    'pages/_encomendas.css'            => true,
+    'pages/_gestor-emails.css'         => true,
+    'pages/_form-produto.css'          => true,
+    'pages/_mensagens.css'             => true,
+    'pages/_editar-admin.css'          => true,
+    'pages/_portes.css'                => true,
+    'pages/_admin-produtos.css'        => true,
+    'pages/_gerir_categorias.css'      => true,
+];
+
+// Parciais exclusivamente usados pelo painel de programador (/dev) — isolados para futura extração
+$devOnlyPartials = [
+    'pages/_uso-armazenamento.css'     => true,
+    'pages/_login-logs.css'            => true,
+    'pages/_ver-logs.css'              => true,
+    'pages/_galeria-imagens.css'       => true,
 ];
 
 /* ==========================================================================
-   FICHEIRO MESTRE - TOPTOP (BUNDLE)
+   FICHEIRO MESTRE - STOREFRONT + BACKOFFICE (BUNDLE)
    Os parciais são concatenados num ÚNICO ficheiro: 1 pedido, sem a cascata
-   de @import (que era render-blocking). A ordem é preservada para a cascata
-   correcta - _button-system.css fica sempre em último.
+   de @import (que era render-blocking). Todos os botões usam .ui-btn.
    ========================================================================== */
 
 $partials = [
-    // 1. Base
+    // 1. Base & Tema White-Label
     'base/_variables.css',
+    'theme.css',
     'base/_reset.css',
     'base/_typography.css',
     'base/_utilities.css',
@@ -52,7 +57,6 @@ $partials = [
     'layout/_forms.css',
     'layout/_admin-layout.css',
     // 3. Components
-    'components/_buttons.css',
     'components/_close-button.css',
     'components/_product-card.css',
     'components/_modal.css',
@@ -63,7 +67,6 @@ $partials = [
     'components/_pagination.css',
     'components/_form-components.css',
     'components/_admin-ui.css',
-    'components/_admin-buttons.css',
     'components/_quick-edit.css',
     'components/_context-menu.css',
     'components/_editable-content.css',
@@ -97,13 +100,14 @@ $partials = [
     'pages/_404.css',
     'pages/_checkout.css',
     'pages/_cliente.css',
-    // 5. Sistema final de botoes: normaliza estilos antigos das paginas (em último)
-    'components/_button-system.css',
 ];
 
 $baseDir = __DIR__ . '/';
 foreach ($partials as $rel) {
-    if ($scope === 'public' && isset($adminOnlyPartials[$rel])) {
+    if ($scope === 'public' && (isset($adminOnlyPartials[$rel]) || isset($devOnlyPartials[$rel]))) {
+        continue;
+    }
+    if ($scope === 'admin' && isset($devOnlyPartials[$rel])) {
         continue;
     }
     $path = $baseDir . $rel;

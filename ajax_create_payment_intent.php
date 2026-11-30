@@ -212,7 +212,7 @@ try {
         'metadata[encomenda_id]'  => $encomenda_id,
         'metadata[cliente_email]' => $dados_cliente['email'],
         'metadata[cliente_nome]'  => $dados_cliente['nome'],
-        'description'             => 'Encomenda TopTop.pt #' . $encomenda_id,
+        'description'             => 'Encomenda ' . brand('domain') . ' #' . $encomenda_id,
     ];
     if ($metodo_entrega === 'envio') {
         $pi_payload['shipping[name]']                 = $dados_cliente['nome'];

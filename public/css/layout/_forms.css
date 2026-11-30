@@ -19,8 +19,8 @@ form textarea {
     width: 100%;
     max-width: 100%;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    font-family: 'Inter', sans-serif;
-    background-color: #fcfcfc;
+    font-family: var(--font-sans);
+    background-color: var(--cor-branco);
 }
 
 form textarea {
@@ -116,9 +116,9 @@ form input:focus, form textarea:focus {
     align-items: center;
 }
 
-.auth-message.error { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
-.auth-message.success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
-.auth-message.warning { background-color: #fff3cd; border-color: #ffeeba; color: #856404; font-weight: bold; }
+.auth-message.error { background-color: var(--cor-perigo-bg); border-color: var(--cor-perigo-borda-forte); color: var(--cor-perigo-alert-texto); }
+.auth-message.success { background-color: var(--cor-sucesso-bg); border-color: var(--cor-sucesso-alert-borda); color: var(--cor-sucesso-alert-texto); }
+.auth-message.warning { background-color: var(--cor-aviso-alert-bg); border-color: var(--cor-aviso-alert-borda); color: var(--cor-aviso-alert-texto); font-weight: bold; }
 
 @media (max-width: 768px) {
     .admin-form-container {
@@ -177,7 +177,7 @@ form input:focus, form textarea:focus {
 
 .login-card label {
     font-size: 0.9rem;
-    color: #4a4a4a;
+    color: var(--cor-slate-600);
     font-weight: 600;
     margin-bottom: 8px;
 }
@@ -188,9 +188,9 @@ form input:focus, form textarea:focus {
 .login-card input[type="tel"],
 .login-card input[type="number"] {
     padding: 14px 16px;
-    border-radius: 10px;
-    border: 1px solid #e0e0e0;
-    background-color: #fcfcfc;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--cor-slate-200);
+    background-color: var(--cor-branco);
     font-size: 1rem;
     line-height: 1.2; /* Altura de linha fixa */
     height: 52px;      /* Altura total fixa para consistência absoluta */
@@ -204,36 +204,10 @@ form input:focus, form textarea:focus {
     box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
 }
 
-.login-card input[type="submit"],
-.login-card button[type="submit"]:not(.choice-btn),
-.login-card .button,
 .login-card .ui-btn {
     width: 100%;
     min-height: 48px;
-    padding: 15px;
     margin-top: 10px;
-    background-color: var(--cor-preto);
-    color: var(--cor-branco);
-    border: none;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.login-card input[type="submit"]:hover,
-.login-card button[type="submit"]:not(.choice-btn):hover,
-.login-card .button:hover,
-.login-card .ui-btn:hover {
-    background-color: var(--cor-cinza-escuro);
-}
-
-.login-card input[type="submit"]:active,
-.login-card button[type="submit"]:not(.choice-btn):active,
-.login-card .button:active,
-.login-card .ui-btn:active {
-    transform: scale(0.98);
 }
 
 .form-actions-footer {

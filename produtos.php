@@ -444,23 +444,24 @@ foreach ($atributos_selecionados as $valores_ativos) {
     $total_filtros_ativos += is_array($valores_ativos) ? count($valores_ativos) : 0;
 }
 // --- SEO ---
+$_brandNameSeo = (string)brand('name');
 if (!empty($termo_pesquisa)) {
     $titulo_pagina = 'Pesquisa: ' . $termo_pesquisa;
-    $descricao_pagina = 'Resultados para "' . $termo_pesquisa . '" na TopTop.';
+    $descricao_pagina = 'Resultados para "' . $termo_pesquisa . '" na ' . $_brandNameSeo . '.';
     $noindex = true;
     $canonical_url = '/produtos?q=' . rawurlencode($termo_pesquisa);
 } elseif (!empty($promocao_selecionada)) {
     $titulo_pagina = 'Promoções';
-    $descricao_pagina = 'Descobre as promoções TopTop. Roupa de mulher e acessórios com desconto, com envio rápido para Portugal.';
+    $descricao_pagina = 'Descobre as promoções ' . $_brandNameSeo . '. Roupa de mulher e acessórios com desconto, com envio rápido para Portugal.';
     $canonical_url = '/produtos?promocao=1';
 } elseif (count($categorias_selecionadas) === 1 && empty($atributos_selecionados)) {
     $cat_nome = $categorias_selecionadas[0];
     $titulo_pagina = $cat_nome;
-    $descricao_pagina = 'Explora ' . $cat_nome . ' na TopTop. Moda feminina com envio rápido para Portugal.';
+    $descricao_pagina = 'Explora ' . $cat_nome . ' na ' . $_brandNameSeo . '. Moda feminina com envio rápido para Portugal.';
     $canonical_url = '/produtos?categorias%5B%5D=' . rawurlencode($cat_nome);
 } else {
     $titulo_pagina = 'Produtos';
-    $descricao_pagina = 'Explora toda a coleção TopTop: roupa de mulher, acessórios e muito mais. Envio rápido para Portugal.';
+    $descricao_pagina = 'Explora toda a coleção ' . $_brandNameSeo . ': roupa de mulher, acessórios e muito mais. Envio rápido para Portugal.';
     $canonical_url = '/produtos';
 }
 if ($pagina_atual > 1) {
@@ -471,11 +472,11 @@ $_pag_base = rtrim($_pag_base, '?&');
 $head_extra = '';
 if ($pagina_atual > 1) {
     $_prev = $pagina_atual === 2 ? $_pag_base : $_pag_base . (strpos($_pag_base, '?') !== false ? '&' : '?') . 'pagina=' . ($pagina_atual - 1);
-    $head_extra .= '    <link rel="prev" href="https://toptop.pt' . htmlspecialchars($_prev, ENT_QUOTES, 'UTF-8') . '">' . "\n";
+    $head_extra .= '    <link rel="prev" href="' . htmlspecialchars(brand_url($_prev), ENT_QUOTES, 'UTF-8') . '">' . "\n";
 }
 if ($pagina_atual < $total_paginas) {
     $_next = $_pag_base . (strpos($_pag_base, '?') !== false ? '&' : '?') . 'pagina=' . ($pagina_atual + 1);
-    $head_extra .= '    <link rel="next" href="https://toptop.pt' . htmlspecialchars($_next, ENT_QUOTES, 'UTF-8') . '">' . "\n";
+    $head_extra .= '    <link rel="next" href="' . htmlspecialchars(brand_url($_next), ENT_QUOTES, 'UTF-8') . '">' . "\n";
 }
 include 'templates/header.php';
 ?>
@@ -560,7 +561,7 @@ include 'templates/header.php';
                 <?php endforeach; ?>
 
                 <div class="filtro-acoes">
-                    <a href="/produtos" class="link-limpar">Limpar Filtros</a>
+                    <a href="/produtos" class="ui-btn ui-btn--full link-limpar">Limpar Filtros</a>
                 </div>
             </form>
         </aside>
@@ -631,7 +632,7 @@ include 'templates/header.php';
                             <label for="modalQuantidade">Quantidade:</label>
                             <?php echo ui_qty_stepper(1, ['variant' => 'product', 'id' => 'modalQuantidade', 'min' => 1, 'max' => 10]); ?>
                         </div>
-                        <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'class' => 'button add-btn', 'disabled' => true]); ?>
+                        <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'class' => 'add-btn', 'disabled' => true]); ?>
                     </div>
                 </div>
             </div>

@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/config/brand.php';
 $titulo_pagina = 'Contacto';
-$descricao_pagina = 'Fale connosco. Encontre a morada, telefone, email e horário da TopTop, ou envie-nos uma mensagem directamente.';
+$descricao_pagina = 'Fale connosco. Encontre a morada, telefone, email e horário da ' . brand('name') . ', ou envie-nos uma mensagem directamente.';
 include 'templates/header.php';
 require_once __DIR__ . '/config/footer_functions.php';
 require_once __DIR__ . '/config/rate_limit.php';
@@ -83,9 +84,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="info-item-texto">
                     <h4>Morada</h4>
                     <p class="<?php echo $adminClass; ?> footer-editable-contacto" data-seccao="contactos_info">
-                        <?php echo getFooterText('morada_rua', 'Edifício Chafariz, Rua dos Fontenários'); ?>,
-                        <?php echo getFooterText('morada_cp', '4535-221'); ?>
-                        <?php echo getFooterText('morada_localidade', 'Lourosa, Portugal'); ?>
+                        <?php echo htmlspecialchars(getFooterText('morada_rua', (string)brand('address.street')), ENT_QUOTES, 'UTF-8'); ?>,
+                        <?php echo htmlspecialchars(getFooterText('morada_cp', (string)brand('address.postal_code')), ENT_QUOTES, 'UTF-8'); ?>
+                        <?php echo htmlspecialchars(getFooterText('morada_localidade', (string)brand('address.city')), ENT_QUOTES, 'UTF-8'); ?>
                     </p>
                 </div>
             </div>
@@ -97,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="info-item-texto">
                     <h4>Telefone</h4>
                     <p class="<?php echo $adminClass; ?> footer-editable-contacto" data-seccao="telefone">
-                        <a href="tel:<?php echo getFooterText('telefone', '351933169009'); ?>"><?php echo getFooterText('telefone', '(+351) 933 169 009'); ?></a>
+                        <a href="tel:<?php echo htmlspecialchars(preg_replace('/\s+/', '', getFooterText('telefone', (string)brand('phone_raw'))), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(getFooterText('telefone', (string)brand('phone_display')), ENT_QUOTES, 'UTF-8'); ?></a>
                     </p>
                 </div>
             </div>
@@ -109,7 +110,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="info-item-texto">
                     <h4>Email</h4>
                     <p class="<?php echo $adminClass; ?> footer-editable-contacto" data-seccao="email">
-                        <a href="mailto:<?php echo getFooterText('email', 'toptopclothingstore@gmail.com'); ?>"><?php echo getFooterText('email', 'toptopclothingstore@gmail.com'); ?></a>
+                        <a href="mailto:<?php echo htmlspecialchars(getFooterText('email', (string)brand('email')), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(getFooterText('email', (string)brand('email')), ENT_QUOTES, 'UTF-8'); ?></a>
                     </p>
                 </div>
             </div>
@@ -135,16 +136,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="info-item-texto">
                     <h4>Redes Sociais</h4>
                     <div class="contacto-social-links <?php echo $adminClass; ?>" data-seccao="redes_sociais"
-                         data-wa="<?php echo htmlspecialchars(getFooterText('link_whatsapp', 'https://chat.whatsapp.com/K7IhtBOBJNtHRGysYttqnY'), ENT_QUOTES, 'UTF-8'); ?>"
-                         data-ig="<?php echo htmlspecialchars(getFooterText('link_instagram', 'https://www.instagram.com/toptop_clothingstore'), ENT_QUOTES, 'UTF-8'); ?>"
-                         data-fb="<?php echo htmlspecialchars(getFooterText('link_facebook', 'https://www.facebook.com/share/1AqqQZ8YmL/'), ENT_QUOTES, 'UTF-8'); ?>">
-                        <a href="<?php echo htmlspecialchars(getFooterText('link_whatsapp', 'https://chat.whatsapp.com/K7IhtBOBJNtHRGysYttqnY'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="contacto-social-link wa">
+                         data-wa="<?php echo htmlspecialchars(getFooterText('link_whatsapp', (string)brand('social.whatsapp')), ENT_QUOTES, 'UTF-8'); ?>"
+                         data-ig="<?php echo htmlspecialchars(getFooterText('link_instagram', (string)brand('social.instagram')), ENT_QUOTES, 'UTF-8'); ?>"
+                         data-fb="<?php echo htmlspecialchars(getFooterText('link_facebook', (string)brand('social.facebook')), ENT_QUOTES, 'UTF-8'); ?>">
+                        <a href="<?php echo htmlspecialchars(getFooterText('link_whatsapp', (string)brand('social.whatsapp')), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="contacto-social-link wa">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>
                         </a>
-                        <a href="<?php echo htmlspecialchars(getFooterText('link_instagram', 'https://www.instagram.com/toptop_clothingstore'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Instagram" class="contacto-social-link ig">
+                        <a href="<?php echo htmlspecialchars(getFooterText('link_instagram', (string)brand('social.instagram')), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Instagram" class="contacto-social-link ig">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                         </a>
-                        <a href="<?php echo htmlspecialchars(getFooterText('link_facebook', 'https://www.facebook.com/share/1AqqQZ8YmL/'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Facebook" class="contacto-social-link fb">
+                        <a href="<?php echo htmlspecialchars(getFooterText('link_facebook', (string)brand('social.facebook')), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Facebook" class="contacto-social-link fb">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
                         </a>
                     </div>
@@ -168,7 +169,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <span id="caracteresAtuais">0</span> / 1000
                 </div>
 
-                <?php echo ui_button('Enviar Mensagem', ['type' => 'submit', 'class' => 'contacto-submit', 'raw_class' => true]); ?>
+                <?php echo ui_button('Enviar Mensagem', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
             </form>
         </div>
 
@@ -181,8 +182,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <div class="mapa-wrapper-full" data-reveal>
         <iframe
-            title="Localização da loja TopTop em Lourosa no Google Maps"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.918137026178!2d-8.539019487734008!3d40.98327337123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd247f5b2be8d2d3%3A0x221c8b982d8842cd!2sChafariz!5e0!3m2!1spt-PT!2spt!4v1757012161468!5m2!1spt-PT!2spt"
+            title="<?php echo htmlspecialchars('Localização da loja ' . brand('name') . ' em ' . brand('address.city') . ' no Google Maps', ENT_QUOTES, 'UTF-8'); ?>"
+            src="<?php echo htmlspecialchars((string)brand('map_embed_url'), ENT_QUOTES, 'UTF-8'); ?>"
             width="600"
             height="450"
             style="border:0;"

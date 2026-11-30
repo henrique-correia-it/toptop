@@ -16,17 +16,29 @@ $isAdminFooter = is_global_edit_mode();
 $isGlobalEditMode = $isAdminFooter; // Helper para legibilidade
 $isAdminHeader = isset($isAdminHeader) ? $isAdminHeader : $isAdminFooter;
 
-// Fallbacks Hardcoded
-$fallback_sobre = 'O teu destino de moda preferido, onde o estilo se une ao conforto. Descobre a nossa curadoria exclusiva de moda feminina, acessórios e peças para bebé com a máxima qualidade.';
-$fallback_contactos = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> <span>Edifício Chafariz<br>Rua dos Fontenários<br>4535-221 Lourosa, Portugal</span>';
+// Fallbacks via config/brand.php
+$_brandStreetLines = implode('<br>', array_map(
+    static fn(string $line): string => htmlspecialchars($line, ENT_QUOTES, 'UTF-8'),
+    (array)brand('address.street_lines', [brand('address.street')])
+));
+$_brandCityLine = htmlspecialchars((string)brand('address.postal_code') . ' ' . (string)brand('address.city'), ENT_QUOTES, 'UTF-8');
+$_brandEmail = (string)brand('email');
+$_brandPhoneRaw = (string)brand('phone_raw');
+$_brandPhoneDisplay = (string)brand('phone_display');
+$_brandWa = (string)brand('social.whatsapp');
+$_brandIg = (string)brand('social.instagram');
+$_brandFb = (string)brand('social.facebook');
+
+$fallback_sobre = (string)brand('about_fallback');
+$fallback_contactos = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> <span>' . $_brandStreetLines . '<br>' . $_brandCityLine . '</span>';
 $fallback_pagamento = 'Garantimos a total segurança das tuas compras. Utilizamos a plataforma Stripe, líder mundial em pagamentos online, para processar cartões de débito, crédito e MB WAY com encriptação avançada.';
-$fallback_copyright = '© ' . date("Y") . ' TopTop - Todos os direitos reservados.';
+$fallback_copyright = '© ' . date("Y") . ' ' . brand('name') . ' - Todos os direitos reservados.';
 ?>
 
 <footer class="site-footer site-footer-home">
     <div class="footer-grid">
         <div class="footer-coluna">
-            <h4 class="<?php echo $isGlobalEditMode ? 'footer-editable' : ''; ?>" data-seccao="titulo_sobre"><?php echo htmlspecialchars(getFooterText('titulo_sobre', 'Sobre a TopTop'), ENT_QUOTES, 'UTF-8'); ?></h4>
+            <h4 class="<?php echo $isGlobalEditMode ? 'footer-editable' : ''; ?>" data-seccao="titulo_sobre"><?php echo htmlspecialchars(getFooterText('titulo_sobre', 'Sobre a ' . brand('name')), ENT_QUOTES, 'UTF-8'); ?></h4>
             <div class="<?php echo $isGlobalEditMode ? 'footer-editable' : ''; ?>" data-seccao="sobre_nos">
                 <p><?php echo nl2br(htmlspecialchars(getFooterText('sobre_nos', $fallback_sobre), ENT_QUOTES, 'UTF-8')); ?></p>
             </div>
@@ -52,29 +64,29 @@ $fallback_copyright = '© ' . date("Y") . ' TopTop - Todos os direitos reservado
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                     <span>
                         <?php 
-                        $rua = getFooterText('morada_rua', 'Edifício Chafariz, Rua dos Fontenários');
-                        $cp = getFooterText('morada_cp', '4535-221');
-                        $local = getFooterText('morada_localidade', 'Lourosa, Portugal');
+                        $rua = getFooterText('morada_rua', (string)brand('address.street'));
+                        $cp = getFooterText('morada_cp', (string)brand('address.postal_code'));
+                        $local = getFooterText('morada_localidade', (string)brand('address.city'));
                         echo htmlspecialchars("$rua, $cp $local", ENT_QUOTES, 'UTF-8');
                         ?>
                     </span>
                 </li>
                 <li class="<?php echo $isGlobalEditMode ? 'footer-editable' : ''; ?>" data-seccao="telefone">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                    <a href="tel:<?php echo htmlspecialchars(preg_replace('/\s+/', '', getFooterText('telefone', '351933169009')), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(getFooterText('telefone', '(+351) 933 169 009'), ENT_QUOTES, 'UTF-8'); ?></a>
+                    <a href="tel:<?php echo htmlspecialchars(preg_replace('/\s+/', '', getFooterText('telefone', $_brandPhoneRaw)), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(getFooterText('telefone', $_brandPhoneDisplay), ENT_QUOTES, 'UTF-8'); ?></a>
                 </li>
                 <li class="<?php echo $isGlobalEditMode ? 'footer-editable' : ''; ?>" data-seccao="email">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    <a href="mailto:<?php echo htmlspecialchars(getFooterText('email', 'toptopclothingstore@gmail.com'), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(getFooterText('email', 'toptopclothingstore@gmail.com'), ENT_QUOTES, 'UTF-8'); ?></a>
+                    <a href="mailto:<?php echo htmlspecialchars(getFooterText('email', $_brandEmail), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(getFooterText('email', $_brandEmail), ENT_QUOTES, 'UTF-8'); ?></a>
                 </li>
             </ul>
             <div class="footer-social <?php echo $isGlobalEditMode ? 'footer-editable' : ''; ?>" data-seccao="redes_sociais" 
-                 data-wa="<?php echo htmlspecialchars(getFooterText('link_whatsapp', 'https://chat.whatsapp.com/K7IhtBOBJNtHRGysYttqnY?fbclid=PAZXh0bgNhZW0CMTEAAafGr0PtcF54B-Xs-3vTdfud9IjlLX7_8aIYPl4AbcuzcyR6YggHigJmb1gQ0g_aem_FI_fPyaedJRcm1Ctl243uA'), ENT_QUOTES, 'UTF-8'); ?>"
-                 data-ig="<?php echo htmlspecialchars(getFooterText('link_instagram', 'https://www.instagram.com/toptop_clothingstore'), ENT_QUOTES, 'UTF-8'); ?>"
-                 data-fb="<?php echo htmlspecialchars(getFooterText('link_facebook', 'https://www.facebook.com/share/1AqqQZ8YmL/'), ENT_QUOTES, 'UTF-8'); ?>">
-                <a href="<?php echo htmlspecialchars(getFooterText('link_whatsapp', 'https://chat.whatsapp.com/K7IhtBOBJNtHRGysYttqnY?fbclid=PAZXh0bgNhZW0CMTEAAafGr0PtcF54B-Xs-3vTdfud9IjlLX7_8aIYPl4AbcuzcyR6YggHigJmb1gQ0g_aem_FI_fPyaedJRcm1Ctl243uA'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="footer-social-link wa"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg></a>
-                <a href="<?php echo htmlspecialchars(getFooterText('link_instagram', 'https://www.instagram.com/toptop_clothingstore'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-social-link ig"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-                <a href="<?php echo htmlspecialchars(getFooterText('link_facebook', 'https://www.facebook.com/share/1AqqQZ8YmL/'), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-social-link fb"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                 data-wa="<?php echo htmlspecialchars(getFooterText('link_whatsapp', $_brandWa), ENT_QUOTES, 'UTF-8'); ?>"
+                 data-ig="<?php echo htmlspecialchars(getFooterText('link_instagram', $_brandIg), ENT_QUOTES, 'UTF-8'); ?>"
+                 data-fb="<?php echo htmlspecialchars(getFooterText('link_facebook', $_brandFb), ENT_QUOTES, 'UTF-8'); ?>">
+                <a href="<?php echo htmlspecialchars(getFooterText('link_whatsapp', $_brandWa), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="footer-social-link wa"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg></a>
+                <a href="<?php echo htmlspecialchars(getFooterText('link_instagram', $_brandIg), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-social-link ig"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                <a href="<?php echo htmlspecialchars(getFooterText('link_facebook', $_brandFb), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-social-link fb"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
             </div>
         </div>
         <div class="footer-coluna">
@@ -184,8 +196,8 @@ $fallback_copyright = '© ' . date("Y") . ' TopTop - Todos os direitos reservado
 
             <div class="form-footer-actions">
                 <?php
-                echo ui_button('Cancelar', ['class' => 'button voltar-btn', 'onclick' => 'fecharEditorFooter()']);
-                echo ui_button('Guardar Alterações', ['class' => 'button add-btn', 'onclick' => 'guardarAlteracaoFooter()']);
+                echo ui_button('Cancelar', ['onclick' => 'fecharEditorFooter()']);
+                echo ui_button('Guardar Alterações', ['variant' => 'primary', 'onclick' => 'guardarAlteracaoFooter()']);
                 ?>
             </div>
         <?php
@@ -226,8 +238,8 @@ $fallback_copyright = '© ' . date("Y") . ' TopTop - Todos os direitos reservado
                 <!-- Ferramentas do Cropper -->
                 <div id="header-cropper-actions" style="display: none; margin-bottom: 15px; gap: 10px; justify-content: center;">
                     <?php
-                    echo ui_button('↺ Rodar Esq.', ['class' => 'button voltar-btn', 'style' => 'padding: 6px 12px; font-size: 0.85rem;', 'onclick' => 'window.headerCropper && window.headerCropper.rotate(-90)']);
-                    echo ui_button('↻ Rodar Dir.', ['class' => 'button voltar-btn', 'style' => 'padding: 6px 12px; font-size: 0.85rem;', 'onclick' => 'window.headerCropper && window.headerCropper.rotate(90)']);
+                    echo ui_button('↺ Rodar Esq.', ['size' => 'sm', 'onclick' => 'window.headerCropper && window.headerCropper.rotate(-90)']);
+                    echo ui_button('↻ Rodar Dir.', ['size' => 'sm', 'onclick' => 'window.headerCropper && window.headerCropper.rotate(90)']);
                     ?>
                 </div>
 
@@ -243,8 +255,8 @@ $fallback_copyright = '© ' . date("Y") . ' TopTop - Todos os direitos reservado
 
             <div class="form-footer-actions">
                 <?php
-                echo ui_button('Cancelar', ['class' => 'button voltar-btn', 'onclick' => 'fecharEditorHeader()']);
-                echo ui_button('Guardar Alterações', ['class' => 'button add-btn', 'onclick' => 'guardarAlteracaoHeader()']);
+                echo ui_button('Cancelar', ['onclick' => 'fecharEditorHeader()']);
+                echo ui_button('Guardar Alterações', ['variant' => 'primary', 'class' => 'add-btn', 'onclick' => 'guardarAlteracaoHeader()']);
                 ?>
             </div>
         <?php
@@ -922,8 +934,8 @@ document.getElementById('header-edit-logo')?.addEventListener('change', function
             <span>€0,00</span>
         </div>
         <?php
-        echo ui_button('Ver Carrinho', ['href' => '/carrinho', 'class' => 'button voltar-btn']);
-        echo ui_button('Finalizar Encomenda', ['href' => '/checkout', 'id' => 'side-cart-finalizar', 'class' => 'button add-btn']);
+        echo ui_button('Ver Carrinho', ['href' => '/carrinho', 'full' => true]);
+        echo ui_button('Finalizar Encomenda', ['href' => '/checkout', 'id' => 'side-cart-finalizar', 'variant' => 'primary', 'full' => true]);
         ?>
     </div>
 </div>
@@ -1016,6 +1028,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    <?php if (is_developer() && is_dev_panel_enabled()): ?>
     // ── Limpar Cache via Header (Dev Only) ──
     const btnHeaderCache = document.getElementById('btn-header-cache');
     if (btnHeaderCache) {
@@ -1044,6 +1057,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
         });
     }
+    <?php endif; ?>
 });
 </script>
 <script>

@@ -102,7 +102,7 @@ include __DIR__ . '/templates/header.php';
                         <label for="email">Email</label>
                         <?php echo ui_input('email', ['type' => 'email', 'id' => 'email', 'required' => true, 'autocomplete' => 'email', 'placeholder' => 'O seu email']); ?>
                     </div>
-                    <?php echo ui_button('Enviar link', ['type' => 'submit', 'class' => 'button add-btn', 'full' => true]); ?>
+                    <?php echo ui_button('Enviar link', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
                 </form>
             <?php endif; ?>
 

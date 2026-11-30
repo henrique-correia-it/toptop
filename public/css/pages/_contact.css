@@ -336,40 +336,6 @@
     color: var(--c-muted);
 }
 
-/* botÃ£o pÃ­lula (igual aos da home, com seta a deslizar) */
-.pagina-contacto .contacto-submit {
-    width: 100%;
-    margin-top: 1.2rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .55rem;
-    padding: 1rem 2.4rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--c-ink);
-    color: var(--cor-branco);
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 18px 40px -20px rgba(28, 28, 28, .55);
-    transition: transform .45s var(--c-ease), background .35s ease;
-}
-.pagina-contacto .contacto-submit:hover {
-    background: var(--c-accent);
-    transform: translateY(-3px);
-}
-.pagina-contacto .contacto-submit::after {
-    content: "\2192";
-    display: inline-block;
-    transition: transform .35s var(--c-ease);
-}
-.pagina-contacto .contacto-submit:hover::after {
-    transform: translateX(4px);
-}
-
 /* ---- MAPA ---- */
 .footer-editable-contacto svg { display: none !important; }
 .footer-editable-contacto { display: inline-block; border-radius: 4px; }
@@ -463,8 +429,7 @@
         transition: none;
     }
     .pagina-contacto .info-item:hover .info-item-icona,
-    .pagina-contacto .contacto-social-link:hover,
-    .pagina-contacto .contacto-submit:hover {
+    .pagina-contacto .contacto-social-link:hover {
         transform: none;
     }
 }

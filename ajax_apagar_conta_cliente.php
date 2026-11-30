@@ -86,7 +86,7 @@ if (!empty($cliente['email'])) {
 }
 
 $redirect = is_admin_logged_in()
-    ? (is_developer() ? '/dev' : '/admin')
+    ? ((is_developer() && is_dev_panel_enabled()) ? '/dev' : '/admin')
     : '/';
 
 echo json_encode(['sucesso' => true, 'redirect' => $redirect]);

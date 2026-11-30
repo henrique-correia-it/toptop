@@ -1,5 +1,6 @@
 <?php
 // config/rate_limit.php - Rate limiting leve por IP + ação via ficheiros temporários (sem alterações na BD)
+require_once __DIR__ . '/brand.php';
 
 if (!function_exists('rate_limit_client_ip')) {
     function rate_limit_client_ip(): string
@@ -40,7 +41,8 @@ if (!function_exists('rate_limit_allow')) {
     function rate_limit_allow(string $action, int $maxRequests, int $windowSeconds, ?string $identifier = null): bool
     {
         $id = $identifier ?? rate_limit_client_ip();
-        $dir = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'toptop_rl';
+        $rlSlug = preg_replace('/[^a-z0-9_-]/', '', strtolower((string)brand('slug', 'store'))) ?: 'store';
+        $dir = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . $rlSlug . '_rl';
         if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
             return true; // fail-open se o SO não permitir temp dir
         }

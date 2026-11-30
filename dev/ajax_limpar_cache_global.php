@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config/logger.php';
 require_once __DIR__ . '/../config/csrf.php';
 
 // Segurança: Só desenvolvedores podem limpar o cache global
-if (!admin_has_role(['desenvolvedor'])) {
+if (!is_dev_panel_enabled() || !is_developer()) {
     json_error('Acesso negado.', 403);
 }
 

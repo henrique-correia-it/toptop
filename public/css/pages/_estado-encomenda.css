@@ -146,14 +146,7 @@ main.pagina-info:has(.acomp-wrap) {
 .msg-assunto { font-weight: 700; font-size: 1rem; color: var(--cor-preto); margin-bottom: 8px; }
 .msg-corpo { font-size: .92rem; color: #444; line-height: 1.7; }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬ BotÃƒÂµes Ã¢â€â‚¬Ã¢â€â‚¬ */
-.btn-voltar-compra {
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--cor-preto); color: var(--cor-branco); padding: 18px 40px; border-radius: 50px;
-    font-weight: 700; text-decoration: none; transition: all 0.3s;
-    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2);
-}
-.btn-voltar-compra:hover { background: var(--cor-cinza-escuro); transform: translateY(-3px); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.25); }
+
 
 @media (max-width: 600px) {
     .acomp-card { padding: 25px; }

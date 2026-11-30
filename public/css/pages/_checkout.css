@@ -364,55 +364,11 @@ main.checkout-page {
 }
 
 .ck-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 15px;
-    background: var(--cor-preto-suave);
-    color: var(--cor-branco);
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background .15s;
     margin-top: 6px;
-}
-
-.ck-btn:hover:not(:disabled) {
-    background: var(--cor-cinza-escuro);
-}
-
-.ck-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-}
-
-.ck-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    color: #888;
-    font-size: .85rem;
-    cursor: pointer;
-    text-decoration: none;
-    transition: color .15s;
-}
-
-.ck-back:hover {
-    color: var(--cor-preto-suave);
 }
 
 .ck-back-row {
     margin-top: 20px;
-}
-
-.ck-back-full {
-    width: 100%;
 }
 
 .ck-review {

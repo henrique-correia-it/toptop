@@ -24,7 +24,7 @@ function inicializarMultiCropper(inputId, previewContainerId, formId, maxFiles, 
         cancelarCorteBtn = document.createElement('button');
         cancelarCorteBtn.type = 'button';
         cancelarCorteBtn.id = 'cancelarCorteBtn';
-        cancelarCorteBtn.className = 'voltar-btn';
+        cancelarCorteBtn.className = 'ui-btn';
         cancelarCorteBtn.textContent = 'Cancelar';
         guardarCorteBtn.insertAdjacentElement('beforebegin', cancelarCorteBtn);
     }

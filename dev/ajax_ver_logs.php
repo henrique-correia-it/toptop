@@ -9,7 +9,7 @@ require_once __DIR__ . '/../config/http.php';
 
 send_no_cache_headers();
 
-if (!is_developer()) {
+if (!is_dev_panel_enabled() || !is_developer()) {
     json_error('Não autorizado.', 403);
 }
 

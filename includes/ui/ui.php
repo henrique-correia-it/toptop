@@ -1,6 +1,6 @@
 <?php
 /**
- * includes/ui/ui.php - Biblioteca Completa de Componentes TopTop (DESIGN.md)
+ * includes/ui/ui.php - Biblioteca Completa de Componentes UI (DESIGN.md)
  *
  * 16 primitivos componíveis (31 funções ui_*()) que cobrem 100% da loja, área de cliente e backoffice:
  *  1. ui_button()                               - Botões e links CTA (.ui-btn)
@@ -58,11 +58,8 @@ if (!function_exists('ui_button')) {
         $size      = $opts['size'] ?? 'md';
         $userClass = trim((string)($opts['class'] ?? ''));
 
-        // Se o chamador passar uma classe de botão específica existente da aplicação, mantém-na sem sobrepor .ui-btn
-        $hasLegacyBase = ($userClass !== '' && preg_match('/(?:^|\s)(button|button-primary|button-secondary|button-hero|btn-admin-\S+|btn-boutique|sc-btn-\S+|action-btn-pill|add-btn|voltar-btn|delete-btn|btn-add-full|btn-primary-plus|btn-add-row|btn-ver-mais|btn-voltar-compra|btn-track|btn-ctrl|btn-reset|btn-edit-framing|gc-btn-guardar|gal-btn-\S+|qe-btn|focal-btn-\S+|btn-sel-mode)(?:\s|$)/', $userClass));
-
         $classes = [];
-        if (!$hasLegacyBase && empty($opts['raw_class'])) {
+        if (empty($opts['raw_class'])) {
             $classes[] = 'ui-btn';
             if ($variant !== 'default') {
                 $classes[] = 'ui-btn--' . preg_replace('/[^a-z0-9_-]/i', '', $variant);
@@ -138,7 +135,7 @@ if (!function_exists('ui_select_mode_button')) {
             . '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
         return ui_button($label, [
             'id'    => $opts['id'] ?? 'btn-sel-mode',
-            'class' => trim('button btn-sel-mode ' . ($opts['class'] ?? '')),
+            'class' => trim('btn-sel-mode ' . ($opts['class'] ?? '')),
             'type'  => 'button',
             'html'  => $icon . "\n                    " . ui_e($label),
             'attrs' => is_array($opts['attrs'] ?? null) ? $opts['attrs'] : [],

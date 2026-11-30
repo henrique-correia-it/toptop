@@ -11,6 +11,7 @@
     --cor-cinza-texto: #666666;
     --cor-slate-50: #f8fafc;
     --cor-slate-100: #f1f5f9;
+    --cor-slate-150: #eef2f6;
     --cor-slate-200: #e2e8f0;
     --cor-slate-300: #cbd5e1;
     --cor-slate-400: #94a3b8;
@@ -20,38 +21,59 @@
     --cor-slate-800: #1e293b;
     --cor-slate-900: #0f172a;
     --cor-gray-900: #111827;
+    --cor-ink-base: #1C1C1C;
+    --cor-cinza-medio: #757575;
+
+    /* Tokens Semânticos de Estado */
+    --cor-sucesso: #28a745;
+    --cor-sucesso-bg: #f0fdf4;
+    --cor-sucesso-texto: #15803d;
+    --cor-sucesso-borda: #dcfce7;
+    --cor-sucesso-alert-borda: #bbf7d0;
+    --cor-sucesso-alert-texto: #166534;
+
+    --cor-aviso: #f59e0b;
+    --cor-aviso-bg: #fff7ed;
+    --cor-aviso-texto: #c2410c;
+    --cor-aviso-borda: #ffedd5;
+    --cor-aviso-alert-bg: #fffbeb;
+    --cor-aviso-alert-borda: #fde68a;
+    --cor-aviso-alert-texto: #92400e;
+
+    --cor-erro: #c0392b;
     --cor-perigo: #ef4444;
     --cor-perigo-bg: #fef2f2;
+    --cor-perigo-texto: #b91c1c;
+    --cor-perigo-hover: #dc2626;
+    --cor-perigo-borda: #fee2e2;
+    --cor-perigo-borda-forte: #fecaca;
+    --cor-perigo-alert-texto: #991b1b;
+
     --cor-info: #2563eb;
-    --cor-sucesso-bg: #f0fdf4;
+    --cor-info-bg: #eff6ff;
+    --cor-info-texto: #1d4ed8;
+    --cor-info-borda: #dbeafe;
+    --cor-info-alert-borda: #bfdbfe;
+    --cor-info-alert-texto: #1e40af;
 
-    /* Cores Semânticas (hardcoded) */
-    --cor-fundo-pagina: #FAF8F4;
-    --cor-texto: #1C1C1C;
-    --cor-fundo: #FFFFFF;
-    --cor-borda-subtil: #E5E5E5;
-    --cor-cinza-medio: #757575;
-    --cor-sucesso: #28a745;
-    --cor-erro: #c0392b;
-    --cor-texto-pagina: #1C1C1C;
-    --cor-texto-pagina-suave: #64748B;
-    --cor-divisor-pagina: rgba(28, 28, 28, 0.15);
-    --cor-divisor-pagina-forte: rgba(28, 28, 28, 0.24);
-    --cor-superficie-cartao: #FFFFFF;
-    --cor-borda-cartao: rgba(28, 28, 28, 0.16);
-    --cor-divisor-cartao: rgba(28, 28, 28, 0.11);
+    --cor-ativo-bg: #eef2ff;
+    --cor-ativo-borda: #818cf8;
+    --cor-ativo-texto: #4338ca;
 
-    /* Tema (cores padrão fixas) */
-    --cor-accent: #B08968;
-    --cor-accent-soft: #C9A989;
-    /* Tons estruturais que acompanham automaticamente a --cor-fundo-pagina */
-    --tema-superficie: #FFFFFF;
-    --tema-linha: color-mix(in srgb, var(--cor-fundo-pagina, #FAF8F4), #000 8%);
-    --tema-tinte: color-mix(in srgb, var(--cor-fundo-pagina, #FAF8F4), #fff 55%);
-    --tema-ink: var(--cor-texto-pagina, #1C1C1C);
-    --tema-ink-suave: color-mix(in srgb, var(--cor-texto-pagina, #1C1C1C) 76%, var(--cor-fundo-pagina, #FAF8F4));
-    --tema-muted: var(--cor-texto-pagina-suave, #8A857D);
-    --tema-accent-tinte: color-mix(in srgb, var(--cor-accent) 12%, transparent);
+    --cor-badge-teal-bg: #f0fdfa;
+    --cor-badge-teal-texto: #0f766e;
+    --cor-badge-teal-borda: #ccfbf1;
+    --cor-badge-purple-bg: #faf5ff;
+    --cor-badge-purple-texto: #7e22ce;
+    --cor-badge-purple-borda: #f3e8ff;
+    --cor-badge-accent-bg: #fefce8;
+    --cor-badge-accent-texto: #a16207;
+    --cor-badge-accent-borda: #fef08a;
+
+    /* Tokens de Botões de Ícone */
+    --cor-icon-view: #3b82f6;
+    --cor-icon-cancel: #f97316;
+    --cor-icon-edit-hover: #f1f1f1;
 
     /* Sombras */
     --sombra-subtil: 0 5px 15px rgba(0, 0, 0, 0.06);
@@ -68,10 +90,7 @@
     --border-radius-medio: 8px;
     --border-radius-grande: 25px;
 
-    /* Tipografia */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-serif: 'Fraunces', Georgia, serif;
-    --font-display: 'Playfair Display', Georgia, serif;
+    /* Escala Tipográfica (famílias definidas em theme.css) */
     --text-xs: 0.75rem;
     --text-sm: 0.85rem;
     --text-base: 0.95rem;
@@ -110,7 +129,7 @@
     --button-hover-color: #1e293b;
     --button-hover-icon-color: #64748b;
     --button-padding: 10px 18px;
-    --button-radius: 14px;
+    --button-radius: var(--radius-btn, 14px);
     --button-gap: 8px;
     --button-font-size: 0.85rem;
     --button-font-weight: 600;

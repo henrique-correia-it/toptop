@@ -1,6 +1,6 @@
 <?php
 // config/logger.php
-// Sistema centralizado de logging e deteção de erros do TopTop.
+// Sistema centralizado de logging e deteção de erros da loja.
 date_default_timezone_set('Europe/Lisbon');
 
 if (!defined('LOG_DIR')) {

@@ -8,6 +8,7 @@ require_once __DIR__ . '/../../phpmailer/src/Exception.php';
 require_once __DIR__ . '/../../phpmailer/src/PHPMailer.php';
 require_once __DIR__ . '/../../phpmailer/src/SMTP.php';
 require_once __DIR__ . '/../../config/env.php';
+require_once __DIR__ . '/../../config/brand.php';
 require_once __DIR__ . '/../../config/formatters.php';
 require_once __DIR__ . '/../../config/header_functions.php';
 require_once __DIR__ . '/../../config/footer_functions.php';
@@ -54,9 +55,9 @@ function _getSmtpMailer() {
     $mail = new PHPMailer(true);
     $mail->isSMTP();
     $mail->SMTPKeepAlive = true;
-    $mail->Host     = $env_vars['MAIL_HOST'] ?? 'mail.toptop.pt';
+    $mail->Host     = $env_vars['MAIL_HOST'] ?? (string)brand('mail_host');
     $mail->SMTPAuth = true;
-    $mail->Username = $env_vars['MAIL_USER'] ?? 'noreply@toptop.pt';
+    $mail->Username = $env_vars['MAIL_USER'] ?? (string)brand('noreply_email');
     $mail->Password = $env_vars['MAIL_PASS'] ?? '';
     $mail->Port     = (int)($env_vars['MAIL_PORT'] ?? 465);
     $mail->CharSet  = 'UTF-8';
@@ -100,7 +101,7 @@ function _getStoreEmailAddress(array $env_vars): string {
         return $envReplyTo;
     }
 
-    return 'toptopclothingstore@gmail.com';
+    return (string)brand('email');
 }
 
 function enviarEmailEncomenda($tipo, $dados) {
@@ -109,8 +110,8 @@ function enviarEmailEncomenda($tipo, $dados) {
     [$mail, $env_vars] = _getSmtpMailer();
 
     try {
-        $from_address     = $env_vars['MAIL_FROM_ADDRESS'] ?? 'noreply@toptop.pt';
-        $from_name        = $env_vars['MAIL_FROM_NAME']    ?? 'TopTop';
+        $from_address     = $env_vars['MAIL_FROM_ADDRESS'] ?? (string)brand('noreply_email');
+        $from_name        = $env_vars['MAIL_FROM_NAME']    ?? (string)brand('name');
         $env_reply_to     = trim((string)($env_vars['MAIL_REPLY_TO_ADDRESS'] ?? ''));
         $reply_to_address = ($env_reply_to !== '' && filter_var($env_reply_to, FILTER_VALIDATE_EMAIL) && !_isNoReplyEmail($env_reply_to))
             ? $env_reply_to
@@ -148,7 +149,7 @@ function enviarEmailEncomenda($tipo, $dados) {
             $stmt_tpl->close();
         }
 
-        $base_url = rtrim($env_vars['APP_URL'] ?? 'https://toptop.pt', '/');
+        $base_url = rtrim($env_vars['APP_URL'] ?? (string)brand('url'), '/');
         $link_encomenda = $base_url . '/estado_encomenda.php?id=' . (int)($dados['id'] ?? 0) . '&token=' . urlencode((string)($dados['token'] ?? ''));
 
         $total_produtos = (float)($dados['total'] ?? 0);
@@ -198,16 +199,17 @@ function enviarEmailEncomenda($tipo, $dados) {
         $mail->Subject = $assunto_final;
 
         $doc_root = $_SERVER['DOCUMENT_ROOT'] ?? realpath(__DIR__ . '/../../');
-        $logo_path_web = getHeaderLogo('/public/assets/logo1_branco.jpg');
+        $logo_path_web = getHeaderLogo((string)brand('logo_fallback', '/public/assets/logo1_branco.jpg'));
         $caminho_logo = rtrim($doc_root, '/\\') . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $logo_path_web), DIRECTORY_SEPARATOR);
         if (file_exists($caminho_logo)) {
-            $mail->addEmbeddedImage($caminho_logo, 'logo_toptop');
+            $mail->addEmbeddedImage($caminho_logo, 'logo_brand');
         }
 
         $footer_html = ($tipo === 'personalizado')
             ? "<div class='footer'><p>Para qualquer questão, pode responder diretamente a este email.</p></div>"
             : "<div class='footer'><p>Para qualquer questão, responda a este email.<br>Acompanhe a sua encomenda <a href='{$link_encomenda}' style='color:#555;'>clicando aqui</a>.</p></div>";
 
+        $brandNameEsc = htmlspecialchars((string)brand('name'), ENT_QUOTES, 'UTF-8');
         $mail->Body = "<!DOCTYPE html><html><head><meta charset='UTF-8'><style>
             body{font-family:Arial,sans-serif;line-height:1.6;color:#333;background:#f7f7f7;margin:0;padding:20px}
             .container{max-width:600px;margin:0 auto;background:#fff;border-radius:8px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,.05)}
@@ -215,7 +217,7 @@ function enviarEmailEncomenda($tipo, $dados) {
             .header img{max-width:120px}
             .footer{font-size:.9em;color:#999;text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid #eee}
         </style></head><body><div class='container'>
-            <div class='header'><img src='cid:logo_toptop' alt='TopTop'></div>
+            <div class='header'><img src='cid:logo_brand' alt='{$brandNameEsc}'></div>
             {$corpo_html_inner}
             {$footer_html}
         </div></body></html>";
@@ -262,12 +264,12 @@ function enviarEmailNotificacaoLoja($tipo, $dados) {
     [$mail, $env_vars] = _getSmtpMailer();
 
     try {
-        $from_address  = $env_vars['MAIL_FROM_ADDRESS'] ?? 'noreply@toptop.pt';
-        $from_name     = $env_vars['MAIL_FROM_NAME']    ?? 'TopTop';
+        $from_address  = $env_vars['MAIL_FROM_ADDRESS'] ?? (string)brand('noreply_email');
+        $from_name     = $env_vars['MAIL_FROM_NAME']    ?? (string)brand('name');
         $store_address = _getStoreEmailAddress($env_vars);
 
         $mail->setFrom($from_address, $from_name);
-        $mail->addAddress($store_address, 'TopTop Loja');
+        $mail->addAddress($store_address, (string)brand('name') . ' Loja');
         if (!empty($dados['email_remetente']) && filter_var($dados['email_remetente'], FILTER_VALIDATE_EMAIL)) {
             $mail->addReplyTo($dados['email_remetente'], (string)($dados['nome_remetente'] ?? ''));
         }
@@ -291,7 +293,7 @@ function enviarEmailNotificacaoLoja($tipo, $dados) {
         $corpo_raw     = $template_data['body'];
         $stmt_tpl->close();
 
-        $app_url = rtrim($env_vars['APP_URL'] ?? 'https://toptop.pt', '/');
+        $app_url = rtrim($env_vars['APP_URL'] ?? (string)brand('url'), '/');
 
         $placeholders = [
             '{id_encomenda}'     => htmlspecialchars((string)($dados['id'] ?? '')),
@@ -312,12 +314,13 @@ function enviarEmailNotificacaoLoja($tipo, $dados) {
         $mail->Subject = $assunto_final;
 
         $doc_root = $_SERVER['DOCUMENT_ROOT'] ?? realpath(__DIR__ . '/../../');
-        $logo_path_web = getHeaderLogo('/public/assets/logo1_branco.jpg');
+        $logo_path_web = getHeaderLogo((string)brand('logo_fallback', '/public/assets/logo1_branco.jpg'));
         $caminho_logo = rtrim($doc_root, '/\\') . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $logo_path_web), DIRECTORY_SEPARATOR);
         if (file_exists($caminho_logo)) {
-            $mail->addEmbeddedImage($caminho_logo, 'logo_toptop');
+            $mail->addEmbeddedImage($caminho_logo, 'logo_brand');
         }
 
+        $brandNameEsc = htmlspecialchars((string)brand('name'), ENT_QUOTES, 'UTF-8');
         $mail->Body = "<!DOCTYPE html><html><head><meta charset='UTF-8'><style>
             body{font-family:Arial,sans-serif;line-height:1.6;color:#333;background:#f7f7f7;margin:0;padding:20px}
             .container{max-width:600px;margin:0 auto;background:#fff;border-radius:8px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,.05)}
@@ -325,9 +328,9 @@ function enviarEmailNotificacaoLoja($tipo, $dados) {
             .header img{max-width:120px}
             .footer{font-size:.9em;color:#999;text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid #eee}
         </style></head><body><div class='container'>
-            <div class='header'><img src='cid:logo_toptop' alt='TopTop'></div>
+            <div class='header'><img src='cid:logo_brand' alt='{$brandNameEsc}'></div>
             {$corpo_html_inner}
-            <div class='footer'><p>Esta é uma notificação automática do site TopTop.</p></div>
+            <div class='footer'><p>Esta é uma notificação automática do site {$brandNameEsc}.</p></div>
         </div></body></html>";
 
         $mail->send();
@@ -343,8 +346,8 @@ function enviarEmailTemplate($template_key, $to_email, $to_name, $placeholders =
     [$mail, $env_vars] = _getSmtpMailer();
 
     try {
-        $from_address = $env_vars['MAIL_FROM_ADDRESS'] ?? 'noreply@toptop.pt';
-        $from_name    = $env_vars['MAIL_FROM_NAME']    ?? 'TopTop';
+        $from_address = $env_vars['MAIL_FROM_ADDRESS'] ?? (string)brand('noreply_email');
+        $from_name    = $env_vars['MAIL_FROM_NAME']    ?? (string)brand('name');
         $env_reply_to = trim((string)($env_vars['MAIL_REPLY_TO_ADDRESS'] ?? ''));
         $reply_to     = ($env_reply_to !== '' && filter_var($env_reply_to, FILTER_VALIDATE_EMAIL) && !_isNoReplyEmail($env_reply_to))
             ? $env_reply_to
@@ -387,13 +390,15 @@ function enviarEmailTemplate($template_key, $to_email, $to_name, $placeholders =
         $mail->Subject = $assunto_final;
 
         $doc_root = $_SERVER['DOCUMENT_ROOT'] ?? realpath(__DIR__ . '/../../');
-        $logo_path_web = getHeaderLogo('/public/assets/logo1_branco.jpg');
+        $logo_path_web = getHeaderLogo((string)brand('logo_fallback', '/public/assets/logo1_branco.jpg'));
         $caminho_logo = rtrim($doc_root, '/\\') . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $logo_path_web), DIRECTORY_SEPARATOR);
 
         if (file_exists($caminho_logo)) {
-            $mail->addEmbeddedImage($caminho_logo, 'logo_toptop');
+            $mail->addEmbeddedImage($caminho_logo, 'logo_brand');
         }
 
+        $brandNameEsc = htmlspecialchars((string)brand('name'), ENT_QUOTES, 'UTF-8');
+        $brandLegalEsc = htmlspecialchars((string)brand('legal_name'), ENT_QUOTES, 'UTF-8');
         $mail->Body = "<!DOCTYPE html><html><head><meta charset='UTF-8'><style>
             body{font-family:Arial,sans-serif;line-height:1.6;color:#333;background:#f7f7f7;margin:0;padding:20px}
             .container{max-width:600px;margin:0 auto;background:#fff;border-radius:8px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,.05)}
@@ -401,9 +406,9 @@ function enviarEmailTemplate($template_key, $to_email, $to_name, $placeholders =
             .header img{max-width:120px}
             .footer{font-size:.9em;color:#999;text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid #eee}
         </style></head><body><div class='container'>
-            <div class='header'><img src='cid:logo_toptop' alt='TopTop'></div>
+            <div class='header'><img src='cid:logo_brand' alt='{$brandNameEsc}'></div>
             {$corpo_html_inner}
-            <div class='footer'><p>TopTop Clothing Store</p></div>
+            <div class='footer'><p>{$brandLegalEsc}</p></div>
         </div></body></html>";
 
         $mail->send();

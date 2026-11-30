@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/csrf.php';
 header('Content-Type: application/json; charset=utf-8');
 
@@ -7,9 +7,8 @@ $response = ['sucesso' => false, 'mensagem' => 'Acesso negado.'];
 
 // Acesso EXCLUSIVO a Desenvolvedores
 if ($_SERVER['REQUEST_METHOD'] !== 'POST'
-    || !isset($_SESSION['admin_logado'])
-    || $_SESSION['admin_logado'] !== true
-    || ($_SESSION['admin_role'] ?? '') !== 'desenvolvedor'
+    || !is_dev_panel_enabled()
+    || !is_developer()
     || !csrf_from_post()) {
     http_response_code(403);
     echo json_encode($response);

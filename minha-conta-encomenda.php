@@ -121,9 +121,8 @@ include __DIR__ . '/templates/header.php';
                     <?php if ($encomenda['metodo_entrega'] === 'recolha'): ?>
                         <p class="cliente-morada-text">
                             <strong>Ponto de Recolha:</strong><br>
-                            Edifício Chafariz<br>
-                            Rua dos Fontenários<br>
-                            4535-221 Lourosa, Portugal
+                            <?php echo implode('<br>', array_map(static fn(string $line): string => htmlspecialchars($line, ENT_QUOTES, 'UTF-8'), (array)brand('address.street_lines', [brand('address.street')]))); ?><br>
+                            <?php echo htmlspecialchars((string)brand('address.postal_code') . ' ' . (string)brand('address.city'), ENT_QUOTES, 'UTF-8'); ?>
                         </p>
                     <?php else: ?>
                         <p class="cliente-morada-text"><?php echo nl2br(htmlspecialchars((string)($encomenda['cliente_morada'] ?? ''))); ?></p>

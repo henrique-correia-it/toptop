@@ -96,7 +96,7 @@ $logged_in_id = (int)($_SESSION['admin_id'] ?? 0);
     <?php endif; ?>
 
     <?php echo ui_table_toolbar([
-        'primary_action' => ui_button('Adicionar Dev', ['href' => 'adicionar_dev.php', 'class' => 'button btn-with-plus btn-with-plus-text']),
+        'primary_action' => ui_button('Adicionar Dev', ['href' => 'adicionar_dev.php', 'plus' => true]),
         'search'         => ['name' => 'q', 'value' => $filtro_q, 'placeholder' => 'Pesquisar desenvolvedor...'],
     ]); ?>
 

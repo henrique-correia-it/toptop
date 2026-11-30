@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config/session.php';
 require_once __DIR__ . '/config/auth.php';
+require_once __DIR__ . '/config/brand.php';
 require_once __DIR__ . '/config/formatters.php';
 require_once __DIR__ . '/config/cliente_auth.php';
 
@@ -47,7 +48,7 @@ if (isset($_GET['dev_preview'])) {
 }
 
 $titulo_pagina = 'Estado da Encomenda';
-$descricao_pagina = 'Acompanha em tempo real o estado e o rastreio da tua encomenda TopTop.';
+$descricao_pagina = 'Acompanha em tempo real o estado e o rastreio da tua encomenda ' . brand('name') . '.';
 $noindex = true;
 require_once __DIR__ . '/config/stripe.php';
 require_once __DIR__ . '/config/database.php';
@@ -461,7 +462,7 @@ $data_formatada_pt = sprintf(
     <?php endif; ?>
 
     <div style="text-align:center; margin-top:20px;">
-        <?php echo ui_button('Continuar a comprar', ['href' => '/produtos.php', 'class' => 'btn-voltar-compra']); ?>
+        <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'variant' => 'primary']); ?>
     </div>
 
 </div>

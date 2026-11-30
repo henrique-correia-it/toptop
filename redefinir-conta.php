@@ -153,7 +153,7 @@ include __DIR__ . '/templates/header.php';
                         </button>
                     </div>
                 </div>
-                <?php echo ui_button('Guardar palavra-passe', ['type' => 'submit', 'class' => 'button add-btn', 'full' => true]); ?>
+                <?php echo ui_button('Guardar palavra-passe', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
             </form>
             <?php endif; ?>
 

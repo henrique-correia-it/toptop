@@ -78,41 +78,7 @@
 }
 
 .btn-boutique {
-    padding: 14px 40px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    border-radius: 0; /* Sharp corners for high-end look */
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-width: 200px;
-}
-
-.btn-boutique.primary {
-    background: var(--cor-ink);
-    color: var(--cor-branco);
-    border: 1px solid var(--cor-ink);
-}
-
-.btn-boutique.primary:hover {
-    background: transparent;
-    color: var(--cor-ink);
-}
-
-.btn-boutique.secondary {
-    background: transparent;
-    color: var(--cor-ink);
-    border: 1px solid var(--cor-ink);
-}
-
-.btn-boutique.secondary:hover {
-    background: #D4AF37;
-    color: var(--cor-branco);
-    border-color: #D4AF37;
 }
 
 /* Game Section */
@@ -231,25 +197,6 @@
 #game-stats {
     font-weight: 600;
     color: var(--cor-cinza-texto);
-}
-
-.btn-reset {
-    background: transparent;
-    border: none;
-    color: #D4AF37;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    cursor: pointer;
-    font-size: 0.85rem;
-    padding: 5px 10px;
-    border-bottom: 1px solid transparent;
-    transition: all 0.3s;
-}
-
-.btn-reset:hover {
-    border-bottom-color: #D4AF37;
-    transform: translateY(-2px);
 }
 
 /* Win Modal */

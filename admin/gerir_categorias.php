@@ -69,7 +69,7 @@ include '../templates/header.php';
     ]); ?>
 
     <?php echo ui_table_toolbar([
-        'primary_action' => ui_button('Nova Categoria', ['id' => 'btn-nova-categoria', 'class' => 'button btn-with-plus btn-with-plus-text']),
+        'primary_action' => ui_button('Nova Categoria', ['id' => 'btn-nova-categoria', 'plus' => true]),
         'filter'         => [
             'name'    => 'visivel',
             'options' => [

@@ -1,7 +1,8 @@
 <?php
 http_response_code(404);
+require_once __DIR__ . '/config/brand.php';
 $titulo_pagina = 'Página Não Encontrada';
-$descricao_pagina = 'A página que procuras não existe. Volta à loja TopTop e encontra o teu estilo.';
+$descricao_pagina = 'A página que procuras não existe. Volta à loja ' . brand('name') . ' e encontra o teu estilo.';
 require_once __DIR__ . '/templates/header.php';
 
 $req404 = (string)($_SERVER['REQUEST_URI'] ?? '');
@@ -36,8 +37,8 @@ if (!$ignorar404 && function_exists('log_app')) {
 
             <div class="acoes-404">
                 <?php
-                echo ui_button('Ir para a Home', ['href' => '/', 'class' => 'btn-boutique primary']);
-                echo ui_button('Ver Coleção', ['href' => '/produtos', 'class' => 'btn-boutique secondary']);
+                echo ui_button('Ir para a Home', ['href' => '/', 'variant' => 'primary', 'class' => 'btn-boutique']);
+                echo ui_button('Ver Coleção', ['href' => '/produtos', 'class' => 'btn-boutique']);
                 ?>
             </div>
         </div>
@@ -50,7 +51,7 @@ if (!$ignorar404 && function_exists('log_app')) {
             </div>
             <div class="game-info">
                 <span id="game-stats">Tentativas: 0</span>
-                <?php echo ui_button('Reiniciar Jogo', ['id' => 'reset-game', 'class' => 'btn-reset']); ?>
+                <?php echo ui_button('Reiniciar Jogo', ['id' => 'reset-game', 'size' => 'sm']); ?>
             </div>
         </div>
         <!-- Modal de Vitória -->
@@ -59,7 +60,7 @@ if (!$ignorar404 && function_exists('log_app')) {
                 <span class="win-icon" aria-hidden="true">✨</span>
                 <h2 id="win-modal-title" class="win-title">Estilo Impecável!</h2>
                 <p class="win-text">Encontraste todos os pares em <span id="final-attempts">0</span> tentativas.</p>
-                <?php echo ui_button('Continuar a Compras', ['id' => 'close-win-modal', 'class' => 'btn-boutique primary']); ?>
+                <?php echo ui_button('Continuar a Compras', ['id' => 'close-win-modal', 'variant' => 'primary', 'class' => 'btn-boutique']); ?>
             </div>
         </div>
     </div>

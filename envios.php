@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/config/brand.php';
 require_once __DIR__ . '/config/formatters.php';
 $titulo_pagina = 'Portes e Envios';
-$descricao_pagina = 'Tarifas de envio da TopTop por país e peso. Entregas rápidas e seguras em Portugal e em toda a Europa - consulta preços e prazos.';
+$descricao_pagina = 'Tarifas de envio da ' . brand('name') . ' por país e peso. Entregas rápidas e seguras em Portugal e em toda a Europa - consulta preços e prazos.';
 include 'templates/header.php';
 
 // Os portes já são carregados no templates/header.php na variável $portes_js
