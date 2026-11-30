@@ -24,6 +24,7 @@ $adminOnlyPartials = [
     'pages/_portes.css'                => true,
     'pages/_admin-produtos.css'        => true,
     'pages/_gerir_categorias.css'      => true,
+    'pages/_home-editor.css'           => true,
 ];
 
 // Parciais exclusivamente usados pelo painel de programador (/dev) — isolados para futura extração
@@ -75,6 +76,7 @@ $partials = [
     'components/_unified-cart-item.css',
     // 4. Pages
     'pages/_home.css',
+    'pages/_home-editor.css',
     'pages/_products.css',
     'pages/_contact.css',
     'pages/_cart.css',

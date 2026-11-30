@@ -1,10 +1,10 @@
 /* ===================================================
-   CSS FINAL PARA O CARTÃƒO DE PRODUTO - VERSÃƒO DEFINITIVA
+   CSS FINAL PARA O CARTÃO DE PRODUTO - VERSÃO DEFINITIVA
    =================================================== */
 
 .produto {
     background-color: var(--cor-superficie-cartao);
-    border-radius: var(--border-radius-medio);
+    border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: var(--sombra-subtil);
     /* MODIFICADO */
@@ -37,8 +37,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 101%;
-    height: 101%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     transition: opacity 0.4s ease-in-out;
 }
@@ -152,9 +152,9 @@
 }
 
 
-/* --- CORREÃ‡ÃƒO FINAL E DEFINITIVA PARA MOBILE/DESKTOP --- */
+/* --- CORREÇÃO FINAL E DEFINITIVA PARA MOBILE/DESKTOP --- */
 
-/* Regra para MOBILE: A visibilidade Ã© controlada APENAS pela classe do JavaScript */
+/* Regra para MOBILE: A visibilidade é controlada APENAS pela classe do JavaScript */
 .produto.mobile-actions-visible .btn-adicionar-rapido {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
@@ -165,8 +165,8 @@
     opacity: 1;
 }
 
-/* Regra para DESKTOP: A visibilidade Ã© controlada APENAS pelo hover do rato.
-   A media query garante que estas regras sÃ£o ignoradas em dispositivos de toque. */
+/* Regra para DESKTOP: A visibilidade é controlada APENAS pelo hover do rato.
+   A media query garante que estas regras são ignoradas em dispositivos de toque. */
 @media (hover: hover) and (pointer: fine) {
     .produto:hover .btn-adicionar-rapido,
     .produto:focus-within .btn-adicionar-rapido {

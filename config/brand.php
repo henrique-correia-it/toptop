@@ -69,9 +69,17 @@ if (!function_exists('tt_brand_config')) {
             'sku_prefix'                => 'TOPTOP',
             'google_site_verifications' => $googleVerifications,
             'shipping_free_defaults'    => [
-                'country' => 'PT',
-                'cp_min'  => 1000,
-                'cp_max'  => 8999,
+                'country'      => 'PT',
+                'region_label' => 'Portugal Continental',
+                'cp_min'       => 1000,
+                'cp_max'       => 8999,
+            ],
+            'marquee_items'             => [
+                'Nova Coleção',
+                'Edições Limitadas',
+                'Estilo Atemporal',
+                'Envios Rápidos',
+                'Feito para Ti',
             ],
         ];
 
