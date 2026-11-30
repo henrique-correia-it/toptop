@@ -427,12 +427,6 @@
     }
 }
 
-/* --- NOVIDADES CTA --- */
-.btn-ver-mais-container {
-    text-align: center;
-    margin-top: 40px;
-}
-
 /* --- REVEAL ON SCROLL --- */
 .main-home.reveal-armed [data-reveal] {
     opacity: 0;
@@ -522,15 +516,10 @@
         left: 20px;
         bottom: 20px;
     }
-
-    .main-home .btn-ver-mais-container {
-        margin-top: 28px;
-    }
 }
 
 @media (max-width: 480px) {
-    .main-home .hero-content .hero-cta,
-    .main-home .btn-ver-mais-container .ui-btn {
+    .main-home .hero-content .hero-cta {
         width: 100%;
         max-width: 320px;
     }

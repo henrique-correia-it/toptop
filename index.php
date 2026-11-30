@@ -338,9 +338,6 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
                 ]);
             endforeach; ?>
         </div>
-        <div class="btn-ver-mais-container" data-reveal>
-            <?php echo ui_button('Ver Todos os Produtos', ['href' => '/produtos', 'variant' => 'primary', 'size' => 'lg', 'arrow' => true]); ?>
-        </div>
     </section>
     <?php endif; ?>
 
