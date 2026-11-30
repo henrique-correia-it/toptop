@@ -21,7 +21,7 @@
     background-color: var(--cor-cinza-medio);
 }
 .popup.sucesso .popup-barra {
-    background-color: #28a745;
+    background-color: var(--cor-sucesso);
 }
 .popup.erro .popup-barra {
     background-color: var(--cor-erro);

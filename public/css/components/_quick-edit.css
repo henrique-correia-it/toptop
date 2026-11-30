@@ -39,7 +39,7 @@
     transition: color 0.2s ease;
     background: none;
 }
-#modalGuiaTamanhos .qe-close:hover { color: #555; background: none; }
+#modalGuiaTamanhos .qe-close:hover { color: var(--cor-slate-600); background: none; }
 
 #guia-conteudo {
     overflow-x: auto;
@@ -57,8 +57,8 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #888;
-    border-bottom: 2px solid #e5e7eb;
+    color: var(--cor-slate-500);
+    border-bottom: 2px solid var(--cor-slate-200);
     text-align: center;
     background: var(--cor-branco);
     white-space: nowrap;
@@ -72,7 +72,7 @@
 }
 
 #guia-conteudo tr:last-child td { border-bottom: none; }
-#guia-conteudo tbody tr:hover td { background: #f9fafb; }
+#guia-conteudo tbody tr:hover td { background: var(--cor-slate-50); }
 .qe-modal.ativo { display: flex !important; }
 
 .qe-card {
@@ -172,7 +172,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: var(--button-transition);
-    border: 1px solid var(--button-border, #e2e8f0);
+    border: 1px solid var(--button-border);
 }
 
 /* Native <dialog> unificado com o mesmo design de .qe-card */

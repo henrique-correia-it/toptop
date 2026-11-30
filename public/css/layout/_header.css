@@ -338,11 +338,11 @@
 
 .account-dropdown-link.logout:hover {
     background: var(--cor-perigo-bg);
-    color: #dc2626;
+    color: var(--cor-perigo-hover);
 }
 
 .account-dropdown-link.logout svg {
-    color: #fca5a5;
+    color: var(--cor-perigo-borda-forte);
 }
 
 .account-dropdown-link.logout:hover svg {
@@ -952,7 +952,7 @@
     align-items: flex-start;
     justify-content: center;
     padding: 26px 18px;
-    background: #fbfcfd;
+    background: var(--cor-slate-50);
     box-shadow: 0 16px 30px rgba(15, 23, 42, 0.08);
     opacity: 0;
     pointer-events: none;
@@ -991,7 +991,7 @@
 }
 
 .search-panel-heading small {
-    color: #7c8798;
+    color: var(--cor-slate-500);
     font-size: 0.84rem;
     font-weight: 600;
 }
@@ -1010,7 +1010,7 @@
     overflow-y: auto;
     display: none;
     z-index: 1001;
-    border: 1px solid #e6eaf0;
+    border: 1px solid var(--cor-slate-150);
     border-radius: 10px;
     background: var(--cor-branco);
     box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
@@ -1040,7 +1040,7 @@
     width: 54px;
     height: 66px;
     object-fit: cover;
-    border: 1px solid #edf1f6;
+    border: 1px solid var(--cor-slate-150);
     border-radius: 8px;
     background: var(--cor-slate-50);
     flex-shrink: 0;
@@ -1064,7 +1064,7 @@
 }
 
 .search-result-info .preco {
-    color: #6b7280;
+    color: var(--cor-slate-500);
     font-size: 0.84rem;
     font-weight: 700;
 }
@@ -1072,7 +1072,7 @@
 .search-results-footer {
     display: block;
     padding: 13px 12px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid var(--cor-slate-150);
     background-color: var(--cor-branco);
     color: var(--cor-slate-900);
     font-size: 0.78rem;
@@ -1093,7 +1093,7 @@
     flex-direction: column;
     gap: 10px;
     padding: 18px;
-    color: #6b7280;
+    color: var(--cor-slate-500);
     font-size: 0.9rem;
     line-height: 1.35;
 }
@@ -1127,7 +1127,7 @@
 .search-quick-section {
     margin-top: 8px;
     padding-top: 20px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid var(--cor-slate-150);
 }
 
 .search-assist-panel.is-hidden {
@@ -1142,7 +1142,7 @@
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 11px;
-    color: #7c8798;
+    color: var(--cor-slate-500);
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.09em;
@@ -1158,7 +1158,7 @@
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #98a2b3 !important;
+    color: var(--cor-slate-400) !important;
     font-size: 0.72rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.06em !important;
@@ -1191,7 +1191,7 @@
     justify-content: center;
     overflow: hidden;
     padding: 0 !important;
-    border: 1px solid #e6eaf0 !important;
+    border: 1px solid var(--cor-slate-150) !important;
     border-radius: 999px !important;
     background: var(--cor-branco) !important;
     color: var(--cor-slate-600) !important;
@@ -1237,7 +1237,7 @@
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    color: #a7afbd !important;
+    color: var(--cor-slate-400) !important;
     font-size: 1.05rem !important;
     font-weight: 400 !important;
     line-height: 1 !important;
@@ -1308,7 +1308,7 @@
 
 .search-empty-note {
     margin: 0;
-    color: #98a2b3;
+    color: var(--cor-slate-400);
     font-size: 0.86rem;
     font-weight: 600;
 }
@@ -1400,9 +1400,9 @@
 
 /* Header search polish */
 :root {
-    --header-search-surface: color-mix(in srgb, var(--tema-superficie, #fff) 92%, var(--cor-fundo-pagina, #FAF8F4) 8%);
-    --header-search-line: color-mix(in srgb, var(--tema-linha, #e6eaf0) 84%, transparent);
-    --header-search-muted: color-mix(in srgb, var(--cor-texto, #1C1C1C) 48%, var(--cor-fundo-pagina, #FAF8F4));
+    --header-search-surface: color-mix(in srgb, var(--tema-superficie) 92%, var(--cor-fundo-pagina) 8%);
+    --header-search-line: color-mix(in srgb, var(--tema-linha) 84%, transparent);
+    --header-search-muted: color-mix(in srgb, var(--cor-texto) 48%, var(--cor-fundo-pagina));
 }
 
 /* Header search usa o componente unificado ui_search_input() (.search-input-wrap / .search-input-toolbar) */
@@ -1452,7 +1452,7 @@
 
 .search-result-item:hover,
 .search-result-item:focus {
-    background: color-mix(in srgb, var(--cor-fundo-pagina, #FAF8F4) 34%, var(--cor-branco) 66%);
+    background: color-mix(in srgb, var(--cor-fundo-pagina) 34%, var(--cor-branco) 66%);
     transform: translateY(-1px);
 }
 
@@ -1483,7 +1483,7 @@
 
 .search-results-footer:hover,
 .search-results-footer:focus {
-    background: color-mix(in srgb, var(--cor-fundo-pagina, #FAF8F4) 36%, var(--cor-branco) 64%);
+    background: color-mix(in srgb, var(--cor-fundo-pagina) 36%, var(--cor-branco) 64%);
 }
 
 .search-history-chip {

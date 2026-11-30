@@ -43,7 +43,7 @@
 .tippy-box[data-theme~='toptop-professional'] {
     background-color: var(--cor-texto);
     color: var(--cor-branco);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.5;

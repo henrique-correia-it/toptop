@@ -1,10 +1,10 @@
 /* Estilos globais para a tipografia do site. */
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     color: var(--cor-texto);
     line-height: 1.6;
-    background-color: var(--cor-fundo-pagina, #FAF8F4);
+    background-color: var(--cor-fundo-pagina);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
@@ -21,8 +21,8 @@ body {
  * Cartões, formulários e painéis internos mantêm os seus próprios fundos.
  */
 body > main {
-    background-color: var(--cor-fundo-pagina, #FAF8F4) !important;
-    color: var(--cor-texto-pagina, #1C1C1C);
+    background-color: var(--cor-fundo-pagina) !important;
+    color: var(--cor-texto-pagina);
 }
 
 

@@ -52,7 +52,7 @@
 
 .pagination-item.prev .page-link,
 .pagination-item.next .page-link {
-    color: #334155;
+    color: var(--cor-slate-700);
 }
 
 .pagination-item.disabled {

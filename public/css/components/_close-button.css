@@ -20,12 +20,12 @@
     transition: all 0.2s ease;
     outline: none;
     /* Default color and size - can be overridden by specific classes */
-    color: var(--cor-texto, #111);
+    color: var(--cor-texto);
     font-size: 1.5rem;
 }
 
 .btn-close-unified:hover {
-    color: var(--cor-erro, #c0392b);
+    color: var(--cor-erro);
     background: none !important;
 }
 
