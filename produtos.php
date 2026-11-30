@@ -211,23 +211,9 @@ $opcoes_ordenar_loja = [
     'desc'      => 'Preço Decrescente',
 ];
 
-// O HTML dos produtos e da ordenação é gerado aqui
+// O HTML dos produtos é gerado aqui
 ob_start(); // Inicia um novo buffer para o HTML dos produtos
 ?>
-<div class="cabecalho-grelha">
-    <div class="quick-filters desktop-only-flex">
-        <?php echo ui_switch('', 'Só Promoções', !empty($promocao_selecionada), [
-            'id'          => false,
-            'input_class' => 'promocao-toggle-sync',
-            'title'       => 'Mostrar apenas produtos em promoção',
-            'attrs'       => ['data-target' => 'header'],
-        ]); ?>
-    </div>
-    <div class="ordenar-container">
-        <label for="ordenar">Ordenar por:</label>
-        <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar']); ?>
-    </div>
-</div>
 <?php if (!empty($produtos_finais)): ?>
     <div class="produtos-grid">
         <?php
@@ -387,7 +373,11 @@ if ($is_ajax_request) {
     header('Pragma: no-cache');
     header('Expires: 0');
     header('Vary: X-Requested-With, Sec-Fetch-Dest');
-    echo json_encode(['html_produtos' => $html_produtos, 'html_paginacao' => $html_paginacao]);
+    echo json_encode([
+        'html_produtos'    => $html_produtos,
+        'html_paginacao'   => $html_paginacao,
+        'total_resultados' => $total_resultados,
+    ]);
     exit;
 }
 
@@ -435,8 +425,30 @@ include 'templates/header.php';
 ?>
 <main class="pagina-produtos animate-entry">
     <div class="loja-header">
-        <p class="loja-kicker"><?php echo !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo'; ?></p>
-        <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
+        <div class="loja-header-title">
+            <p class="loja-kicker"><?php echo !empty($termo_pesquisa) ? 'Pesquisa' : 'Catálogo'; ?></p>
+            <div class="loja-title-row">
+                <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
+                <span class="loja-count" id="catalogo-total-count"><?php echo (int)$total_resultados . ' ' . ($total_resultados === 1 ? 'artigo' : 'artigos'); ?></span>
+            </div>
+        </div>
+        <div class="loja-header-controls">
+            <?php echo ui_button('Só promoções', [
+                'id'    => 'btn-promo-desktop',
+                'class' => 'loja-promo-btn' . (!empty($promocao_selecionada) ? ' is-active' : ''),
+                'attrs' => [
+                    'aria-pressed' => !empty($promocao_selecionada) ? 'true' : 'false',
+                    'title'        => 'Mostrar apenas produtos em promoção',
+                ],
+            ]); ?>
+            <div class="ordenar-container">
+                <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, [
+                    'id'      => 'ordenar',
+                    'variant' => 'toolbar',
+                    'attrs'   => ['aria-label' => 'Ordenar produtos'],
+                ]); ?>
+            </div>
+        </div>
     </div>
     <div class="mobile-filter-bar">
         <?php
@@ -465,7 +477,7 @@ include 'templates/header.php';
                 <!-- Checkbox real que controla o filtro -->
                 <input type="checkbox" name="promocao" id="promocao-real" value="1" <?php echo !empty($promocao_selecionada) ? 'checked' : ''; ?> style="display: none;">
 
-                <div class="sidebar-promo-toggle mobile-only-flex">
+                <div class="sidebar-promo-toggle">
                     <?php echo ui_switch('', 'Só Promoções', !empty($promocao_selecionada), [
                         'id'          => false,
                         'input_class' => 'promocao-toggle-sync',
@@ -476,11 +488,6 @@ include 'templates/header.php';
                 <div class="filtro-sort-mobile">
                     <label for="ordenar-mobile">Ordenar por</label>
                     <?php echo ui_select('', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar-mobile']); ?>
-                </div>
-
-                <div class="sidebar-desktop-header">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                    <span>Filtrar por</span>
                 </div>
                 
                 <?php if (!empty($categorias)): ?>
@@ -523,7 +530,7 @@ include 'templates/header.php';
                     </div>
                 <?php endforeach; ?>
 
-                <div class="filtro-acoes">
+                <div class="filtro-acoes" id="filtro-acoes-limpar"<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>
                     <?php echo ui_button('Limpar filtros', ['href' => '/produtos', 'variant' => 'ghost', 'size' => 'sm', 'class' => 'link-limpar']); ?>
                 </div>
             </form>
@@ -692,17 +699,37 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
         const botaoFiltrosMobile = document.querySelector('.botao-filtros-mobile');
         const fecharFiltrosBtn = document.getElementById('fechar-filtros-btn');
         const filtrosCountBadge = document.getElementById('filtros-count-badge');
+        const filtroAcoesLimpar = document.getElementById('filtro-acoes-limpar');
+        const btnPromoDesktop = document.getElementById('btn-promo-desktop');
+        const catalogoTotalCount = document.getElementById('catalogo-total-count');
 
         let pedidoProdutosController = null;
         let queryRenderizada = window.location.search;
 
         function atualizarContadorFiltros() {
-            if (!formFiltros || !filtrosCountBadge) return;
+            if (!formFiltros) return;
             const promoAtiva = document.getElementById('promocao-real')?.checked ? 1 : 0;
             const totalMarcados = formFiltros.querySelectorAll('input[name="categorias[]"]:checked, input[name^="atributos["]:checked').length;
             const total = promoAtiva + totalMarcados;
-            filtrosCountBadge.textContent = String(total);
-            filtrosCountBadge.hidden = total <= 0;
+            if (filtrosCountBadge) {
+                filtrosCountBadge.textContent = String(total);
+                filtrosCountBadge.hidden = total <= 0;
+            }
+            if (filtroAcoesLimpar) {
+                filtroAcoesLimpar.hidden = total <= 0;
+            }
+        }
+
+        function sincronizarEstadoPromocao(isChecked) {
+            const promoReal = document.getElementById('promocao-real');
+            if (promoReal) promoReal.checked = isChecked;
+            document.querySelectorAll('.promocao-toggle-sync').forEach(t => {
+                if (t.checked !== isChecked) t.checked = isChecked;
+            });
+            if (btnPromoDesktop) {
+                btnPromoDesktop.classList.toggle('is-active', isChecked);
+                btnPromoDesktop.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+            }
         }
 
         function atualizarProdutos(pagina = 1) {
@@ -760,8 +787,8 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 
                     produtosGridContainer.innerHTML = data.html_produtos;
                     paginacaoContainer.innerHTML = data.html_paginacao;
-                    if (typeof window.uiRefreshSelect === 'function') {
-                        window.uiRefreshSelect(document.getElementById('ordenar'));
+                    if (catalogoTotalCount && typeof data.total_resultados === 'number') {
+                        catalogoTotalCount.textContent = `${data.total_resultados} ${data.total_resultados === 1 ? 'artigo' : 'artigos'}`;
                     }
 
                     if (urlPublico !== window.location.pathname + window.location.search) {
@@ -801,33 +828,31 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
                 atualizarProdutos(1);
             });
 
-            // Sincronizar os Toggles Visuais com o Checkbox Real (Usando delegação para suportar AJAX)
+            // Sincronizar o botão desktop e o switch mobile de promoções com o checkbox real
+            if (btnPromoDesktop) {
+                btnPromoDesktop.addEventListener('click', () => {
+                    const promoReal = document.getElementById('promocao-real');
+                    const nextState = !(promoReal && promoReal.checked);
+                    sincronizarEstadoPromocao(nextState);
+                    atualizarProdutos(1);
+                });
+            }
+
             document.addEventListener('change', (e) => {
                 if (e.target.classList.contains('promocao-toggle-sync')) {
-                    const isChecked = e.target.checked;
-                    const promoReal = document.getElementById('promocao-real');
-                    const visualToggles = document.querySelectorAll('.promocao-toggle-sync');
-                    
-                    // 1. Atualizar o checkbox real (o que vai no form)
-                    if (promoReal) promoReal.checked = isChecked;
-                    
-                    // 2. Sincronizar todos os toggles visuais (os que o utilizador vê)
-                    visualToggles.forEach(t => {
-                        if (t.checked !== isChecked) t.checked = isChecked;
-                    });
-                    
-                    // 3. Atualizar os produtos
+                    sincronizarEstadoPromocao(e.target.checked);
                     atualizarProdutos(1);
                 }
             });
 
-            produtosContainer.addEventListener('change', function (event) {
-                if (event.target && event.target.id === 'ordenar') {
+            const ordenarDesktopSelect = document.getElementById('ordenar');
+            if (ordenarDesktopSelect) {
+                ordenarDesktopSelect.addEventListener('change', function () {
                     const ordenarMobileSelect = document.getElementById('ordenar-mobile');
-                    if (ordenarMobileSelect) ordenarMobileSelect.value = event.target.value;
+                    if (ordenarMobileSelect) ordenarMobileSelect.value = this.value;
                     atualizarProdutos(1);
-                }
-            });
+                });
+            }
 
             paginacaoContainer.addEventListener('click', function (event) {
                 const link = event.target.closest('.page-link');
