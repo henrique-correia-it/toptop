@@ -1,6 +1,5 @@
-/* Estilos exclusivos da pÃƒÂ¡gina de produtos, principalmente os filtros. */
+/* Estilos exclusivos da página de produtos e filtros. */
 .pagina-produtos {
-    /* Tokens editoriais espelhados da homepage */
     --p-accent: var(--cor-accent);
     --p-accent-soft: var(--cor-accent-soft);
     --p-ink: var(--tema-ink);
@@ -13,6 +12,7 @@
     border-bottom: 1px solid var(--cor-divisor-pagina);
     padding-bottom: 22px;
 }
+
 .pagina-produtos .loja-kicker {
     display: inline-flex;
     align-items: center;
@@ -26,6 +26,7 @@
     color: var(--p-accent);
     text-align: left;
 }
+
 .pagina-produtos .loja-kicker::before {
     content: "";
     width: 24px;
@@ -33,8 +34,8 @@
     background: currentColor;
     opacity: .55;
 }
-.pagina-produtos .loja-header h1,
-.pagina-produtos .loja-header h2 {
+
+.pagina-produtos .loja-header h1 {
     font-family: var(--p-display);
     font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     font-weight: 500;
@@ -49,30 +50,30 @@
     display: grid;
     grid-template-columns: 260px 1fr;
     gap: 30px;
-    align-items: start; /* Importante para o sticky funcionar corretamente */
+    align-items: start;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬ Barra Lateral de Filtros (Sticky no Desktop) Ã¢â€â‚¬Ã¢â€â‚¬ */
+/* ── Barra Lateral de Filtros (Sticky no Desktop) ── */
 .filtros-sidebar {
     border-right: 1px solid var(--cor-divisor-pagina);
     padding-right: 20px;
     position: sticky;
-    top: 120px; /* Altura do header (101px) mais espaÃƒÂ§amento (19px) */
-    max-height: calc(100vh - 140px);
+    top: calc(var(--site-header-height, 81px) + 20px);
+    max-height: calc(100vh - var(--site-header-height, 81px) - 40px);
     overflow-y: auto;
     z-index: 90;
 }
 
-/* PersonalizaÃƒÂ§ÃƒÂ£o da scrollbar da sidebar para ser mais premium */
 .filtros-sidebar::-webkit-scrollbar {
     width: 4px;
 }
+
 .filtros-sidebar::-webkit-scrollbar-thumb {
     background-color: var(--cor-slate-200);
     border-radius: 4px;
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬ CabeÃƒÂ§alho Mobile Ã¢â€â‚¬Ã¢â€â‚¬ */
+/* ── Cabeçalhos da Sidebar ── */
 .filtros-mobile-header {
     display: none;
 }
@@ -93,12 +94,12 @@
 .sidebar-desktop-header span {
     font-size: 1.1rem;
     font-weight: 700;
-    text-transform: lowercase;
+    text-transform: none;
     letter-spacing: -0.02em;
     color: var(--cor-preto);
 }
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬ AcordeÃƒÂ£o de Filtros Ã¢â€â‚¬Ã¢â€â‚¬ */
+/* ── Acordeão de Filtros ── */
 .filtro-grupo {
     padding-bottom: 24px;
     margin-bottom: 24px;
@@ -112,13 +113,13 @@
 
 .filtro-titulo {
     width: 100%;
-    padding: 0 !important;
+    padding: 0;
     margin: 0;
-    min-height: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 700;
@@ -131,15 +132,10 @@
     align-items: center;
     cursor: pointer;
     user-select: none;
-    transform: none !important;
     transition: color 0.2s ease, margin-bottom 0.2s ease;
 }
 
 .filtro-titulo:hover {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    transform: none !important;
     color: var(--p-accent);
 }
 
@@ -174,7 +170,6 @@
     min-height: 0;
 }
 
-/* Ajuste na lista para o novo wrapper inner */
 .lista-filtros {
     list-style: none;
     display: flex;
@@ -185,6 +180,7 @@
 }
 
 .filtro-checkbox {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 11px;
@@ -209,7 +205,16 @@
 }
 
 .filtro-checkbox input[type="checkbox"] {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.filtro-checkbox input[type="checkbox"]:focus-visible + .custom-checkbox {
+    outline: 2px solid var(--cor-accent);
+    outline-offset: 2px;
 }
 
 .filtro-label-text {
@@ -292,13 +297,7 @@
     font-weight: 600;
 }
 
-/* Checkbox Destaque (Apenas promoÃƒÂ§ÃƒÂµes) */
-.filtro-checkbox.principal {
-    font-weight: 600;
-    color: var(--cor-preto-suave);
-}
-
-/* Ã¢â€â‚¬Ã¢â€â‚¬ AÃƒÂ§ÃƒÂµes de Filtro Ã¢â€â‚¬Ã¢â€â‚¬ */
+/* ── Ações de Filtro ── */
 .filtro-acoes {
     margin-top: 10px;
     padding-top: 4px;
@@ -306,46 +305,31 @@
     align-items: center;
     width: 100%;
 }
+
 .filtro-acoes .link-limpar {
-    width: auto !important;
-    min-height: auto !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    text-align: left;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--cor-slate-500) !important;
+    margin-left: -14px;
+    color: var(--cor-slate-500);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    cursor: pointer;
-    transition: color 0.2s ease;
 }
-.filtro-acoes .link-limpar:hover {
+
+.filtro-acoes .link-limpar:hover:not(:disabled) {
     color: var(--p-accent);
-    background: transparent !important;
-    transform: none !important;
+    background: transparent;
 }
 
-.botao-filtros-mobile {
-    display: none;
-}
-
-.mobile-filter-bar {
-    display: none;
-}
-
+.botao-filtros-mobile,
+.mobile-filter-bar,
 .filtro-sort-mobile {
     display: none;
 }
 
-/* Grelha e OrdenaÃƒÂ§ÃƒÂ£o */
+/* ── Grelha e Ordenação ── */
 #produtos-grid-container {
     transition: opacity 0.3s ease;
 }
+
 .cabecalho-grelha {
     display: flex;
     justify-content: space-between;
@@ -355,12 +339,12 @@
     border-bottom: 1px solid var(--cor-divisor-pagina);
 }
 
-
 .ordenar-container {
     display: flex;
     align-items: center;
     gap: 12px;
 }
+
 .ordenar-container label {
     font-weight: 500;
     font-size: 0.9rem;
@@ -368,20 +352,19 @@
     white-space: nowrap;
 }
 
-/* Responsividade dos Filtros */
+/* ── Overlay e Visibilidade Desktop/Mobile ── */
 .page-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     background-color: rgba(15, 23, 42, 0.32);
-    backdrop-filter: none;
     z-index: var(--z-overlay, 1000);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
 }
+
 .page-overlay.ativo {
     opacity: 1;
     pointer-events: auto;
@@ -401,14 +384,20 @@
     border-bottom: 1px solid var(--cor-divisor-pagina);
 }
 
+body.filtros-drawer-open .voltar-ao-topo-btn,
+body.filtros-drawer-open .voltar-ao-topo-btn.ativo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
 @media (max-width: 768px) {
     .pagina-produtos .loja-header {
         display: block;
         margin-bottom: 12px;
     }
 
-    .pagina-produtos .loja-header h1,
-    .pagina-produtos .loja-header h2 {
+    .pagina-produtos .loja-header h1 {
         min-width: 0;
         font-size: 1.35rem;
         text-align: left;
@@ -417,7 +406,36 @@
 
     .mobile-filter-bar {
         display: block;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
+    }
+
+    .botao-filtros-mobile {
+        display: inline-flex;
+        min-height: 48px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .filtros-count-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: var(--radius-pill);
+        background: var(--cor-cta-bg);
+        color: var(--cor-cta-texto);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0;
+    }
+
+    .filtros-count-badge[hidden] {
+        display: none;
     }
 
     .cabecalho-grelha {
@@ -427,9 +445,11 @@
     .desktop-only-flex {
         display: none !important;
     }
+
     .mobile-only-flex {
         display: flex !important;
     }
+
     .sidebar-promo-toggle {
         padding: 0 0 18px 0;
         margin-bottom: 18px;
@@ -464,7 +484,7 @@
     .pagina-produtos .produtos-grid {
         margin-top: 0;
     }
-    
+
     .filtros-sidebar {
         display: flex;
         flex-direction: column;
@@ -490,19 +510,20 @@
         border-right: none;
         border-radius: 22px 22px 0 0;
     }
+
     .filtros-sidebar.ativo {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transform: translateY(0);
     }
-    
+
     .filtros-mobile-header {
         display: flex;
         justify-content: center;
         align-items: center;
         flex-shrink: 0;
-        padding: 30px 22px 18px;
+        padding: 28px 56px 18px;
         border-bottom: 1px solid var(--cor-divisor-cartao);
         background-color: var(--cor-branco);
         position: relative;
@@ -510,6 +531,7 @@
         touch-action: none;
         user-select: none;
     }
+
     .filtros-mobile-header::before {
         content: "";
         position: absolute;
@@ -517,13 +539,15 @@
         left: 50%;
         width: 42px;
         height: 4px;
-        border-radius: 999px;
+        border-radius: var(--radius-pill);
         background: var(--cor-slate-300);
         transform: translateX(-50%);
     }
+
     .filtros-mobile-header:active {
         cursor: grabbing;
     }
+
     .filtros-mobile-header h3 {
         margin: 0;
         font-size: 1rem;
@@ -532,27 +556,14 @@
         text-transform: uppercase;
         text-align: center;
     }
-    .btn-fechar-filtros {
-        width: 38px;
-        height: 38px;
-        background: var(--cor-slate-50) !important;
-        border: 1px solid var(--cor-slate-200) !important;
-        border-radius: 50%;
-        font-size: 1.55rem;
-        line-height: 1;
-        color: var(--cor-preto-suave);
-        cursor: pointer;
-        padding: 0 !important;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+
+    .filtros-mobile-close {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-40%);
     }
-    .btn-fechar-filtros:hover {
-        background: var(--cor-slate-100) !important;
-        color: var(--cor-preto-suave);
-        transform: none !important;
-    }
-    
+
     #form-filtros {
         flex: 1;
         min-height: 0;
@@ -578,59 +589,11 @@
         min-height: 38px;
         padding: 4px 0;
     }
-    
+
     .filtro-acoes {
         position: static;
         width: 100%;
         padding: 2px 0 0;
-        background: transparent;
-        border-top: 0;
         margin: -2px 0 0;
-        box-shadow: none;
-        backdrop-filter: none;
-    }
-
-    .filtro-acoes .link-limpar {
-        background: transparent;
-        color: var(--cor-slate-500);
-        box-shadow: none;
-        border: 0;
-        padding: 0;
-        min-height: auto;
-        font-size: 0.82rem;
-    }
-
-    .botao-filtros-mobile {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--button-gap, 8px);
-        width: 100%;
-        flex-shrink: 0;
-        padding: 12px 18px;
-        min-height: 48px;
-        font-family: var(--font-sans);
-        font-size: 0.82rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background-color: var(--cor-branco);
-        color: var(--cor-texto);
-        border: 1px solid var(--cor-slate-200);
-        border-radius: var(--radius-btn, 14px);
-        box-shadow: var(--sombra-subtil);
-        cursor: pointer;
-        transition: var(--button-transition);
-    }
-    .botao-filtros-mobile:hover {
-        background-color: var(--cor-slate-50);
-    }
-    .botao-filtros-mobile svg {
-        width: 16px;
-        height: 16px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linejoin: round;
     }
 }

@@ -130,7 +130,7 @@ $_cats_order_r = $conn->query("SELECT nome FROM categorias ORDER BY ordem ASC, i
 if ($_cats_order_r !== false && $_cats_order_r->num_rows > 0) {
     $_cats_order = array_column($_cats_order_r->fetch_all(MYSQLI_ASSOC), 'nome');
 } else {
-    $_cats_order = ['Roupa de mulher', 'Acessórios', 'Roupa interior e biquínis', 'Sapatos'];
+    $_cats_order = [];
 }
 $_field_cats  = implode(', ', array_map(fn($c) => "'" . $conn->real_escape_string($c) . "'", $_cats_order));
 $_field_expr  = empty($_cats_order) ? '0' : "FIELD(p.categoria, $_field_cats)";
@@ -178,13 +178,9 @@ if ($total_resultados > 0) {
 }
 
 
-// --- FUNÇÃO PARA GERAR PAGINAÇÃO (URLs reais + windowing + ARIA, compatível com AJAX e SEO) ---
-function gerarPaginacaoAjax($pagina_atual, $total_paginas)
+// --- FUNÇÃO PARA GERAR PAGINAÇÃO (URLs reais + windowing + ARIA via ui_pagination) ---
+function renderCatalogPagination(int $pagina_atual, int $total_paginas): string
 {
-    if ($total_paginas <= 1) {
-        return '';
-    }
-    $pagina_atual = max(1, min((int)$total_paginas, (int)$pagina_atual));
     $query_base = $_GET;
     unset($query_base['_fragment'], $query_base['pagina']);
 
@@ -197,52 +193,9 @@ function gerarPaginacaoAjax($pagina_atual, $total_paginas)
         return '/produtos' . ($qs !== '' ? '?' . $qs : '');
     };
 
-    $max_visible = 5;
-    $start = max(1, $pagina_atual - (int)floor($max_visible / 2));
-    $end   = min($total_paginas, $start + $max_visible - 1);
-    if ($end - $start + 1 < $max_visible) {
-        $start = max(1, $end - $max_visible + 1);
-    }
-
-    $html = '<nav class="pagination-container" aria-label="Paginação de produtos"><ul class="pagination-list">';
-
-    // Anterior
-    if ($pagina_atual > 1) {
-        $prevUrl = htmlspecialchars($buildUrl($pagina_atual - 1), ENT_QUOTES, 'UTF-8');
-        $html .= '<li class="pagination-item prev">'
-            . '<a class="page-link" href="' . $prevUrl . '" data-pagina="' . ($pagina_atual - 1) . '" aria-label="Página anterior" title="Anterior">'
-            . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>'
-            . '</a></li>';
-    } else {
-        $html .= '<li class="pagination-item prev disabled">'
-            . '<span class="page-link" aria-disabled="true" aria-label="Página anterior">'
-            . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>'
-            . '</span></li>';
-    }
-
-    for ($i = $start; $i <= $end; $i++) {
-        $pageUrl = htmlspecialchars($buildUrl($i), ENT_QUOTES, 'UTF-8');
-        $isActive = ($i === $pagina_atual);
-        $html .= '<li class="pagination-item' . ($isActive ? ' active' : '') . '">'
-            . '<a class="page-link" href="' . $pageUrl . '" data-pagina="' . $i . '"' . ($isActive ? ' aria-current="page"' : '') . '>' . $i . '</a></li>';
-    }
-
-    // Seguinte
-    if ($pagina_atual < $total_paginas) {
-        $nextUrl = htmlspecialchars($buildUrl($pagina_atual + 1), ENT_QUOTES, 'UTF-8');
-        $html .= '<li class="pagination-item next">'
-            . '<a class="page-link" href="' . $nextUrl . '" data-pagina="' . ($pagina_atual + 1) . '" aria-label="Página seguinte" title="Seguinte">'
-            . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>'
-            . '</a></li>';
-    } else {
-        $html .= '<li class="pagination-item next disabled">'
-            . '<span class="page-link" aria-disabled="true" aria-label="Página seguinte">'
-            . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>'
-            . '</span></li>';
-    }
-
-    $html .= '</ul></nav>';
-    return $html;
+    return ui_pagination($pagina_atual, $total_paginas, $buildUrl, [
+        'aria_label' => 'Paginação de produtos',
+    ]);
 }
 
 // --- RENDERIZAÇÃO ---
@@ -261,21 +214,21 @@ $opcoes_ordenar_loja = [
 // O HTML dos produtos e da ordenação é gerado aqui
 ob_start(); // Inicia um novo buffer para o HTML dos produtos
 ?>
-<?php if (!empty($produtos_finais)): ?>
-    <div class="cabecalho-grelha">
-        <div class="quick-filters desktop-only-flex">
-            <?php echo ui_switch('', 'Só Promoções', !empty($promocao_selecionada), [
-                'id'          => false,
-                'input_class' => 'promocao-toggle-sync',
-                'title'       => 'Mostrar apenas produtos em promoção',
-                'attrs'       => ['data-target' => 'header'],
-            ]); ?>
-        </div>
-        <div class="ordenar-container">
-            <label for="ordenar">Ordenar por:</label>
-            <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar']); ?>
-        </div>
+<div class="cabecalho-grelha">
+    <div class="quick-filters desktop-only-flex">
+        <?php echo ui_switch('', 'Só Promoções', !empty($promocao_selecionada), [
+            'id'          => false,
+            'input_class' => 'promocao-toggle-sync',
+            'title'       => 'Mostrar apenas produtos em promoção',
+            'attrs'       => ['data-target' => 'header'],
+        ]); ?>
     </div>
+    <div class="ordenar-container">
+        <label for="ordenar">Ordenar por:</label>
+        <?php echo ui_select('ordenar', $opcoes_ordenar_loja, $ordenar_selecionado, ['id' => 'ordenar']); ?>
+    </div>
+</div>
+<?php if (!empty($produtos_finais)): ?>
     <div class="produtos-grid">
         <?php
         $product_ids = array_column($produtos_finais, 'id');
@@ -426,7 +379,7 @@ ob_start(); // Inicia um novo buffer para o HTML dos produtos
 $html_produtos = ob_get_clean();
 
 if ($is_ajax_request) {
-    $html_paginacao = gerarPaginacaoAjax($pagina_atual, $total_paginas);
+    $html_paginacao = renderCatalogPagination((int)$pagina_atual, (int)$total_paginas);
     // Esta resposta parcial nunca pode ser reutilizada como documento numa
     // navegação normal (por exemplo, ao usar "voltar" no browser).
     header('Content-Type: application/json; charset=UTF-8');
@@ -452,16 +405,16 @@ if (!empty($termo_pesquisa)) {
     $canonical_url = '/produtos?q=' . rawurlencode($termo_pesquisa);
 } elseif (!empty($promocao_selecionada)) {
     $titulo_pagina = 'Promoções';
-    $descricao_pagina = 'Descobre as promoções ' . $_brandNameSeo . '. Roupa de mulher e acessórios com desconto, com envio rápido para Portugal.';
+    $descricao_pagina = 'Descobre as promoções e campanhas em destaque na ' . $_brandNameSeo . '.';
     $canonical_url = '/produtos?promocao=1';
 } elseif (count($categorias_selecionadas) === 1 && empty($atributos_selecionados)) {
     $cat_nome = $categorias_selecionadas[0];
     $titulo_pagina = $cat_nome;
-    $descricao_pagina = 'Explora ' . $cat_nome . ' na ' . $_brandNameSeo . '. Moda feminina com envio rápido para Portugal.';
+    $descricao_pagina = 'Explora ' . $cat_nome . ' na ' . $_brandNameSeo . '.';
     $canonical_url = '/produtos?categorias%5B%5D=' . rawurlencode($cat_nome);
 } else {
     $titulo_pagina = 'Produtos';
-    $descricao_pagina = 'Explora toda a coleção ' . $_brandNameSeo . ': roupa de mulher, acessórios e muito mais. Envio rápido para Portugal.';
+    $descricao_pagina = (string)brand('description', 'Explora todo o catálogo ' . $_brandNameSeo . '.');
     $canonical_url = '/produtos';
 }
 if ($pagina_atual > 1) {
@@ -486,15 +439,25 @@ include 'templates/header.php';
         <h1><?php echo !empty($termo_pesquisa) ? 'Resultados para "' . htmlspecialchars($termo_pesquisa) . '"' : 'Produtos'; ?></h1>
     </div>
     <div class="mobile-filter-bar">
-        <button type="button" class="botao-filtros-mobile" aria-controls="filtros-produtos" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                viewBox="0 0 24 24">
-                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg><span>Filtrar e ordenar</span></button>
+        <?php
+        $badgeHtml = '<span class="filtros-count-badge" id="filtros-count-badge"' . ($total_filtros_ativos > 0 ? '' : ' hidden') . '>' . (int)$total_filtros_ativos . '</span>';
+        $filterIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>';
+        echo ui_button('Filtrar e ordenar', [
+            'full'  => true,
+            'class' => 'botao-filtros-mobile',
+            'html'  => $filterIconSvg . '<span>Filtrar e ordenar</span>' . $badgeHtml,
+            'attrs' => [
+                'aria-controls' => 'filtros-produtos',
+                'aria-expanded' => 'false',
+            ],
+        ]);
+        ?>
     </div>
     <div class="loja-container">
         <aside id="filtros-produtos" class="filtros-sidebar" aria-label="Filtros de produtos">
             <div class="filtros-mobile-header">
                 <h3>Filtrar e ordenar</h3>
+                <?php echo ui_close_button(['id' => 'fechar-filtros-btn', 'class' => 'filtros-mobile-close', 'aria_label' => 'Fechar filtros']); ?>
             </div>
 
             <form id="form-filtros" method="GET">
@@ -561,7 +524,7 @@ include 'templates/header.php';
                 <?php endforeach; ?>
 
                 <div class="filtro-acoes">
-                    <a href="/produtos" class="ui-btn ui-btn--full link-limpar">Limpar Filtros</a>
+                    <?php echo ui_button('Limpar filtros', ['href' => '/produtos', 'variant' => 'ghost', 'size' => 'sm', 'class' => 'link-limpar']); ?>
                 </div>
             </form>
         </aside>
@@ -570,13 +533,13 @@ include 'templates/header.php';
                 <?php echo $html_produtos; // Renderiza o HTML dos produtos que já foi gerado ?>
             </div>
             <div id="paginacao-container">
-                <?php echo gerarPaginacaoAjax($pagina_atual, $total_paginas); // Renderiza a paginação inicial ?>
+                <?php echo renderCatalogPagination((int)$pagina_atual, (int)$total_paginas); // Renderiza a paginação inicial ?>
             </div>
         </div>
     </div>
 </main>
 
-<div id="produtoModal" class="modal">
+<div id="produtoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNome">
     <div class="modal-conteudo">
         <?php echo ui_close_button(['class' => 'fechar']); ?>
 
@@ -618,7 +581,7 @@ include 'templates/header.php';
 
                 <div class="detalhes-produto-acordeao">
                     <div class="acordeao-item">
-                        <button class="acordeao-header">Descrição</button>
+                        <button type="button" class="acordeao-header">Descrição</button>
                         <div class="acordeao-conteudo">
                             <p id="modalDescricao"></p>
                         </div>
@@ -701,8 +664,7 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 }
 ?>
 
-<script
-    src="/public/js/modalProduto.js?v=<?php echo filemtime(__DIR__ . '/public/js/modalProduto.js'); ?>"></script>
+<script src="/public/js/modalProduto.js?v=<?php echo $versao_global; ?>"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const modal = document.getElementById('produtoModal');
@@ -727,19 +689,30 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
         const produtosGridContainer = document.getElementById('produtos-grid-container');
         const paginacaoContainer = document.getElementById('paginacao-container');
 
-        const promoToggles = document.querySelectorAll('.promocao-toggle-sync');
         const botaoFiltrosMobile = document.querySelector('.botao-filtros-mobile');
+        const fecharFiltrosBtn = document.getElementById('fechar-filtros-btn');
+        const filtrosCountBadge = document.getElementById('filtros-count-badge');
 
         let pedidoProdutosController = null;
         let queryRenderizada = window.location.search;
 
+        function atualizarContadorFiltros() {
+            if (!formFiltros || !filtrosCountBadge) return;
+            const promoAtiva = document.getElementById('promocao-real')?.checked ? 1 : 0;
+            const totalMarcados = formFiltros.querySelectorAll('input[name="categorias[]"]:checked, input[name^="atributos["]:checked').length;
+            const total = promoAtiva + totalMarcados;
+            filtrosCountBadge.textContent = String(total);
+            filtrosCountBadge.hidden = total <= 0;
+        }
+
         function atualizarProdutos(pagina = 1) {
+            atualizarContadorFiltros();
             const formData = new FormData(formFiltros);
 
             const ordenarMobileSelect = document.getElementById('ordenar-mobile');
             const ordenarDesktopSelect = document.getElementById('ordenar');
             const usarOrdenarMobile = ordenarMobileSelect && window.matchMedia('(max-width: 768px)').matches;
-            const ordenarValue = usarOrdenarMobile ? ordenarMobileSelect.value : (ordenarDesktopSelect ? ordenarDesktopSelect.value : 'categoria');
+            const ordenarValue = usarOrdenarMobile ? ordenarMobileSelect.value : (ordenarDesktopSelect ? ordenarDesktopSelect.value : '');
             formData.set('ordenar', ordenarValue);
             formData.set('pagina', pagina);
 
@@ -787,6 +760,9 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 
                     produtosGridContainer.innerHTML = data.html_produtos;
                     paginacaoContainer.innerHTML = data.html_paginacao;
+                    if (typeof window.uiRefreshSelect === 'function') {
+                        window.uiRefreshSelect(document.getElementById('ordenar'));
+                    }
 
                     if (urlPublico !== window.location.pathname + window.location.search) {
                         history.pushState({ produtosFiltros: true }, '', urlPublico);
@@ -818,6 +794,10 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
             formFiltros.addEventListener('change', (e) => {
                 // Toggles de promoção são tratados pela delegação global abaixo
                 if (e.target.classList.contains('promocao-toggle-sync')) return;
+                if (e.target.id === 'ordenar-mobile') {
+                    const ordenarDesktopSelect = document.getElementById('ordenar');
+                    if (ordenarDesktopSelect) ordenarDesktopSelect.value = e.target.value;
+                }
                 atualizarProdutos(1);
             });
 
@@ -878,21 +858,28 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
             document.body.appendChild(pageOverlay);
 
             const abrirFiltros = () => {
+                window.dispatchEvent(new CustomEvent('app:close-main-nav'));
+                window.dispatchEvent(new CustomEvent('app:close-search'));
+                window.dispatchEvent(new CustomEvent('app:close-side-cart'));
                 if (filtrosMobileQuery.matches && filtrosSidebar.parentElement !== document.body) {
                     document.body.appendChild(filtrosSidebar);
                 }
                 filtrosSidebar.classList.add('ativo');
                 pageOverlay.classList.add('ativo');
+                document.body.classList.add('filtros-drawer-open');
                 botaoFiltrosMobile.setAttribute('aria-expanded', 'true');
-                document.body.style.overflow = 'hidden';
+                if (window.ttScrollLock) window.ttScrollLock.lock('filtros');
+                else document.body.style.overflow = 'hidden';
             };
 
             const fecharFiltros = () => {
                 filtrosSidebar.classList.remove('ativo');
                 pageOverlay.classList.remove('ativo');
+                document.body.classList.remove('filtros-drawer-open');
                 botaoFiltrosMobile.setAttribute('aria-expanded', 'false');
                 filtrosSidebar.style.transform = '';
-                document.body.style.overflow = '';
+                if (window.ttScrollLock) window.ttScrollLock.unlock('filtros');
+                else document.body.style.overflow = '';
                 botaoFiltrosMobile.blur();
             };
 
@@ -904,6 +891,9 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
                 }
             });
 
+            if (fecharFiltrosBtn) {
+                fecharFiltrosBtn.addEventListener('click', fecharFiltros);
+            }
             pageOverlay.addEventListener('click', fecharFiltros);
             
             document.addEventListener('keydown', (event) => {
@@ -923,6 +913,7 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 
             if (filtrosHeader) {
                 filtrosHeader.addEventListener('pointerdown', (event) => {
+                    if (event.target.closest('button, a')) return;
                     if (!filtrosMobileQuery.matches || !filtrosSidebar.classList.contains('ativo')) return;
                     estaADragar = true;
                     dragStartY = event.clientY;

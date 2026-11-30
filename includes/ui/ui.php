@@ -1414,28 +1414,31 @@ if (!function_exists('ui_pagination')) {
             return '';
         }
         $currentPage = max(1, min($totalPages, $currentPage));
-        $maxVisible = max(3, (int)($opts['max_visible'] ?? 5));
+        $maxVisible  = max(3, (int)($opts['max_visible'] ?? 5));
+        $ariaLabel   = (string)($opts['aria_label'] ?? 'Paginação');
         $start = max(1, $currentPage - (int)floor($maxVisible / 2));
         $end   = min($totalPages, $start + $maxVisible - 1);
         if ($end - $start + 1 < $maxVisible) {
             $start = max(1, $end - $maxVisible + 1);
         }
 
-        $html = '<nav class="pagination-container" aria-label="Paginação"><ul class="pagination-list">';
+        $html = '<nav class="pagination-container" aria-label="' . ui_e($ariaLabel) . '"><ul class="pagination-list">';
         if ($currentPage > 1) {
-            $html .= '<li class="pagination-item prev"><a class="page-link" href="' . ui_e((string)$urlBuilder($currentPage - 1)) . '" aria-label="Anterior">&lsaquo;</a></li>';
+            $prevPage = $currentPage - 1;
+            $html .= '<li class="pagination-item prev"><a class="page-link" href="' . ui_e((string)$urlBuilder($prevPage)) . '" data-pagina="' . $prevPage . '" aria-label="Anterior" title="Anterior">&lsaquo;</a></li>';
         } else {
-            $html .= '<li class="pagination-item prev disabled"><span class="page-link" aria-disabled="true">&lsaquo;</span></li>';
+            $html .= '<li class="pagination-item prev disabled"><span class="page-link" aria-disabled="true" aria-label="Anterior">&lsaquo;</span></li>';
         }
         for ($i = $start; $i <= $end; $i++) {
             $active = ($i === $currentPage);
             $html .= '<li class="pagination-item' . ($active ? ' active' : '') . '">'
-                . '<a class="page-link" href="' . ui_e((string)$urlBuilder($i)) . '"' . ($active ? ' aria-current="page"' : '') . '>' . $i . '</a></li>';
+                . '<a class="page-link" href="' . ui_e((string)$urlBuilder($i)) . '" data-pagina="' . $i . '"' . ($active ? ' aria-current="page"' : '') . '>' . $i . '</a></li>';
         }
         if ($currentPage < $totalPages) {
-            $html .= '<li class="pagination-item next"><a class="page-link" href="' . ui_e((string)$urlBuilder($currentPage + 1)) . '" aria-label="Seguinte">&rsaquo;</a></li>';
+            $nextPage = $currentPage + 1;
+            $html .= '<li class="pagination-item next"><a class="page-link" href="' . ui_e((string)$urlBuilder($nextPage)) . '" data-pagina="' . $nextPage . '" aria-label="Seguinte" title="Seguinte">&rsaquo;</a></li>';
         } else {
-            $html .= '<li class="pagination-item next disabled"><span class="page-link" aria-disabled="true">&rsaquo;</span></li>';
+            $html .= '<li class="pagination-item next disabled"><span class="page-link" aria-disabled="true" aria-label="Seguinte">&rsaquo;</span></li>';
         }
         $html .= '</ul></nav>';
         return $html;
