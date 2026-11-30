@@ -194,55 +194,68 @@
 
 .main-home .trust-badge {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    padding: 18px 22px;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 24px 20px;
     background: var(--home-surface);
     border: 1px solid var(--cor-borda-cartao);
     border-radius: var(--home-radius);
+    box-shadow: var(--sombra-subtil);
     color: inherit;
     text-decoration: none;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.22s ease, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.main-home a.trust-badge:hover,
 .main-home a.trust-badge:focus-visible {
     border-color: var(--cor-divisor-pagina-forte);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .main-home a.trust-badge:hover {
+        border-color: var(--cor-divisor-pagina-forte);
+        box-shadow: var(--sombra-media);
+        transform: translateY(-2px);
+    }
+
+    .main-home a.trust-badge:hover svg {
+        opacity: 1;
+    }
 }
 
 .main-home .trust-badge svg {
     display: block;
     flex-shrink: 0;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     color: var(--home-ink);
-    opacity: 0.78;
+    opacity: 0.82;
     transition: opacity 0.2s ease;
-}
-
-.main-home a.trust-badge:hover svg {
-    opacity: 1;
 }
 
 .trust-badge-info {
     min-width: 0;
-    text-align: left;
+    text-align: center;
 }
 
 .trust-badge-info h4 {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.3;
     color: var(--home-ink);
+    text-align: center;
 }
 
 .trust-badge-info p {
-    margin: 2px 0 0;
+    margin: 4px 0 0;
     font-size: 0.82rem;
     line-height: 1.45;
     color: var(--home-muted);
+    text-align: center;
 }
 
 /* --- CABEÇALHOS DE SECÇÃO --- */
@@ -465,8 +478,12 @@
 @media (max-width: 860px) {
     .main-home .trust-badges {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
         padding: 28px 20px;
+    }
+
+    .main-home .trust-badge {
+        padding: 20px 18px;
     }
 }
 
