@@ -517,12 +517,12 @@ body.filtros-drawer-open .voltar-ao-topo-btn.ativo {
     }
 
     .filtros-mobile-header {
-        display: flex;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 36px 1fr 36px;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
         flex-shrink: 0;
-        padding: 24px 20px 16px;
+        padding: 36px 16px 18px;
         border-bottom: 1px solid var(--cor-slate-100);
         background-color: var(--cor-superficie-cartao);
         position: relative;
@@ -534,12 +534,12 @@ body.filtros-drawer-open .voltar-ao-topo-btn.ativo {
     .filtros-mobile-header::before {
         content: "";
         position: absolute;
-        top: 10px;
+        top: 12px;
         left: 50%;
-        width: 36px;
+        width: 40px;
         height: 4px;
         border-radius: var(--radius-pill);
-        background: var(--cor-slate-200);
+        background: var(--cor-slate-300);
         transform: translateX(-50%);
     }
 
@@ -548,27 +548,30 @@ body.filtros-drawer-open .voltar-ao-topo-btn.ativo {
     }
 
     .filtros-mobile-header h3 {
+        grid-column: 2;
         margin: 0;
         font-family: var(--font-serif);
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         font-weight: 500;
         line-height: 1.2;
         letter-spacing: -0.01em;
         text-transform: none;
-        text-align: left;
+        text-align: center;
         color: var(--tema-ink);
     }
 
     .filtros-sidebar .filtros-mobile-close.btn-close-unified {
+        grid-column: 3;
+        justify-self: end;
         position: static;
         top: auto;
         right: auto;
         transform: none;
         width: 36px;
         height: 36px;
-        margin-right: -6px;
+        margin: 0;
         border-radius: 50%;
-        font-size: 1.65rem;
+        font-size: 1.55rem;
         font-weight: 300;
         line-height: 1;
         color: var(--cor-slate-500);
