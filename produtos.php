@@ -430,7 +430,7 @@ include 'templates/header.php';
     <div class="mobile-filter-bar">
         <?php
         $badgeHtml = '<span class="filtros-count-badge" id="filtros-count-badge"' . ($total_filtros_ativos > 0 ? '' : ' hidden') . '>' . (int)$total_filtros_ativos . '</span>';
-        $filterIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>';
+        $filterIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line><circle cx="9" cy="6" r="2" fill="var(--cor-superficie-cartao)"></circle><circle cx="15" cy="12" r="2" fill="var(--cor-superficie-cartao)"></circle><circle cx="10" cy="18" r="2" fill="var(--cor-superficie-cartao)"></circle></svg>';
         echo ui_button('Filtrar e ordenar', [
             'full'  => true,
             'class' => 'botao-filtros-mobile',
@@ -453,7 +453,7 @@ include 'templates/header.php';
                 <input type="hidden" name="q" value="<?php echo htmlspecialchars($termo_pesquisa); ?>">
 
                 <div class="filtros-card-head">
-                    <span class="filtros-card-title">Filtros</span>
+                    <span class="filtros-card-title">Filtrar e ordenar</span>
                     <a href="/produtos" class="filtros-clear-link" id="filtro-acoes-limpar" data-clear-filters<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>Limpar</a>
                 </div>
 
@@ -510,10 +510,26 @@ include 'templates/header.php';
                     </div>
                 <?php endforeach; ?>
 
-                <div class="filtro-acoes filtro-acoes-mobile" id="filtro-acoes-limpar-mobile" data-clear-filters<?php echo $total_filtros_ativos > 0 ? '' : ' hidden'; ?>>
-                    <?php echo ui_button('Limpar filtros', ['href' => '/produtos', 'variant' => 'ghost', 'size' => 'sm', 'class' => 'link-limpar']); ?>
-                </div>
             </form>
+
+            <div class="filtros-mobile-footer">
+                <?php echo ui_button('Limpar', [
+                    'href'    => '/produtos',
+                    'variant' => 'default',
+                    'id'      => 'filtro-acoes-limpar-mobile',
+                    'class'   => 'filtros-mobile-clear-btn',
+                    'attrs'   => [
+                        'data-clear-filters' => true,
+                        'hidden'             => $total_filtros_ativos <= 0,
+                    ],
+                ]); ?>
+                <?php echo ui_button('Ver produtos', [
+                    'variant' => 'primary',
+                    'full'    => true,
+                    'id'      => 'aplicar-filtros-mobile-btn',
+                    'class'   => 'filtros-mobile-apply-btn',
+                ]); ?>
+            </div>
         </aside>
         <div id="produtos-container">
             <div id="produtos-grid-container">
@@ -678,6 +694,7 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 
         const botaoFiltrosMobile = document.querySelector('.botao-filtros-mobile');
         const fecharFiltrosBtn = document.getElementById('fechar-filtros-btn');
+        const aplicarFiltrosMobileBtn = document.getElementById('aplicar-filtros-mobile-btn');
         const filtrosCountBadge = document.getElementById('filtros-count-badge');
         const clearFilterElements = document.querySelectorAll('[data-clear-filters]');
 
@@ -812,6 +829,7 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
                 window.dispatchEvent(new CustomEvent('app:close-side-cart'));
                 if (filtrosMobileQuery.matches && filtrosSidebar.parentElement !== document.body) {
                     document.body.appendChild(filtrosSidebar);
+                    void filtrosSidebar.offsetHeight;
                 }
                 filtrosSidebar.classList.add('ativo');
                 pageOverlay.classList.add('ativo');
@@ -842,6 +860,9 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 
             if (fecharFiltrosBtn) {
                 fecharFiltrosBtn.addEventListener('click', fecharFiltros);
+            }
+            if (aplicarFiltrosMobileBtn) {
+                aplicarFiltrosMobileBtn.addEventListener('click', fecharFiltros);
             }
             pageOverlay.addEventListener('click', fecharFiltros);
             
