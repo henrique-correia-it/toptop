@@ -522,6 +522,18 @@
         left: 20px;
         bottom: 20px;
     }
+
+    .main-home .btn-ver-mais-container {
+        margin-top: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-home .hero-content .hero-cta,
+    .main-home .btn-ver-mais-container .ui-btn {
+        width: 100%;
+        max-width: 320px;
+    }
 }
 
 /* ==========================================================================

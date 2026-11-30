@@ -29,6 +29,8 @@
     -webkit-appearance: none;
     appearance: none;
     white-space: nowrap;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .ui-btn:hover:not(:disabled) {
@@ -36,7 +38,12 @@
     border-color: var(--button-hover-border);
     color: var(--button-hover-color);
     box-shadow: var(--button-hover-shadow);
-    transform: translateY(-2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ui-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
 }
 
 .ui-btn:active:not(:disabled) {
@@ -190,8 +197,20 @@
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ui-btn--arrow:hover:not(:disabled)::after {
-    transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+    .ui-btn--arrow:hover:not(:disabled)::after {
+        transform: translateX(4px);
+    }
+}
+
+@media (max-width: 480px) {
+    .ui-btn--lg {
+        min-height: 48px;
+        padding: 13px 22px;
+        font-size: 0.9rem;
+        white-space: normal;
+        line-height: 1.25;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
