@@ -217,88 +217,64 @@
 .main-home .trust-badges {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-    max-width: 1180px;
+    gap: 16px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: clamp(3rem, 6vw, 4.5rem) 24px;
+    padding: clamp(2.25rem, 4.5vw, 3.25rem) 20px;
     background: transparent;
 }
 
 .main-home .trust-badge {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    padding: 1.5rem 1.7rem;
+    gap: 14px;
+    padding: 18px 22px;
     background: var(--home-surface);
-    border: 1px solid var(--home-line);
+    border: 1px solid var(--cor-borda-cartao);
     border-radius: var(--home-radius);
-    color: var(--cor-cinza-escuro);
-    transition: transform .4s var(--home-ease), box-shadow .4s var(--home-ease), border-color .4s ease;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
 }
 
-.main-home .trust-badge:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 46px -26px rgba(28, 28, 28, .35);
-    border-color: var(--home-accent-soft);
+.main-home a.trust-badge:hover,
+.main-home a.trust-badge:focus-visible {
+    border-color: var(--cor-divisor-pagina-forte);
 }
 
 .main-home .trust-badge svg {
     display: block;
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    color: var(--home-accent);
-    padding: 12px;
-    box-sizing: content-box;
-    background: color-mix(in srgb, var(--cor-accent) 12%, transparent);
-    border-radius: var(--radius-btn);
-    transition: background .4s ease, color .4s ease;
+    width: 22px;
+    height: 22px;
+    color: var(--home-ink);
+    opacity: 0.78;
+    transition: opacity 0.2s ease;
 }
 
-.main-home .trust-badge:hover svg {
-    background: var(--home-accent);
-    color: var(--cor-branco);
+.main-home a.trust-badge:hover svg {
+    opacity: 1;
+}
+
+.trust-badge-info {
+    min-width: 0;
+    text-align: left;
 }
 
 .trust-badge-info h4 {
     margin: 0;
-    font-size: .85rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-align: left;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
     color: var(--home-ink);
 }
 
 .trust-badge-info p {
-    margin: 0;
-    font-size: .8rem;
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
     color: var(--home-muted);
-    text-align: left;
-}
-
-.main-home .trust-badge--shipping {
-    color: inherit;
-    text-decoration: none;
-    border-color: color-mix(in srgb, var(--home-accent) 35%, var(--home-line));
-    background: var(--home-surface);
-}
-
-.main-home .trust-badge--shipping .trust-badge-info {
-    min-width: 0;
-}
-
-.main-home .trust-badge--shipping::after {
-    content: "\2192";
-    flex: 0 0 auto;
-    margin-left: auto;
-    color: var(--home-accent);
-    font-size: 1rem;
-    transition: transform .3s var(--home-ease);
-}
-
-.main-home .trust-badge--shipping:hover::after {
-    transform: translateX(4px);
 }
 
 /* --- CABEÇALHOS DE SECÇÃO --- */
@@ -527,8 +503,8 @@
 @media (max-width: 860px) {
     .main-home .trust-badges {
         grid-template-columns: 1fr;
-        max-width: 460px;
-        gap: 1rem;
+        gap: 10px;
+        padding: 28px 20px;
     }
 }
 

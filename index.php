@@ -230,36 +230,37 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
 
     <!-- TRUST BADGES -->
     <?php
-    $shipRegionLabel = (string)brand('shipping_free_defaults.region_label', 'Portugal Continental');
-    $currencySymbol  = (string)brand('currency_symbol', '€');
+    $currencySymbol = (string)brand('currency_symbol', '€');
+    $card3Tag       = $isGlobalEditMode ? 'div' : 'a';
+    $card3Href      = $isGlobalEditMode ? '' : ' href="/contacto"';
     ?>
     <section class="trust-badges" data-reveal>
-        <a href="/envios" class="trust-badge trust-badge--shipping" aria-label="<?php echo $portes_gratis_ativo ? 'Consultar condições dos portes grátis' : 'Consultar prazos e tarifas de envio'; ?>">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        <a href="/envios" class="trust-badge" aria-label="<?php echo $portes_gratis_ativo ? 'Consultar condições dos portes grátis' : 'Consultar prazos e tarifas de envio'; ?>">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
             <div class="trust-badge-info">
                 <?php if ($portes_gratis_ativo): ?>
                     <h4>Portes grátis</h4>
-                    <p><?php echo htmlspecialchars($shipRegionLabel, ENT_QUOTES, 'UTF-8'); ?> · desde <?php echo htmlspecialchars($portesGratisHome . ' ' . $currencySymbol, ENT_QUOTES, 'UTF-8'); ?></p>
+                    <p>Em compras desde <?php echo htmlspecialchars($portesGratisHome . ' ' . $currencySymbol, ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php else: ?>
-                    <h4>Entregas em Portugal e Europa</h4>
-                    <p>Consulta os prazos e tarifas de envio</p>
+                    <h4>Envios rápidos</h4>
+                    <p>Consulta prazos e tarifas</p>
                 <?php endif; ?>
             </div>
         </a>
         <div class="trust-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <div class="trust-badge-info">
-                <h4 class="<?php echo $homeEditClass; ?>" data-chave="home_trust_2_title"><?php echo htmlspecialchars(getLojaConfig('home_trust_2_title', 'Pagamento Seguro')); ?></h4>
-                <p class="<?php echo $homeEditClass; ?>" data-chave="home_trust_2_desc"><?php echo htmlspecialchars(getLojaConfig('home_trust_2_desc', '100% Protegido')); ?></p>
+                <h4 class="<?php echo $homeEditClass; ?>" data-chave="home_trust_2_title"><?php echo htmlspecialchars(getLojaConfig('home_trust_2_title', 'Pagamento seguro')); ?></h4>
+                <p class="<?php echo $homeEditClass; ?>" data-chave="home_trust_2_desc"><?php echo htmlspecialchars(getLojaConfig('home_trust_2_desc', '100% protegido')); ?></p>
             </div>
         </div>
-        <div class="trust-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <<?php echo $card3Tag . $card3Href; ?> class="trust-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             <div class="trust-badge-info">
-                <h4 class="<?php echo $homeEditClass; ?>" data-chave="home_trust_3_title"><?php echo htmlspecialchars(getLojaConfig('home_trust_3_title', 'Apoio ao Cliente')); ?></h4>
+                <h4 class="<?php echo $homeEditClass; ?>" data-chave="home_trust_3_title"><?php echo htmlspecialchars(getLojaConfig('home_trust_3_title', 'Apoio ao cliente')); ?></h4>
                 <p class="<?php echo $homeEditClass; ?>" data-chave="home_trust_3_desc"><?php echo htmlspecialchars(getLojaConfig('home_trust_3_desc', 'Sempre disponíveis')); ?></p>
             </div>
-        </div>
+        </<?php echo $card3Tag; ?>>
     </section>
 
     <!-- BENTO GRID CATEGORIAS -->
