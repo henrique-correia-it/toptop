@@ -306,10 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (data.sucesso) {
               guiaModal.guiaTitulo.textContent = data.guia.titulo;
               guiaModal.guiaConteudo.innerHTML = data.guia.conteudo;
-              // Guias sem cabeçalho trazem um <thead> só com <br>: não mostrar a barra vazia
-              guiaModal.guiaConteudo.querySelectorAll("thead").forEach((thead) => {
-                if (!thead.textContent.trim()) thead.remove();
-              });
+              if (window.ttFormatarGuia) window.ttFormatarGuia(guiaModal.guiaConteudo);
               guiaModal.modalGuia.classList.add("ativo");
               if (window.ttScrollLock) {
                 window.ttScrollLock.lock("guia-tamanhos");

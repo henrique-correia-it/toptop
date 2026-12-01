@@ -101,6 +101,58 @@ window.ttFocusTrap = window.ttFocusTrap || function(container, onEscape) {
 };
 
 /**
+ * Normaliza o HTML de um guia de tamanhos já inserido em `container`
+ * (modal público e pré-visualização do admin usam o mesmo aspeto):
+ * - remove cabeçalhos vazios (o editor grava <th><br></th> quando não há cabeçalho);
+ * - tira classes/estilos herdados do editor (ex.: "admin-table");
+ * - tabelas sem cabeçalho de 2 colunas ("Tamanho único" | descrição) passam a ficha.
+ */
+window.ttFormatarGuia = window.ttFormatarGuia || function(container) {
+    if (!container) return;
+    container.classList.remove('guia-conteudo--ficha');
+
+    container.querySelectorAll('thead').forEach(function(thead) {
+        if (!thead.textContent.trim()) thead.remove();
+    });
+    container.querySelectorAll('table, tr, td, th').forEach(function(el) {
+        el.removeAttribute('class');
+        el.removeAttribute('style');
+        el.removeAttribute('draggable');
+    });
+
+    const iconeRegua = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>';
+
+    container.querySelectorAll('table').forEach(function(table) {
+        if (table.querySelector('thead')) return;
+        const linhas = Array.from(table.rows);
+        if (!linhas.length || !linhas.every(function(tr) { return tr.cells.length === 2; })) return;
+
+        const ficha = document.createElement('dl');
+        ficha.className = 'guia-ficha';
+        linhas.forEach(function(tr) {
+            const item = document.createElement('div');
+            item.className = 'guia-ficha__item';
+            const icone = document.createElement('span');
+            icone.className = 'guia-ficha__icone';
+            icone.innerHTML = iconeRegua;
+            const texto = document.createElement('div');
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            while (tr.cells[0].firstChild) dt.appendChild(tr.cells[0].firstChild);
+            while (tr.cells[1].firstChild) dd.appendChild(tr.cells[1].firstChild);
+            texto.append(dt, dd);
+            item.append(icone, texto);
+            ficha.appendChild(item);
+        });
+        table.replaceWith(ficha);
+    });
+
+    if (container.querySelector('.guia-ficha') && !container.querySelector('table')) {
+        container.classList.add('guia-conteudo--ficha');
+    }
+};
+
+/**
  * Formata um número de forma idêntica à função number_format do PHP.
  * @param {number} number O número a ser formatado.
  * @param {number} decimals O número de casas decimais.

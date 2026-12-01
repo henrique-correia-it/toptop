@@ -362,9 +362,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const abrirPreview = (titulo, conteudo) => {
         previewTitulo.textContent = titulo;
         previewConteudo.innerHTML = conteudo;
-        previewConteudo.querySelectorAll('thead').forEach((thead) => {
-            if (!thead.textContent.trim()) thead.remove();
-        });
+        if (window.ttFormatarGuia) window.ttFormatarGuia(previewConteudo);
         modalPreview.classList.add('ativo');
         document.documentElement.classList.add('scroll-lock');
     };

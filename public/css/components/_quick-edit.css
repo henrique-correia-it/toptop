@@ -91,6 +91,55 @@
     font-size: 0.86rem;
     line-height: 1.6;
 }
+
+/* Guias sem tabela de medidas ("Tamanho único" | descrição): ficha simples
+   (gerada por ttFormatarGuia em public/js/utils.js) e modal mais estreito */
+.guia-modal-wide:has(.guia-conteudo--ficha) .qe-card {
+    max-width: 480px;
+}
+
+.guia-ficha {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+}
+
+.guia-ficha__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--cor-slate-50);
+    border: 1px solid var(--cor-slate-200);
+    border-radius: var(--radius-md);
+}
+
+.guia-ficha__icone {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cor-branco);
+    border: 1px solid var(--cor-slate-200);
+    color: var(--cor-slate-500);
+}
+
+.guia-ficha dt {
+    margin: 0 0 2px;
+    color: var(--cor-slate-900);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.guia-ficha dd {
+    margin: 0;
+    color: var(--cor-slate-600);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
 .qe-modal.ativo { display: flex !important; }
 
 .qe-card {
