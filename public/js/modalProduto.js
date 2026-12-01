@@ -56,22 +56,31 @@ document.addEventListener("DOMContentLoaded", function () {
     );
   }
 
+  function fecharModalGuia(modalGuia) {
+    if (!modalGuia) return;
+    modalGuia.classList.remove("ativo");
+    if (window.ttScrollLock) {
+      window.ttScrollLock.unlock("guia-tamanhos");
+    }
+  }
+
   function obterElementosGuia() {
     const modalGuia = document.getElementById("modalGuiaTamanhos");
     const guiaTitulo = document.getElementById("guia-titulo");
     const guiaConteudo = document.getElementById("guia-conteudo");
     const btnFecharGuia = modalGuia
-      ? modalGuia.querySelector(".qe-close")
+      ? modalGuia.querySelector(".btn-fechar-guia, .qe-close")
       : null;
 
     if (!modalGuia || !guiaTitulo || !guiaConteudo) return null;
 
-    if (btnFecharGuia && !modalGuia.dataset.guiaListenersAtivos) {
-      const fecharModalGuia = () => modalGuia.classList.remove("ativo");
-      btnFecharGuia.addEventListener("click", fecharModalGuia);
+    if (!modalGuia.dataset.guiaListenersAtivos) {
+      if (btnFecharGuia) {
+        btnFecharGuia.addEventListener("click", () => fecharModalGuia(modalGuia));
+      }
       modalGuia.addEventListener("click", (e) => {
         if (e.target === modalGuia) {
-          fecharModalGuia();
+          fecharModalGuia(modalGuia);
         }
       });
       modalGuia.dataset.guiaListenersAtivos = "true";
@@ -122,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       modal.classList.add("ativo");
       if (window.ttScrollLock) {
-        window.ttScrollLock.lock();
+        window.ttScrollLock.lock("produto-modal");
       } else {
         document.body.style.overflow = "hidden";
       }
@@ -275,6 +284,9 @@ document.addEventListener("DOMContentLoaded", function () {
               guiaModal.guiaTitulo.textContent = data.guia.titulo;
               guiaModal.guiaConteudo.innerHTML = data.guia.conteudo;
               guiaModal.modalGuia.classList.add("ativo");
+              if (window.ttScrollLock) {
+                window.ttScrollLock.lock("guia-tamanhos");
+              }
             } else {
               mostrarPopup(
                 "Não foi possível carregar o guia de tamanhos.",
@@ -1011,7 +1023,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape") {
       const modalGuia = document.getElementById("modalGuiaTamanhos");
       if (modalGuia && modalGuia.classList.contains("ativo")) {
-        modalGuia.classList.remove("ativo");
+        fecharModalGuia(modalGuia);
         return;
       }
       if (estado.isModalOpen) {
@@ -1264,7 +1276,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     modal.classList.remove("ativo");
     if (window.ttScrollLock) {
-      window.ttScrollLock.unlock();
+      window.ttScrollLock.unlock("produto-modal");
     } else {
       document.body.style.overflow = "";
     }

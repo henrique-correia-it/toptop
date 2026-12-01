@@ -126,11 +126,18 @@ $fallback_copyright = '© ' . date("Y") . ' ' . brand('name') . ' - Todos os dir
 </div>
 
 <?php if (basename($_SERVER['PHP_SELF']) !== 'gerir_guias_tamanho.php'): ?>
-    <div id="modalGuiaTamanhos" class="qe-modal">
-        <div class="qe-card" style="max-width: 850px;">
-            <?php echo ui_close_button(['class' => 'qe-close']); ?>
-            <h3 id="guia-titulo"></h3>
-            <div id="guia-conteudo"></div>
+    <div id="modalGuiaTamanhos" class="qe-modal guia-modal" role="dialog" aria-modal="true" aria-labelledby="guia-titulo">
+        <div class="qe-card guia-modal-card">
+            <div class="guia-modal-header">
+                <div class="guia-modal-title-group">
+                    <span class="guia-modal-eyebrow">Guia de medidas</span>
+                    <h3 id="guia-titulo"></h3>
+                </div>
+                <button type="button" class="btn-fechar-guia" aria-label="Fechar guia de tamanhos" title="Fechar">&times;</button>
+            </div>
+            <div class="guia-modal-body">
+                <div id="guia-conteudo"></div>
+            </div>
         </div>
     </div>
 <?php endif; ?>
