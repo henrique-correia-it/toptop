@@ -124,7 +124,7 @@ include '../templates/header.php';
                     'id'          => 'username',
                     'value'       => $dev['username'],
                     'required'    => true,
-                    'placeholder' => 'Ex: kiko_dev',
+                    'placeholder' => 'Ex: joao_dev',
                 ]) . ui_field('email', 'Endereço de Email', [
                     'type'        => 'email',
                     'id'          => 'email',

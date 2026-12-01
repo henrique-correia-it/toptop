@@ -43,6 +43,10 @@ backup/
 # Codigo antigo
 old/
 
+# Documentos internos (auditoria de seguranca e ferramentas de agentes)
+AUDITORIA_COMPLETA.md
+.agents/
+
 # Sistema operativo
 .DS_Store
 Thumbs.db

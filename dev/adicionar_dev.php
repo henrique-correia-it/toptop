@@ -102,7 +102,7 @@ include '../templates/header.php';
                     'id'           => 'username',
                     'value'        => $username_valor,
                     'required'     => true,
-                    'placeholder'  => 'Ex: kiko_dev',
+                    'placeholder'  => 'Ex: joao_dev',
                     'autocomplete' => 'off',
                 ]) . ui_field('email', 'Endereço de Email', [
                     'type'         => 'email',
