@@ -8,6 +8,7 @@ header('Content-Type: application/json; charset=utf-8');
 $response = ['sucesso' => false, 'mensagem' => 'Acesso negado.'];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+    || !is_dev_panel_enabled()
     || !is_developer()
     || !csrf_from_post()) {
 
