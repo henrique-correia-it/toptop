@@ -1,6 +1,9 @@
 # Páginas de erro personalizadas
 ErrorDocument 404 /404.php
 
+# Desativa a listagem de conteúdo de diretórios em todo o site
+Options -Indexes
+
 # --- BLOQUEIO DE FICHEIROS E DIRETÓRIOS SENSÍVEIS ---
 
 <FilesMatch "^\.">
@@ -36,6 +39,14 @@ ErrorDocument 404 /404.php
     RewriteRule ^admin/includes/ - [F,L]
     RewriteRule ^admin/config/ - [F,L]
     RewriteRule ^logs/ - [F,L]
+
+    # Bloqueia diretórios internos (só incluídos via PHP, nunca pedidos pelo browser)
+    RewriteRule ^templates/ - [F,L]
+    RewriteRule ^admin/components/ - [F,L]
+    RewriteRule ^dev/includes/ - [F,L]
+    RewriteRule ^phpmailer/ - [F,L]
+    RewriteRule ^old/ - [F,L]
+    RewriteRule ^scratch/ - [F,L]
 
     # REGRA 1: Forçar HTTPS apenas no servidor online (não em localhost)
     # GET/HEAD -> 301 (SEO); POST/outros -> 308 (preserva método e corpo)
