@@ -109,7 +109,6 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
     <link rel="apple-touch-icon" href="<?php echo $_faviconUrl; ?>">
     
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,8 +121,10 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
     <?php if (isset($_SESSION['admin_logado']) && $_SESSION['admin_logado'] === true): ?>
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js" defer></script>
     <?php endif; ?>
-    <script src="https://unpkg.com/popper.js@1" defer></script>
-    <script src="https://unpkg.com/tippy.js@5" defer></script>
+    <?php if (in_array($paginaAtual, ['index.php', 'produtos.php'], true)): ?>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1/dist/umd/popper.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/tippy.js@5/dist/tippy-bundle.iife.min.js" defer></script>
+    <?php endif; ?>
     <?php $_shipDefaults = brand('shipping_free_defaults', ['country' => 'PT', 'cp_min' => 1000, 'cp_max' => 8999]); ?>
     <script>
         window.LOJA_CONFIG_PORTES = <?php echo json_encode($portes_js); ?>;

@@ -135,9 +135,7 @@ $fallback_copyright = '© ' . date("Y") . ' ' . brand('name') . ' - Todos os dir
     </div>
 <?php endif; ?>
 
-<?php if ($isAdminFooter): ?>
-    include __DIR__ . '/partials/footer_global_edit.php';
-<?php endif; ?>
+<?php if ($isAdminFooter) { include __DIR__ . '/partials/footer_global_edit.php'; } ?>
 
 <div id="side-cart-overlay" class="side-cart-overlay"></div>
 <div id="side-cart" class="side-cart" role="dialog" aria-modal="true" aria-label="O Meu Carrinho">
@@ -188,25 +186,27 @@ if (strpos($_footerReqPath, '/admin/') === 0 || strpos($_footerReqPath, '/dev/')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     window.ativarTooltipsProfissionais = function() {
+        if (typeof window.tippy !== 'function') return;
+
         if (window.innerWidth <= 768) {
             const produtos = document.querySelectorAll('.produto');
             produtos.forEach(produto => {
-                const titulo = produto.querySelector('h4');
-                if (titulo && titulo._tippy) {
-                    titulo._tippy.destroy();
+                if (produto._tippy) {
+                    produto._tippy.destroy();
                 }
             });
             return;
         }
 
         setTimeout(function() {
+            if (typeof window.tippy !== 'function') return;
             const produtos = document.querySelectorAll('.produto');
             produtos.forEach(produto => {
                 const titulo = produto.querySelector('h4');
                 if (!titulo) return;
 
-                if (titulo._tippy) {
-                    titulo._tippy.destroy();
+                if (produto._tippy) {
+                    produto._tippy.destroy();
                 }
 
                 const isOverflowing = Math.ceil(titulo.scrollWidth) > titulo.clientWidth;

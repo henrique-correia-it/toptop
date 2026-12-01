@@ -205,7 +205,7 @@ try {
     }
 
     $conn->commit();
-    log_app("Produto #{$id} duplicado para #{$novo_produto_id}.", 'INFO', 'duplicar_produto.php');
+    log_app("Produto #{$id_original} duplicado para #{$id_novo_produto}.", 'INFO', 'duplicar_produto.php');
     $_SESSION['flash_message'] = ['tipo' => 'sucesso', 'texto' => 'Produto duplicado com sucesso! O novo produto foi criado como "Oculto".'];
 
 } catch (Exception $e) {
@@ -213,7 +213,7 @@ try {
     foreach ($ficheiros_copiados ?? [] as $caminho) {
         if (file_exists($caminho)) @unlink($caminho);
     }
-    log_exception($e, "duplicar_produto.php produto#{$id}");
+    log_exception($e, "duplicar_produto.php produto#{$id_original}");
     $_SESSION['flash_message'] = ['tipo' => 'erro', 'texto' => 'Ocorreu um erro ao duplicar o produto.'];
 }
 
