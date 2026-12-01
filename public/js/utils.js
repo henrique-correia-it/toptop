@@ -137,6 +137,15 @@ function number_format(number, decimals, dec_point, thousands_sep) {
     let optionUidCounter = 0;
     let measureCanvasCtx = null;
 
+    const focarSemScroll = function(el) {
+        if (!el || typeof el.focus !== 'function') return;
+        try {
+            el.focus({ preventScroll: true });
+        } catch (_) {
+            el.focus();
+        }
+    };
+
     const medirLarguraTexto = function(texto, estilo) {
         if (!measureCanvasCtx) {
             const canvas = document.createElement('canvas');
@@ -158,7 +167,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
     const fecharSelects = function(excecao) {
         document.querySelectorAll('.select-wrapper.is-open').forEach(function(wrapper) {
             if (wrapper !== excecao) {
-                wrapper.classList.remove('is-open', 'drop-up');
+                wrapper.classList.remove('is-open');
                 const trigger = wrapper.querySelector('.custom-select-trigger');
                 if (trigger) trigger.setAttribute('aria-expanded', 'false');
                 limparFocoOpcoes(wrapper.querySelector('.custom-select-options'));
@@ -208,7 +217,13 @@ function number_format(number, decimals, dec_point, thousands_sep) {
         if (trigger && alvo.id) {
             trigger.setAttribute('aria-activedescendant', alvo.id);
         }
-        alvo.scrollIntoView({ block: 'nearest' });
+        const itemTop = alvo.offsetTop;
+        const itemBottom = itemTop + alvo.offsetHeight;
+        if (itemTop < lista.scrollTop) {
+            lista.scrollTop = Math.max(0, itemTop - 6);
+        } else if (itemBottom > lista.scrollTop + lista.clientHeight) {
+            lista.scrollTop = itemBottom - lista.clientHeight + 6;
+        }
     };
 
     const selecionarOpcao = function(select, wrapper, trigger, optionValue) {
@@ -218,9 +233,9 @@ function number_format(number, decimals, dec_point, thousands_sep) {
         } else {
             atualizarCustomSelect(select);
         }
-        wrapper.classList.remove('is-open', 'drop-up');
+        wrapper.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus();
+        focarSemScroll(trigger);
     };
 
     const atualizarCustomSelect = function(select) {
@@ -281,6 +296,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
     const abrirCustomSelect = function(select, wrapper, trigger, lista) {
         fecharSelects(wrapper);
         ajustarPosicaoELarguraCustomSelect(select, trigger, lista);
+        void lista.offsetHeight;
         wrapper.classList.add('is-open');
         trigger.setAttribute('aria-expanded', 'true');
 
@@ -318,7 +334,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
                 labelAssociada.addEventListener('click', function(e) {
                     if (trigger.disabled) return;
                     e.preventDefault();
-                    trigger.focus();
+                    focarSemScroll(trigger);
                     abrirCustomSelect(select, wrapper, trigger, lista);
                 });
             }
@@ -333,7 +349,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
             if (vaiAbrir) {
                 abrirCustomSelect(select, wrapper, trigger, lista);
             } else {
-                wrapper.classList.remove('is-open', 'drop-up');
+                wrapper.classList.remove('is-open');
                 trigger.setAttribute('aria-expanded', 'false');
             }
         });
@@ -381,7 +397,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
                 }
             } else if (event.key === 'Escape' || event.key === 'Tab') {
                 if (aberto) {
-                    wrapper.classList.remove('is-open', 'drop-up');
+                    wrapper.classList.remove('is-open');
                     trigger.setAttribute('aria-expanded', 'false');
                     if (event.key === 'Escape') event.preventDefault();
                 }

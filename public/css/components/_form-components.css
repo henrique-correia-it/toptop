@@ -11,10 +11,9 @@
 }
 
 .select-wrapper.is-open {
-    z-index: calc(var(--z-modal, 2000) + 30);
+    z-index: 200;
 }
 
-main:has(.select-wrapper.is-open),
 .form-group:has(.select-wrapper.is-open),
 .form-card:has(.select-wrapper.is-open),
 .ui-card:has(.select-wrapper.is-open),
@@ -25,7 +24,7 @@ main:has(.select-wrapper.is-open),
 .profile-edit-grid:has(.select-wrapper.is-open),
 .profile-column:has(.select-wrapper.is-open) {
     position: relative;
-    z-index: calc(var(--z-modal, 2000) + 30);
+    z-index: 200;
 }
 
 .select-wrapper.sort-select-wrapper {
@@ -185,7 +184,7 @@ main:has(.select-wrapper.is-open),
     bottom: auto;
     left: 0;
     right: auto;
-    z-index: calc(var(--z-modal, 2000) + 35);
+    z-index: 210;
     box-sizing: border-box;
     width: var(--custom-select-menu-width, 100%);
     min-width: 100%;
@@ -201,9 +200,13 @@ main:has(.select-wrapper.is-open),
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-4px) scale(0.985);
+    transform: translateY(-8px) scale(0.97);
     transform-origin: top center;
-    transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.16s;
+    will-change: opacity, transform;
+    transition:
+        opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.26s;
 }
 
 .custom-select-options.align-right {
@@ -214,7 +217,7 @@ main:has(.select-wrapper.is-open),
 .select-wrapper.drop-up .custom-select-options {
     top: auto;
     bottom: calc(100% + 6px);
-    transform: translateY(4px) scale(0.985);
+    transform: translateY(8px) scale(0.97);
     transform-origin: bottom center;
 }
 
@@ -223,6 +226,10 @@ main:has(.select-wrapper.is-open),
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0) scale(1);
+    transition:
+        opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
 }
 
 /* Scrollbar discreta */

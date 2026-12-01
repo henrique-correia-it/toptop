@@ -24,7 +24,7 @@
 @media (min-width: 769px) {
     .filtros-sidebar:has(.select-wrapper.is-open) {
         overflow: visible;
-        z-index: calc(var(--z-modal, 2000) + 30);
+        z-index: 200;
     }
 
     body:has(.site-header.is-hidden) .filtros-sidebar {
