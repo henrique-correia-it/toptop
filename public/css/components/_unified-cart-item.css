@@ -1,11 +1,11 @@
 /* public/css/components/_unified-cart-item.css */
 
-/* 
+/*
    UNIFIED CART ITEM
    Shared by: Side Cart (.side-cart-item) and Checkout Summary (.ck-prod-item)
 */
 
-.ck-prod-item, 
+.ck-prod-item,
 .side-cart-item {
     position: relative;
     display: grid;
@@ -19,13 +19,13 @@
     text-align: left;
 }
 
-.ck-prod-item:last-child, 
+.ck-prod-item:last-child,
 .side-cart-item:last-child {
     border-bottom: 0;
     margin-bottom: 0;
 }
 
-.ck-prod-item > img, 
+.ck-prod-item > img,
 .side-cart-item img {
     width: 76px;
     height: 96px;
@@ -36,7 +36,7 @@
     flex-shrink: 0;
 }
 
-.ck-prod-info, 
+.ck-prod-info,
 .side-cart-item-info {
     min-width: 0;
     display: flex;
@@ -45,7 +45,7 @@
     text-align: left;
 }
 
-.ck-prod-title, 
+.ck-prod-title,
 .side-cart-item-info h5 {
     display: block;
     color: var(--cor-gray-900);
@@ -65,7 +65,7 @@
     margin-top: -1px;
 }
 
-.ck-prod-info .side-cart-item-atributo, 
+.ck-prod-info .side-cart-item-atributo,
 .side-cart-item-info .side-cart-item-atributo {
     width: 100%;
     margin: 1px 0;
@@ -75,13 +75,13 @@
     text-align: left;
 }
 
-.ck-prod-info .side-cart-item-atributo strong, 
+.ck-prod-info .side-cart-item-atributo strong,
 .side-cart-item-info .side-cart-item-atributo strong {
     color: var(--cor-slate-700);
     font-weight: 700;
 }
 
-.ck-prod-price, 
+.ck-prod-price,
 .side-cart-item-preco {
     font-size: .92rem;
     font-weight: 700;
@@ -90,7 +90,15 @@
     text-align: left;
 }
 
-.ck-prod-acoes, 
+/* Preço antes da promoção, ao lado do preço atual */
+.cart-preco-antigo {
+    margin-left: 5px;
+    color: var(--cor-slate-400);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.ck-prod-acoes,
 .side-cart-item-acoes {
     display: flex;
     flex-direction: column;
@@ -103,7 +111,7 @@
 
 /* ── Responsive adjustments ── */
 @media (max-width: 768px) {
-    .ck-prod-item, 
+    .ck-prod-item,
     .side-cart-item {
         margin: 0;
         border-radius: 0;
@@ -112,23 +120,23 @@
 }
 
 @media (max-width: 520px) {
-    .ck-prod-item, 
+    .ck-prod-item,
     .side-cart-item {
         grid-template-columns: 64px minmax(0, 1fr) auto;
     }
 
-    .ck-prod-item > img, 
+    .ck-prod-item > img,
     .side-cart-item img {
         width: 64px;
         height: 86px;
     }
 
-    .ck-prod-title, 
+    .ck-prod-title,
     .side-cart-item-info h5 {
         font-size: .9rem;
     }
 
-    .ck-prod-acoes, 
+    .ck-prod-acoes,
     .side-cart-item-acoes {
         justify-content: center;
         gap: 14px;

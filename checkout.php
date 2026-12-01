@@ -39,7 +39,7 @@ $portes_por_pais = $portes_js ?? [];
                         </div>
                     <?php else: ?>
                         <div class="ck-account-note guest">
-                            <strong>Ja tens conta?</strong>
+                            <strong>Já tens conta?</strong>
                             <span>Entra para preencher os teus dados automaticamente.</span>
                             <a href="/entrar?next=/checkout">Entrar</a>
                         </div>
@@ -68,14 +68,14 @@ $portes_por_pais = $portes_js ?? [];
                     <div class="ck-sec-hd"><h2>Entrega</h2></div>
                     <input type="hidden" id="metodo_entrega" value="envio">
                     <div class="ck-row ck-row--metodos">
-                        <div class="ck-card ck-method-card active" data-method="envio">
-                            <span class="ck-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
-                            <div class="ck-card-txt"><strong>Envio</strong><small>Transportadora</small></div>
-                        </div>
-                        <div class="ck-card ck-method-card" data-method="recolha">
-                            <span class="ck-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-                            <div class="ck-card-txt"><strong>Recolha</strong><small>Grátis na Loja</small></div>
-                        </div>
+                        <button type="button" class="ck-card ck-method-card active" data-method="envio" aria-pressed="true">
+                            <span class="ck-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+                            <span class="ck-card-txt"><strong>Envio</strong><small>Transportadora</small></span>
+                        </button>
+                        <button type="button" class="ck-card ck-method-card" data-method="recolha" aria-pressed="false">
+                            <span class="ck-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                            <span class="ck-card-txt"><strong>Recolha</strong><small>Grátis na Loja</small></span>
+                        </button>
                     </div>
 
                     <div id="campos-morada">
@@ -133,7 +133,7 @@ $portes_por_pais = $portes_js ?? [];
             <?php echo ui_button('← Editar dados', ['id' => 'btn-voltar', 'class' => 'ck-back']); ?>
             <div class="ck-review" id="review-content"></div>
             <div id="stripe-container">
-                <div class="ck-pay-hd"><h3>Pagamento Seguro</h3></div>
+                <div class="ck-sec-hd"><h2>Pagamento seguro</h2></div>
                 <div id="payment-element"></div>
                 <div id="payment-errors" class="ui-alert ui-alert--danger" hidden></div>
                 <?php echo ui_button('Pagar agora', ['id' => 'btn-pagar', 'variant' => 'primary', 'full' => true, 'class' => 'ck-btn']); ?>
@@ -153,11 +153,12 @@ $portes_por_pais = $portes_js ?? [];
 </div>
 </main>
 
-<div id="ck-loading"><div class="ck-spin ck-spin--lg"></div><p>A processar...</p></div>
+<div id="ck-loading" hidden><?php echo ui_spinner('A processar...', ['class' => 'ui-spinner--lg']); ?><p>A processar...</p></div>
 
 <script src="https://js.stripe.com/v3/"></script>
 <script>
-(function(){
+// Só arranca depois dos scripts do rodapé (utils.js: number_format, mostrarPopup, uiQtyStepperHtml...)
+document.addEventListener('DOMContentLoaded', function(){
 'use strict';
 
 const STRIPE_PK = "<?php echo $stripe_public_key; ?>";
@@ -220,10 +221,11 @@ function setEmailAccountWarning(show) {
         warning = document.createElement('div');
         warning.id = 'ck-email-account-warning';
         warning.className = 'ck-account-warning';
-        warning.innerHTML = 'Este email ja tem conta. <a href="/entrar?next=/checkout">Inicia sessao para continuar</a>.';
+        warning.hidden = true;
+        warning.innerHTML = 'Este email já tem conta. <a href="/entrar?next=/checkout">Inicia sessão para continuar</a>.';
         document.getElementById('email').closest('.ck-f').appendChild(warning);
     }
-    warning.style.display = show ? 'block' : 'none';
+    warning.hidden = !show;
 }
 
 async function lerJsonSeguro(res) {
@@ -234,7 +236,7 @@ async function lerJsonSeguro(res) {
         if (res.status === 403) {
             return {
                 sucesso: false,
-                mensagem: 'Nao foi possivel validar o pedido. Recarregue a pagina e tente novamente.'
+                mensagem: 'Não foi possível validar o pedido. Recarregue a página e tente novamente.'
             };
         }
         return {
@@ -259,10 +261,10 @@ async function emailTemConta(email) {
 // Sincronizar se o carrinho for alterado noutro lado
 window.addEventListener('cartUpdated', () => {
     const novoCarrinho = JSON.parse(localStorage.getItem('carrinho') || '[]');
-    
+
     // Se o carrinho ficou vazio, saímos do checkout imediatamente (mesmo no Passo 2)
     if (novoCarrinho.length === 0) {
-        window.location.href = 'carrinho.php';
+        window.location.href = '/carrinho';
         return;
     }
 
@@ -368,36 +370,22 @@ function updateValidacao() {
         avisoZona = document.createElement('div');
         avisoZona.id = 'aviso-zona';
         avisoZona.className = 'ui-alert ui-alert--danger';
-        avisoZona.style.display = 'none';
-        avisoZona.style.marginBottom = '15px';
-        avisoZona.innerHTML = 'Só fazemos encomendas diretas para os países listados. Se é de fora, por favor contacte-nos através de <strong><?php echo htmlspecialchars((string)brand('email'), ENT_QUOTES, 'UTF-8'); ?></strong> para processarmos o seu pedido manualmente.';
+        avisoZona.hidden = true;
+        // Texto dentro de um <span>: o .ui-alert é flex e partiria o texto em colunas
+        avisoZona.innerHTML = '<span>Só fazemos encomendas diretas para os países listados. Se é de fora, por favor contacte-nos através de <strong><?php echo htmlspecialchars((string)brand('email'), ENT_QUOTES, 'UTF-8'); ?></strong> para processarmos o seu pedido manualmente.</span>';
         camposMorada.append(avisoZona);
     }
-    
-    if (iso === "OUTRO") {
-        avisoZona.style.display = 'block';
-        // Ocultar tudo EXCETO o aviso e o bloco do país
-        Array.from(camposMorada.children).forEach(child => {
-            if (child.id === 'aviso-zona' || child.id === 'bloco-pais') child.style.display = 'block';
-            else if (child.id === 'bloco-provincia') child.hidden = true;
-            else child.style.display = 'none';
-        });
-        document.getElementById('btn-continuar').disabled = true;
-        document.getElementById('btn-continuar').style.opacity = '0.5';
-    } else {
-        avisoZona.style.display = 'none';
-        Array.from(camposMorada.children).forEach(child => {
-            if (child.id === 'aviso-zona') child.style.display = 'none';
-            else if (child.id === 'bloco-provincia') { 
-                // Não tocar, deixamos o fetchAddressConfig gerir
-            } else {
-                child.style.display = 'block';
-            }
-        });
-        document.getElementById('btn-continuar').disabled = false;
-        document.getElementById('btn-continuar').style.opacity = '1';
-        fetchAddressConfig(iso);
-    }
+
+    const outroPais = iso === "OUTRO";
+    // "Outro país": só fica o seletor de país e o aviso; a província é gerida pelo fetchAddressConfig
+    Array.from(camposMorada.children).forEach(child => {
+        if (child.id === 'aviso-zona') child.hidden = !outroPais;
+        else if (child.id === 'bloco-pais') child.hidden = false;
+        else if (child.id === 'bloco-provincia') { if (outroPais) child.hidden = true; }
+        else child.hidden = outroPais;
+    });
+    document.getElementById('btn-continuar').disabled = outroPais;
+    if (!outroPais) fetchAddressConfig(iso);
     atualizarTotais();
 }
 
@@ -408,7 +396,7 @@ function renderSum() {
         const itemTot = parseFloat(it.preco) * it.quantidade;
         subtotal += itemTot;
         totalPeso += (parseInt(it.peso_gramas) || 0) * it.quantidade;
-        
+
         const selecoesHTML = it.selecoes
             ? Object.entries(it.selecoes).map(([nome, valor]) => `<p class="side-cart-item-atributo">${escapeHTML(nome)}: <strong>${escapeHTML(valor)}</strong></p>`).join('')
             : '';
@@ -459,19 +447,19 @@ function renderSum() {
 window.updateQtyCheckout = function(idx, delta) {
     if (delta === -1 && carrinho[idx].quantidade <= 1) return;
     if (delta === 1 && carrinho[idx].stock && carrinho[idx].quantidade >= carrinho[idx].stock) return;
-    
+
     if (delta === -999) {
         carrinho.splice(idx, 1);
     } else {
         carrinho[idx].quantidade += delta;
         if (carrinho[idx].quantidade <= 0) carrinho[idx].quantidade = 1;
     }
-    
+
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
     window.dispatchEvent(new Event('cartUpdated'));
-    
+
     if (carrinho.length === 0) {
-        window.location.href = 'carrinho.php';
+        window.location.href = '/carrinho';
         return;
     }
     renderSum();
@@ -541,21 +529,23 @@ async function libertarReservaCheckout() {
 }
 
 // Handlers
+// Campos da morada obrigatórios à partida (a província é decidida por país em fetchAddressConfig)
+const camposMoradaObrigatorios = Array.from(camposMorada.querySelectorAll('[required]'));
 document.querySelectorAll('.ck-method-card').forEach(card => {
     card.addEventListener('click', () => {
-        document.querySelectorAll('.ck-method-card').forEach(c => c.classList.remove('active'));
-        card.classList.add('active');
+        document.querySelectorAll('.ck-method-card').forEach(c => {
+            c.classList.toggle('active', c === card);
+            c.setAttribute('aria-pressed', c === card ? 'true' : 'false');
+        });
         metodoEnt.value = card.dataset.method;
         const isRecolha = metodoEnt.value === 'recolha';
-        
-        document.getElementById('campos-morada').style.display = isRecolha ? 'none' : 'block';
+
+        camposMorada.hidden = isRecolha;
         document.getElementById('info-recolha').hidden = !isRecolha;
-        
-        // Desativar/Ativar obrigatoriedade dos campos ocultos
-        document.querySelectorAll('#campos-morada input, #campos-morada select').forEach(el => {
-            if (isRecolha) el.required = false;
-            else if (el.id !== 'nif' && el.id !== 'provincia') el.required = true;
-        });
+
+        // Campos ocultos deixam de ser obrigatórios
+        camposMoradaObrigatorios.forEach(el => { el.required = !isRecolha; });
+        inputProv.required = !isRecolha && !blocoProv.hidden;
 
         atualizarTotais();
     });
@@ -591,7 +581,8 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
 
     if (metodoEnt.value === 'envio' && inputCP.dataset.regex) {
         if (!new RegExp(inputCP.dataset.regex, 'i').test(inputCP.value)) {
-            alert("Formato de código postal inválido para este país.");
+            mostrarPopup("Formato de código postal inválido para este país.", "erro");
+            inputCP.focus();
             return;
         }
     }
@@ -605,9 +596,15 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
         codigo_postal: inputCP.value,
         localidade: document.getElementById('localidade').value,
         pais_regiao: selectPais.value,
-        provincia: inputProv.value,
-        atualizar_dados_cliente: document.getElementById('atualizar_dados_cliente')?.checked ? 1 : 0
+        provincia: inputProv.value
     };
+
+    // Validação extra para números de Portugal (apenas em envio para PT)
+    if (metodoEnt.value === 'envio' && selectPais.value === 'PT' && !/^[92]\d{8}$/.test(d.telefone)) {
+        mostrarPopup("Por favor, insira um número de telefone válido (9 dígitos começados por 9 ou 2).", "erro");
+        document.getElementById('telefone').focus();
+        return;
+    }
 
     localStorage.setItem('checkout_cliente_dados', JSON.stringify({
         pais_regiao: d.pais_regiao,
@@ -618,12 +615,12 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
         try {
             if (await emailTemConta(d.email.trim())) {
                 setEmailAccountWarning(true);
-                mostrarPopup('Este email ja tem conta. Inicie sessao para continuar o checkout.', 'erro');
+                mostrarPopup('Este email já tem conta. Inicie sessão para continuar o checkout.', 'erro');
                 window.location.href = '/entrar?next=/checkout';
                 return;
             }
         } catch (e) {
-            mostrarPopup(e.message || 'Nao foi possivel validar o email. Tente novamente.', 'erro');
+            mostrarPopup(e.message || 'Não foi possível validar o email. Tente novamente.', 'erro');
             return;
         }
     }
@@ -632,16 +629,8 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
     const moradaFinal = (metodoEnt.value === 'recolha') ? 'Recolha na Loja'
         : [d.rua, d.provincia || null, `${d.codigo_postal} ${d.localidade}`.trim(), _paisNome].filter(Boolean).join('\n');
 
-    loading.style.display = 'flex';
+    loading.hidden = false;
     btnContinuar.disabled = true;
-
-    // Validação extra para números de Portugal (apenas em envio para PT)
-    if (metodoEnt.value === 'envio' && selectPais.value === 'PT' && !/^[92]\d{8}$/.test(d.telefone)) {
-        loading.style.display = 'none';
-        btnContinuar.disabled = false;
-        mostrarPopup("Por favor, insira um número de telefone válido (9 dígitos começados por 9 ou 2).", "erro");
-        return;
-    }
 
     try {
         await libertarReservaCheckout();
@@ -655,15 +644,15 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
         if (!result.sucesso) {
             if (result.requires_login && result.login_url) {
                 setEmailAccountWarning(true);
-                mostrarPopup(result.mensagem || 'Inicie sessao para continuar.', 'erro');
+                mostrarPopup(result.mensagem || 'Inicie sessão para continuar.', 'erro');
                 window.location.href = result.login_url;
                 return;
             }
-            throw new Error(result.mensagem || 'Nao foi possivel iniciar o checkout.');
+            throw new Error(result.mensagem || 'Não foi possível iniciar o checkout.');
         }
 
         orderId = result.order_id; orderToken = result.order_token;
-        stripeEl = stripe.elements({ 
+        stripeEl = stripe.elements({
             clientSecret: result.client_secret,
             defaultValues: {
                 billingDetails: {
@@ -691,7 +680,7 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
             <div class="ck-review-row"><div class="ck-review-label">Contacto</div><div class="ck-review-data">${escapeHTML(d.email)}</div></div>
             <div class="ck-review-row"><div class="ck-review-label">Entrega</div><div class="ck-review-data">${escapeHTML(moradaFinal).replace(/\n/g, ', ')}</div></div>
         `;
-        document.getElementById('passo-1').style.display = 'none';
+        document.getElementById('passo-1').hidden = true;
         document.getElementById('passo-2').hidden = false;
         passoAtual = 2;
         renderSum();
@@ -699,14 +688,14 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
     } catch (e) {
         mostrarPopup(e.message, 'erro');
     } finally {
-        loading.style.display = 'none';
+        loading.hidden = true;
         btnContinuar.disabled = false;
     }
 });
 
 function translateStripeError(error) {
     if (!error) return "Ocorreu um erro inesperado no pagamento.";
-    
+
     // Mapeamento por código de erro (mais fiável)
     const codes = {
         'parameter_invalid_empty': "Por favor, preencha todos os campos obrigatórios.",
@@ -723,11 +712,11 @@ function translateStripeError(error) {
 
     // Mapeamento por mensagem (fallback para erros específicos como o do MB WAY)
     const msg = error.message || "";
-    
+
     if (msg.includes('payment_method_data[billing_details][phone]')) {
         return "O número de telefone é obrigatório para pagamentos via MB WAY.";
     }
-    
+
     if (msg.includes('The phone number provided is invalid')) {
         return "O número de telefone fornecido é inválido.";
     }
@@ -743,18 +732,18 @@ function translateStripeError(error) {
 }
 
 document.getElementById('btn-voltar').addEventListener('click', async () => {
-    loading.style.display = 'flex';
+    loading.hidden = false;
     try {
         await libertarReservaCheckout();
         hidePaymentError();
-        document.getElementById('passo-1').style.display = 'block';
+        document.getElementById('passo-1').hidden = false;
         document.getElementById('passo-2').hidden = true;
         passoAtual = 1;
         renderSum();
     } catch (e) {
         mostrarPopup(e.message, 'erro');
     } finally {
-        loading.style.display = 'none';
+        loading.hidden = true;
     }
 });
 
@@ -769,9 +758,9 @@ document.getElementById('btn-pagar').addEventListener('click', async () => {
         const errDiv = document.getElementById('payment-errors');
         errDiv.textContent = friendlyMsg;
         errDiv.hidden = false;
-        
+
         mostrarPopup(friendlyMsg, 'erro');
-        
+
         btn.disabled = false;
         renderSum();
     } else {
@@ -805,7 +794,7 @@ if (selectMoradaGuardada && CLIENTE_MORADAS.length) {
 }
 renderSum();
 
-})();
+});
 </script>
 
 <?php include 'templates/footer.php'; ?>

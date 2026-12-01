@@ -1,24 +1,20 @@
 // public/js/carrinho.js
 
-document.addEventListener("DOMContentLoaded", () => {
-  const escapeHtml = (str) =>
-    String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-
-  // Foto de um item do carrinho: aceita URL absoluto/relativo à raiz e, para carrinhos
-  // antigos guardados no browser, o nome do ficheiro simples (ex.: "abc123.jpg").
+// Fotos dos itens do carrinho. Fica fora do DOMContentLoaded porque o checkout
+// desenha o sumário ao arrancar e já precisa de window.cartImageUrl nessa altura.
+(() => {
   const FOTO_DEFAULT = "/public/images/default.jpg";
-  const safeImageUrl = (url) => {
+  const esc = (str) =>
+    String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[c]);
+
+  // Aceita URL absoluto/relativo à raiz e, para carrinhos antigos guardados no browser,
+  // o nome do ficheiro simples (ex.: "abc123.jpg"); sem foto válida usa a imagem por defeito.
+  window.cartImageUrl = (url) => {
     const val = String(url ?? "").trim();
-    if (/^(?:\/(?!\/)|https?:\/\/)/i.test(val)) return escapeHtml(val);
+    if (/^(?:\/(?!\/)|https?:\/\/)/i.test(val)) return esc(val);
     if (/^[\w.-]+\.(?:jpe?g|png|webp|avif|gif)$/i.test(val)) return "/public/images/" + encodeURIComponent(val);
     return FOTO_DEFAULT;
   };
-  window.cartImageUrl = safeImageUrl;
 
   // Se a foto de um item deixar de existir (produto editado/apagado depois de ir para o
   // carrinho), mostra a imagem por defeito em vez de uma imagem partida.
@@ -29,6 +25,17 @@ document.addEventListener("DOMContentLoaded", () => {
     img.dataset.fotoFallback = "1";
     img.src = FOTO_DEFAULT;
   }, true);
+})();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const escapeHtml = (str) =>
+    String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  const safeImageUrl = window.cartImageUrl;
 
   const canonicalizeSelecoes = (sel) => {
     if (!sel || typeof sel !== "object" || Array.isArray(sel)) return {};
@@ -149,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else document.body.style.overflow = "";
     }
   };
-  
+
   const getDadosEntregaEstimados = () => {
     try {
       return JSON.parse(localStorage.getItem("checkout_cliente_dados") || "{}");
@@ -291,7 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
     });
     sideCartItemsContainer.innerHTML = sideCartItemsHTML;
-    
+
     const totalPreco = totalPrecoCents / 100;
     const valorPortes = getPortesEstimados(totalPeso, totalPreco);
     const portesGratis = temPortesGratisEstimados(totalPreco);
@@ -339,9 +346,9 @@ document.addEventListener("DOMContentLoaded", () => {
         0,
       );
       contagemElemento.textContent = totalItems;
-      
+
       contagemElemento.style.display = ""; // Limpar inline style antigo se existir
-      
+
       if (totalItems > 0) {
         contagemElemento.classList.add("visivel");
       } else {
@@ -422,24 +429,24 @@ document.addEventListener("DOMContentLoaded", () => {
       imgToClone.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
       imgToClone.style.transition = `all ${CART_FLIGHT_DURATION}ms cubic-bezier(0.2, 0.8, 0.2, 1)`;
       imgToClone.style.pointerEvents = 'none';
-      
+
       const startRect = startElement.getBoundingClientRect();
       const endRect = iconCarrinhoHeader.getBoundingClientRect();
-      
+
       imgToClone.style.top = `${startRect.top + startRect.height / 2 - 30}px`;
       imgToClone.style.left = `${startRect.left + startRect.width / 2 - 30}px`;
-      
+
       document.body.appendChild(imgToClone);
-      
+
       // Force reflow
       imgToClone.getBoundingClientRect();
-      
+
       // Target
       imgToClone.style.top = `${endRect.top + endRect.height / 2 - 30}px`;
       imgToClone.style.left = `${endRect.left + endRect.width / 2 - 30}px`;
       imgToClone.style.transform = 'scale(0.1)';
       imgToClone.style.opacity = '0.5';
-      
+
       setTimeout(() => {
         if (document.body.contains(imgToClone)) {
             imgToClone.remove();
@@ -525,7 +532,7 @@ document.addEventListener("DOMContentLoaded", () => {
       totalPeso += (parseInt(item.peso_gramas, 10) || 0) * qty;
 
       let precoHTML = item.emPromocao
-        ? `<strong>€${number_format(item.preco, 2, ",", ".")} <del style="font-weight:400; color:#94a3b8; font-size:0.85rem; margin-left:5px;">€${number_format(item.precoOriginal, 2, ",", ".")}</del></strong>`
+        ? `<strong>€${number_format(item.preco, 2, ",", ".")} <del class="cart-preco-antigo">€${number_format(item.precoOriginal, 2, ",", ".")}</del></strong>`
         : `<strong>€${number_format(item.preco, 2, ",", ".")}</strong>`;
 
       let selecoesHTML = "";
