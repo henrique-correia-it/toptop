@@ -100,8 +100,13 @@ Options -Indexes
     # Sitemap XML padrão (serve sitemap.php internamente)
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
-    # Evita redirecionar POST para preservar dados do formulário (existente)
+    # Remove .php da barra de endereço apenas em páginas (GET).
+    # Assets (/public/, ex.: style.php) e endpoints ajax_*.php são servidos
+    # diretamente, sem 301, para evitar um pedido extra em cada carregamento.
+    # A condição THE_REQUEST tem de ficar em último lugar (fornece o %1).
     RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{REQUEST_URI} !^/public/ [NC]
+    RewriteCond %{REQUEST_URI} !(^|/)ajax_[^/]*\.php$ [NC]
     RewriteCond %{THE_REQUEST} /([^.]+)\.php [NC]
     RewriteRule ^ /%1 [R=301,L]
 
