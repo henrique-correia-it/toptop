@@ -19,17 +19,40 @@ window.debounce = window.debounce || function debounce(fn, delay) {
 // Coordenador de scroll-lock para múltiplos overlays/modais (evita conflitos de body.style.overflow)
 window.ttScrollLock = window.ttScrollLock || (function() {
     const locks = new Set();
+    let savedScrollY = 0;
+    let savedScrollX = 0;
+    let locked = false;
+
     return {
         lock: function(key) {
             locks.add(key || 'default');
+            if (locked) return;
+            locked = true;
+            savedScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+            savedScrollX = window.pageXOffset || document.documentElement.scrollLeft || 0;
             document.documentElement.classList.add('scroll-lock');
+            document.body.style.position = 'fixed';
+            document.body.style.top = '-' + savedScrollY + 'px';
+            document.body.style.left = '-' + savedScrollX + 'px';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
             document.body.style.overflow = 'hidden';
         },
         unlock: function(key) {
             locks.delete(key || 'default');
-            if (locks.size === 0) {
-                document.documentElement.classList.remove('scroll-lock');
-                document.body.style.overflow = '';
+            if (locks.size > 0 || !locked) return;
+            locked = false;
+            document.documentElement.classList.remove('scroll-lock');
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            document.body.style.overflow = '';
+            try {
+                window.scrollTo({ top: savedScrollY, left: savedScrollX, behavior: 'instant' });
+            } catch (_) {
+                window.scrollTo(savedScrollX, savedScrollY);
             }
         },
         isLocked: function() { return locks.size > 0; }

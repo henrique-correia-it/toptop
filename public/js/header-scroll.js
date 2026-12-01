@@ -82,6 +82,10 @@
             return;
         }
 
+        if (window.ttScrollLock && window.ttScrollLock.isLocked()) {
+            return;
+        }
+
         if (y <= 1) {
             if (trackingTop || header.classList.contains('is-hidden') || header.style.transform) {
                 finishAtTop();

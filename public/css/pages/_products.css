@@ -414,6 +414,7 @@ body.filtros-drawer-open .voltar-ao-topo-btn.ativo {
 
     .loja-container {
         grid-template-columns: 1fr;
+        gap: 0;
     }
 
     .pagina-produtos .produtos-grid {
