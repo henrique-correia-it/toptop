@@ -121,18 +121,7 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
         </div>
 
         <div class="modal-info">
-            <div class="produto-info-head">
-                <h1 id="modalNome"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h1>
-                <button type="button" id="partilharProdutoBtn" class="ui-btn ui-btn--ghost btn-partilhar-produto" title="Partilhar produto" aria-label="Partilhar produto">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="18" cy="5" r="3"></circle>
-                        <circle cx="6" cy="12" r="3"></circle>
-                        <circle cx="18" cy="19" r="3"></circle>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                </button>
-            </div>
+            <h1 id="modalNome"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h1>
             <p id="modalPreco"><?php if ($em_promocao): ?><del><?php echo $currency_symbol_esc . number_format($preco_normal, 2, ',', '.'); ?></del> <strong><?php echo $currency_symbol_esc . number_format($preco_promo, 2, ',', '.'); ?></strong><?php else: ?><?php echo $currency_symbol_esc . number_format($preco_seo, 2, ',', '.'); ?><?php endif; ?></p>
             <div class="produto-meta-info">
                 <span id="meta-referencia" class="meta-item" style="display: none;">
@@ -163,6 +152,12 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
                     </div>
                     <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'full' => true, 'disabled' => true]); ?>
                 </div>
+                <?php echo ui_button('Partilhar', [
+                    'id'    => 'partilharProdutoBtn',
+                    'class' => 'btn-partilhar-produto',
+                    'full'  => true,
+                    'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
+                ]); ?>
             </div>
         </div>
     </div>

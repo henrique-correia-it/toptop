@@ -526,16 +526,7 @@
     box-shadow: 0 18px 45px -28px rgba(18, 25, 38, 0.22);
 }
 
-.modal .produto-info-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-}
-
 .modal #modalNome {
-    flex: 1 1 auto;
-    min-width: 0;
     margin: 0;
     color: var(--tema-ink);
     font-family: var(--font-serif);
@@ -545,25 +536,6 @@
     letter-spacing: -0.015em;
     overflow-wrap: anywhere;
     text-align: left;
-}
-
-.modal .btn-partilhar-produto {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
-    padding: 0;
-    border: 1px solid var(--cor-borda-cartao);
-    border-radius: var(--radius-pill);
-    background: var(--cor-superficie-cartao);
-    color: var(--cor-cinza-escuro);
-    box-shadow: var(--sombra-subtil);
-}
-
-.modal .btn-partilhar-produto:hover:not(:disabled) {
-    border-color: var(--cor-preto-suave);
-    background: var(--cor-slate-100);
-    color: var(--cor-preto-suave);
 }
 
 .modal #modalPreco {
@@ -996,6 +968,11 @@
 
 .modal #adicionarCarrinhoBtn {
     min-height: 48px;
+}
+
+.modal .btn-partilhar-produto {
+    margin-top: 10px;
+    min-height: 44px;
 }
 
 .modal .detalhes-produto-acordeao .acordeao-header {

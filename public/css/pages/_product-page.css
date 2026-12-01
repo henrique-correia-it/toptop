@@ -174,16 +174,7 @@
     box-shadow: var(--sombra-subtil);
 }
 
-.pagina-produto-detalhe .produto-info-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-}
-
 .pagina-produto-detalhe .modal-info h1#modalNome {
-    flex: 1 1 auto;
-    min-width: 0;
     margin: 0;
     color: var(--tema-ink);
     font-family: var(--font-serif);
@@ -193,25 +184,6 @@
     letter-spacing: -0.015em;
     overflow-wrap: anywhere;
     text-align: left;
-}
-
-.pagina-produto-detalhe .btn-partilhar-produto {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
-    padding: 0;
-    border: 1px solid var(--cor-borda-cartao);
-    border-radius: var(--radius-pill);
-    background: var(--cor-superficie-cartao);
-    color: var(--cor-cinza-escuro);
-    box-shadow: var(--sombra-subtil);
-}
-
-.pagina-produto-detalhe .btn-partilhar-produto:hover:not(:disabled) {
-    border-color: var(--cor-preto-suave);
-    background: var(--cor-slate-100);
-    color: var(--cor-preto-suave);
 }
 
 .pagina-produto-detalhe .modal-info p#modalPreco {
@@ -422,6 +394,11 @@
 .pagina-produto-detalhe #adicionarCarrinhoBtn {
     width: 100%;
     min-height: 48px;
+}
+
+.pagina-produto-detalhe .btn-partilhar-produto {
+    margin-top: 10px;
+    min-height: 44px;
 }
 
 /* Related products */
