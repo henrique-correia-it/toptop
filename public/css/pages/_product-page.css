@@ -353,9 +353,78 @@
     text-transform: uppercase;
 }
 
-.pagina-produto-detalhe #btn-guia-tamanhos {
-    width: 100%;
-    margin: 0;
+.selecao-variacao-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.pagina-produto-detalhe .selecao-variacao .selecao-variacao-head label {
+    margin-bottom: 0;
+}
+
+.guia-tamanhos-fallback {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+}
+
+.btn-guia-tamanhos-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--cor-slate-600);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.btn-guia-tamanhos-link svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0.8;
+    transition: opacity 0.18s ease;
+}
+
+.btn-guia-tamanhos-link span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--cor-slate-300);
+    transition: text-decoration-color 0.18s ease;
+}
+
+.btn-guia-tamanhos-link:hover {
+    color: var(--cor-preto-suave);
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-guia-tamanhos-link:hover svg {
+    opacity: 1;
+}
+
+.btn-guia-tamanhos-link:hover span {
+    text-decoration-color: currentColor;
+}
+
+.btn-guia-tamanhos-link:focus-visible {
+    outline: 2px solid var(--cor-preto-suave);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
 }
 
 .pagina-produto-detalhe .modal-acoes-principais {

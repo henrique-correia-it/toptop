@@ -546,9 +546,8 @@
     background: transparent;
 }
 
-.modal #btn-guia-tamanhos {
-    width: 100%;
-    margin: 0;
+.modal .selecao-variacao .selecao-variacao-head label {
+    margin-bottom: 0;
 }
 
 .modal .detalhes-produto-acordeao {

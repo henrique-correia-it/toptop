@@ -225,14 +225,30 @@ document.addEventListener("DOMContentLoaded", function () {
       const descricaoAcordeao = escopo.querySelector(
         ".detalhes-produto-acordeao",
       );
-      const oldBtn = escopo.querySelector("#btn-guia-tamanhos");
-      if (oldBtn) oldBtn.remove();
-      if (guiaId && descricaoAcordeao) {
+      escopo
+        .querySelectorAll("#btn-guia-tamanhos, .guia-tamanhos-fallback")
+        .forEach((el) => el.remove());
+
+      modalNome.textContent = produtoData.nome;
+      modalDescricao.textContent = produtoData.descricao;
+      atualizarPreco(
+        parseFloat(produtoData.preco) || 0,
+        parseFloat(produtoData.precoPromocional) || 0,
+      );
+      renderizarGaleriaCompleta();
+      if (temAtributos) renderizarSeletoresDeAtributos(atributosDoProduto);
+
+      if (guiaId) {
         const btnGuia = document.createElement("button");
         btnGuia.type = "button";
         btnGuia.id = "btn-guia-tamanhos";
-        btnGuia.className = "ui-btn ui-btn--sm ui-btn--full";
-        btnGuia.textContent = "Guia de Tamanhos";
+        btnGuia.className = "btn-guia-tamanhos-link";
+        btnGuia.innerHTML =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>';
+        const spanGuia = document.createElement("span");
+        spanGuia.textContent = "Guia de tamanhos";
+        btnGuia.appendChild(spanGuia);
+
         btnGuia.addEventListener("click", async () => {
           const guiaModal = obterElementosGuia();
           if (!guiaModal) {
@@ -245,7 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           try {
             const response = await fetch(
-              `/ajax_get_guia_tamanho.php?id=${guiaId}&t=${Date.now()}`,
+              `/ajax_get_guia_tamanho.php?id=${encodeURIComponent(guiaId)}&t=${Date.now()}`,
             );
             const data = await response.json();
             if (!response.ok) {
@@ -269,20 +285,42 @@ document.addEventListener("DOMContentLoaded", function () {
             mostrarPopup("Erro ao carregar o guia.", "erro");
           }
         });
-        descricaoAcordeao.parentNode.insertBefore(
-          btnGuia,
-          descricaoAcordeao.nextSibling,
-        );
-      }
 
-      modalNome.textContent = produtoData.nome;
-      modalDescricao.textContent = produtoData.descricao;
-      atualizarPreco(
-        parseFloat(produtoData.preco) || 0,
-        parseFloat(produtoData.precoPromocional) || 0,
-      );
-      renderizarGaleriaCompleta();
-      if (temAtributos) renderizarSeletoresDeAtributos(atributosDoProduto);
+        const variacaoBlocos = Array.from(
+          variacoesContainer.querySelectorAll(".selecao-variacao"),
+        );
+        const blocoTamanho = variacaoBlocos.find((bloco) => {
+          const sel = bloco.querySelector("select[data-nome-atributo]");
+          const attr = sel ? String(sel.dataset.nomeAtributo || "") : "";
+          return /tamanho|tamanhos|medida|n[uú]mero|size/i.test(attr);
+        });
+        const labelTamanho = blocoTamanho
+          ? blocoTamanho.querySelector("label")
+          : null;
+
+        if (blocoTamanho && labelTamanho) {
+          const head = document.createElement("div");
+          head.className = "selecao-variacao-head";
+          blocoTamanho.insertBefore(head, labelTamanho);
+          head.appendChild(labelTamanho);
+          head.appendChild(btnGuia);
+        } else {
+          const fallbackWrap = document.createElement("div");
+          fallbackWrap.className = "guia-tamanhos-fallback";
+          fallbackWrap.appendChild(btnGuia);
+          const acoesPrincipais = blocoAcoes
+            ? blocoAcoes.querySelector(".modal-acoes-principais")
+            : null;
+          if (blocoAcoes && acoesPrincipais) {
+            blocoAcoes.insertBefore(fallbackWrap, acoesPrincipais);
+          } else if (descricaoAcordeao && descricaoAcordeao.parentNode) {
+            descricaoAcordeao.parentNode.insertBefore(
+              fallbackWrap,
+              descricaoAcordeao.nextSibling,
+            );
+          }
+        }
+      }
 
       // Lógica de pré-seleção UNIFICADA
       const filtrosParaPreencher = {};
@@ -451,6 +489,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (blocoAcoes) {
       blocoAcoes.classList.remove("sem-variacoes");
     }
+
+    escopo
+      .querySelectorAll("#btn-guia-tamanhos, .guia-tamanhos-fallback")
+      .forEach((el) => el.remove());
 
     if (relacionadosContainers) {
       relacionadosContainers.forEach((container) => (container.innerHTML = ""));
