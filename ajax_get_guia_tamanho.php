@@ -14,6 +14,7 @@ $stmt = $conn->prepare("SELECT titulo, conteudo FROM guias_tamanho WHERE id = ?"
 $stmt->bind_param("i", $guia_id);
 $stmt->execute();
 $guia = $stmt->get_result()->fetch_assoc();
+$stmt->close();
 
 if ($guia) {
     json_success(['guia' => $guia]);

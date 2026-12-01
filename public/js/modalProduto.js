@@ -41,6 +41,21 @@ document.addEventListener("DOMContentLoaded", function () {
   let modalAbortController = null;
   let modalRequestId = 0;
 
+  function obterSimboloMoeda() {
+    return (window.LOJA_BRAND && window.LOJA_BRAND.currencySymbol) || "€";
+  }
+
+  function construirUrlImagem(nomeFicheiro) {
+    const seguro = String(nomeFicheiro || "default.jpg");
+    return (
+      "/public/images/" +
+      seguro
+        .split("/")
+        .map((parte) => encodeURIComponent(parte))
+        .join("/")
+    );
+  }
+
   function obterElementosGuia() {
     const modalGuia = document.getElementById("modalGuiaTamanhos");
     const guiaTitulo = document.getElementById("guia-titulo");
@@ -161,15 +176,16 @@ document.addEventListener("DOMContentLoaded", function () {
       ? modal.querySelector(".modal-grid-conteudo")
       : null;
 
-    // --- INÍCIO DA CORREÇÃO: Ativa o spinner da imagem ---
-    if (zoomContainer) {
-      zoomContainer.classList.add("loading");
-    }
-    // --- FIM DA CORREÇÃO ---
-
     if (modal) {
+      if (zoomContainer) {
+        zoomContainer.classList.add("loading");
+      }
       modal.classList.add("ativo");
-      document.body.style.overflow = "hidden";
+      if (window.ttScrollLock) {
+        window.ttScrollLock.lock();
+      } else {
+        document.body.style.overflow = "hidden";
+      }
       estado.isModalOpen = true;
       if (modalConteudo) {
         modalConteudo.style.removeProperty("--modal-foto-rgb");
@@ -358,8 +374,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Se uma imagem foi determinada (pelo clique na grelha OU pelo URL na página do produto),
       // encontramos os atributos comuns a essa imagem.
-      // Se uma imagem foi determinada (pelo clique na grelha OU pelo URL na página do produto),
-      // encontramos os atributos comuns a essa imagem.
       if (imagemFiltrada) {
         // SÓ TENTA ADIVINHAR O ATRIBUTO SE OS FILTROS ESTAVAM ATIVOS
         if (filtrosEstavamAtivos) {
@@ -407,6 +421,9 @@ document.addEventListener("DOMContentLoaded", function () {
           );
           if (select) {
             select.value = estado.selecaoAtual[attr];
+            if (typeof window.uiRefreshSelect === "function") {
+              window.uiRefreshSelect(select);
+            }
           }
         }
       }
@@ -433,25 +450,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function renderizarRelacionados(produtos) {
     relacionadosContainers.forEach((container) => {
-      container.innerHTML = "";
+      container.textContent = "";
       if (produtos && produtos.length > 0) {
-        container.innerHTML = "<h4>Também pode gostar</h4>";
+        const heading = document.createElement("h4");
+        heading.textContent = "Também pode gostar";
+        container.appendChild(heading);
+
         const grid = document.createElement("div");
         grid.className = "produtos-relacionados-grid";
         produtos.forEach((p) => {
-          const slug = criar_slug(`${p.nome}-${p.id}`);
+          const nomeSeguro = String(p.nome || "");
+          const slug = p.slug || criar_slug(`${nomeSeguro}-${p.id}`);
           const link = document.createElement("a");
-          link.href = `/produto/${slug}`;
+          link.href = `/produto/${encodeURIComponent(slug)}`;
           link.className = "relacionado-item";
           link.dataset.slug = slug;
           link.dataset.id = p.id;
-          link.title = p.nome;
-          link.innerHTML = `<img src="/public/images/${p.foto_principal}" alt="${p.nome}" loading="lazy"><span>${p.nome}</span>`;
+          link.title = nomeSeguro;
+
+          const img = document.createElement("img");
+          img.src = construirUrlImagem(p.foto_principal || "default.jpg");
+          img.alt = nomeSeguro;
+          img.loading = "lazy";
+
+          const span = document.createElement("span");
+          span.textContent = nomeSeguro;
+
+          link.appendChild(img);
+          link.appendChild(span);
+
           link.addEventListener("click", (e) => {
-            if (window.matchMedia("(max-width: 768px)").matches) return;
+            if (!modal || window.matchMedia("(max-width: 768px)").matches) return;
             e.preventDefault();
             const produtoParaAbrir = document.querySelector(
-              `.produto[data-id='${p.id}']`,
+              `.produto[data-id='${CSS.escape(String(p.id))}']`,
             );
             if (produtoParaAbrir) {
               fecharModal(false);
@@ -488,10 +520,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const acordeaoItem = escopo.querySelector(".acordeao-item");
+    const acordeaoHeader = acordeaoItem
+      ? acordeaoItem.querySelector(".acordeao-header")
+      : null;
     const acordeaoConteudo = escopo.querySelector(".acordeao-conteudo");
     if (acordeaoItem && acordeaoConteudo) {
       acordeaoItem.classList.remove("ativo");
       acordeaoConteudo.style.maxHeight = null;
+      if (acordeaoHeader) {
+        acordeaoHeader.setAttribute("aria-expanded", "false");
+      }
     }
 
     const acoesPrincipaisContainer = escopo.querySelector(
@@ -518,25 +556,72 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderizarGaleriaCompleta() {
     if (estado.galeriaCompleta.length === 0) {
       modalImagemPrincipal.src = "/public/images/default.jpg";
-      modalThumbnails.innerHTML = "";
-      // --- INÍCIO DA CORREÇÃO: Remove o spinner se não há imagem ---
+      modalThumbnails.textContent = "";
       if (zoomContainer) {
         zoomContainer.classList.remove("loading");
       }
-      // --- FIM DA CORREÇÃO ---
       return;
     }
-    mudarImagemAtiva(estado.galeriaCompleta[0]); // Usa a função para carregar a primeira imagem
-    modalThumbnails.innerHTML = estado.galeriaCompleta
-      .map((foto, index) => {
-        const isAtiva = index === 0 ? "ativa" : "";
-        return `<img src="/public/images/${foto}" class="modal-thumbnail ${isAtiva}" data-foto-nome="${foto}">`;
-      })
-      .join("");
+
+    modalThumbnails.textContent = "";
+    const nomeProduto = estado.produtoAtual
+      ? String(estado.produtoAtual.dataset.nome || "Produto")
+      : "Produto";
+
+    estado.galeriaCompleta.forEach((foto, index) => {
+      const img = document.createElement("img");
+      img.src = construirUrlImagem(foto);
+      img.className = "modal-thumbnail" + (index === 0 ? " ativa" : "");
+      img.alt = `${nomeProduto} - imagem ${index + 1}`;
+      img.loading = "lazy";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `Ver imagem ${index + 1} de ${nomeProduto}`);
+      img.dataset.fotoNome = foto;
+      modalThumbnails.appendChild(img);
+    });
+
+    mudarImagemAtiva(estado.galeriaCompleta[0]);
   }
 
   function mudarImagemAtiva(nomeFicheiro) {
-    if (!nomeFicheiro || !modalImagemPrincipal) return;
+    if (!nomeFicheiro || !modalImagemPrincipal) {
+      if (zoomContainer) zoomContainer.classList.remove("loading");
+      return;
+    }
+
+    const thumbParaAtivar = modalThumbnails.querySelector(
+      `[data-foto-nome="${CSS.escape(nomeFicheiro)}"]`,
+    );
+    const novoSrc = thumbParaAtivar
+      ? thumbParaAtivar.src
+      : construirUrlImagem(nomeFicheiro);
+
+    if (thumbParaAtivar) {
+      escopo
+        .querySelectorAll(".modal-thumbnail")
+        .forEach((t) => t.classList.remove("ativa"));
+      thumbParaAtivar.classList.add("ativa");
+    }
+
+    let mesmaImagem = false;
+    try {
+      const resolvedNovoSrc = new URL(novoSrc, window.location.origin).href;
+      mesmaImagem =
+        Boolean(modalImagemPrincipal.src) &&
+        modalImagemPrincipal.src === resolvedNovoSrc &&
+        modalImagemPrincipal.complete &&
+        modalImagemPrincipal.naturalWidth > 0;
+    } catch (_) {
+      mesmaImagem = false;
+    }
+
+    if (mesmaImagem) {
+      if (zoomContainer) zoomContainer.classList.remove("loading");
+      modalImagemPrincipal.style.opacity = "1";
+      atualizarFundoModalPelaImagem();
+      return;
+    }
 
     if (zoomContainer) {
       zoomContainer.classList.add("loading");
@@ -563,18 +648,6 @@ document.addEventListener("DOMContentLoaded", function () {
     modalImagemPrincipal.addEventListener("load", onImageLoad);
     modalImagemPrincipal.addEventListener("error", onImageLoad);
 
-    const thumbParaAtivar = modalThumbnails.querySelector(
-      `[data-foto-nome="${CSS.escape(nomeFicheiro)}"]`,
-    );
-    const novoSrc = thumbParaAtivar
-      ? thumbParaAtivar.src
-      : `/public/images/${nomeFicheiro}`;
-    if (thumbParaAtivar) {
-      escopo
-        .querySelectorAll(".modal-thumbnail")
-        .forEach((t) => t.classList.remove("ativa"));
-      thumbParaAtivar.classList.add("ativa");
-    }
     modalImagemPrincipal.src = novoSrc;
     if (modalImagemPrincipal.complete && modalImagemPrincipal.naturalWidth > 0) {
       onImageLoad();
@@ -645,18 +718,44 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  modalThumbnails.addEventListener("keydown", (e) => {
+    if (
+      (e.key === "Enter" || e.key === " ") &&
+      e.target.classList.contains("modal-thumbnail")
+    ) {
+      e.preventDefault();
+      mudarImagemAtiva(e.target.dataset.fotoNome);
+    }
+  });
+
   function atualizarPreco(precoNormal, precoPromocional, variacaoPreco = null) {
+    const moeda = obterSimboloMoeda();
+    const temPromoBase =
+      precoPromocional > 0 && precoPromocional < precoNormal;
     const precoFinal =
       variacaoPreco > 0
         ? variacaoPreco
-        : precoPromocional > 0
+        : temPromoBase
           ? precoPromocional
           : precoNormal;
-    let precoOriginal =
-      variacaoPreco > 0 ? null : precoPromocional > 0 ? precoNormal : null;
-    modalPreco.innerHTML = precoOriginal
-      ? `<span class="preco-promocao"><del>€${number_format(precoOriginal, 2, ",", ".")} </del> <strong>€${number_format(precoFinal, 2, ",", ".")}</strong></span>`
-      : `€${number_format(precoFinal, 2, ",", ".")}`;
+    const precoOriginal =
+      variacaoPreco > 0 ? null : temPromoBase ? precoNormal : null;
+
+    modalPreco.textContent = "";
+    if (precoOriginal) {
+      const spanPromo = document.createElement("span");
+      spanPromo.className = "preco-promocao";
+      const del = document.createElement("del");
+      del.textContent = `${moeda}${number_format(precoOriginal, 2, ",", ".")}`;
+      const strong = document.createElement("strong");
+      strong.textContent = `${moeda}${number_format(precoFinal, 2, ",", ".")}`;
+      spanPromo.appendChild(del);
+      spanPromo.appendChild(document.createTextNode(" "));
+      spanPromo.appendChild(strong);
+      modalPreco.appendChild(spanPromo);
+    } else {
+      modalPreco.textContent = `${moeda}${number_format(precoFinal, 2, ",", ".")}`;
+    }
   }
 
   function renderizarSeletoresDeAtributos(atributosDoProduto) {
@@ -666,12 +765,15 @@ document.addEventListener("DOMContentLoaded", function () {
       if (Array.isArray(valores) && valores.length > 0) {
         const div = document.createElement("div");
         div.classList.add("selecao-variacao");
+        const selectId = `attr-select-${escopo.id || "pagina"}-${criar_slug(nomeAtributo)}`;
         const label = document.createElement("label");
+        label.htmlFor = selectId;
         label.textContent = `${nomeAtributo}:`;
 
         let selectWrapper;
         if (typeof window.uiCreateSelect === "function") {
           const created = window.uiCreateSelect({
+            id: selectId,
             placeholder: `Escolha um ${nomeAtributo.toLowerCase()}...`,
             options: valores,
             dataset: { nomeAtributo: nomeAtributo },
@@ -682,6 +784,7 @@ document.addEventListener("DOMContentLoaded", function () {
           selectWrapper = document.createElement("div");
           selectWrapper.classList.add("select-wrapper");
           const select = document.createElement("select");
+          select.id = selectId;
           select.classList.add("select-estilizado");
           select.dataset.nomeAtributo = nomeAtributo;
           const ph = document.createElement("option");
@@ -879,9 +982,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const precoPromoBase =
       parseFloat(estado.produtoAtual.dataset.precoPromocional) || 0;
     const precoVar = v.preco !== null && v.preco !== undefined ? parseFloat(v.preco) : 0;
+    const temPromoBase = precoPromoBase > 0 && precoPromoBase < precoBase;
     const precoFinal = precoVar > 0
       ? precoVar
-      : precoPromoBase > 0
+      : temPromoBase
         ? precoPromoBase
         : precoBase;
 
@@ -970,12 +1074,13 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
   function atualizarEstadoBotoesQty() {
-    const qty = parseInt(inputQuantidade.value, 10);
-    const max = parseInt(inputQuantidade.max, 10) || 1;
+    if (!inputQuantidade) return;
     const min = parseInt(inputQuantidade.min, 10) || 1;
+    const max = parseInt(inputQuantidade.max, 10) || 1;
+    const qty = parseInt(inputQuantidade.value, 10) || min;
 
-    btnMinus.disabled = qty <= min;
-    btnPlus.disabled = qty >= max;
+    if (btnMinus) btnMinus.disabled = qty <= min;
+    if (btnPlus) btnPlus.disabled = qty >= max;
   }
 
   seletorQuantidadeWrapper.addEventListener("click", (e) => {
@@ -1179,7 +1284,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     modal.classList.remove("ativo");
-    document.body.style.overflow = "";
+    if (window.ttScrollLock) {
+      window.ttScrollLock.unlock();
+    } else {
+      document.body.style.overflow = "";
+    }
     estado.isModalOpen = false;
 
     resetarModalParaEstadoInicial();

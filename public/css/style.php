@@ -25,6 +25,7 @@ $adminOnlyPartials = [
     'pages/_admin-produtos.css'        => true,
     'pages/_gerir_categorias.css'      => true,
     'pages/_home-editor.css'           => true,
+    'pages/_guia-tamanhos.css'         => true,
 ];
 
 // Parciais exclusivamente usados pelo painel de programador (/dev) — isolados para futura extração

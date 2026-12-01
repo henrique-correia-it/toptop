@@ -136,8 +136,9 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
             'cp_max' => (int)($_shipDefaults['cp_max'] ?? 8999),
         ]); ?>;
         window.LOJA_BRAND = <?php echo json_encode([
-            'name' => (string)brand('name'),
-            'slug' => (string)brand('slug', 'store'),
+            'name'           => (string)brand('name'),
+            'slug'           => (string)brand('slug', 'store'),
+            'currencySymbol' => (string)brand('currency_symbol', '€'),
         ]); ?>;
     </script>
     

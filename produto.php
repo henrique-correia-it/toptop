@@ -1,6 +1,10 @@
 <?php
 include __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/brand.php';
 require_once __DIR__ . '/config/url_helpers.php';
+
+$currency_symbol = (string)brand('currency_symbol', '€');
+$currency_symbol_esc = htmlspecialchars($currency_symbol, ENT_QUOTES, 'UTF-8');
 
 // --- PASSO A: Funções e Lógica de Dados (MOVIDO PARA O TOPO) ---
 // Extrai o caminho do URL e o ID
@@ -44,7 +48,7 @@ if ($produto) {
     if ($desc_limpa !== '') {
         $descricao_pagina = $desc_limpa;
     } else {
-        $descricao_pagina = 'Compra ' . $produto['nome'] . ' na ' . brand('name') . ' por €' . number_format($preco_seo, 2, ',', '.') . '. Envio rápido para Portugal e Europa.';
+        $descricao_pagina = 'Compra ' . $produto['nome'] . ' na ' . brand('name') . ' por ' . $currency_symbol . number_format($preco_seo, 2, ',', '.') . '. Envio rápido e entrega garantida.';
     }
 
     $head_extra  = '    <meta property="product:price:amount" content="' . $preco_seo_fmt . '">' . "\n";
@@ -61,7 +65,12 @@ if ($produto) {
 include __DIR__ . '/templates/header.php';
 
 if (!$produto) {
-    echo "<main class='pagina-produto-detalhe' style='text-align:center;'><p style='font-size: 1.2rem;'>Ups! O produto que procura não foi encontrado.</p></main>";
+    echo '<main class="pagina-produto-detalhe pagina-produto-detalhe--nao-encontrado">';
+    echo ui_empty_state('Ups! O produto que procura não foi encontrado.', [
+        'cta_label' => 'Voltar aos produtos',
+        'cta_href'  => '/produtos',
+    ]);
+    echo '</main>';
     include __DIR__ . '/templates/footer.php';
     exit;
 }
@@ -101,6 +110,18 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
     data-peso="<?php echo $produto['peso_gramas'] ?? 0; ?>"
     data-filtros-url='<?php echo $filtros_url_json; ?>'>
 
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Início</a>
+        <span class="separador" aria-hidden="true">/</span>
+        <a href="/produtos">Produtos</a>
+        <?php if (!empty($produto['categoria'])): ?>
+            <span class="separador" aria-hidden="true">/</span>
+            <a href="/produtos?categorias%5B%5D=<?php echo rawurlencode((string)$produto['categoria']); ?>"><?php echo htmlspecialchars((string)$produto['categoria'], ENT_QUOTES, 'UTF-8'); ?></a>
+        <?php endif; ?>
+        <span class="separador" aria-hidden="true">/</span>
+        <span class="atual" aria-current="page"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></span>
+    </nav>
+
     <div class="produto-detalhe-container">
         <div class="modal-galeria">
             <div class="zoom-container">
@@ -112,8 +133,19 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
         </div>
 
         <div class="modal-info">
-            <h1 id="modalNome"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h1>
-            <p id="modalPreco"><?php if ($em_promocao): ?><del>€<?php echo number_format($preco_normal, 2, ',', '.'); ?></del> <strong>€<?php echo number_format($preco_promo, 2, ',', '.'); ?></strong><?php else: ?>€<?php echo number_format($preco_seo, 2, ',', '.'); ?><?php endif; ?></p>
+            <div class="produto-info-head">
+                <h1 id="modalNome"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h1>
+                <button type="button" id="partilharProdutoBtn" class="ui-btn ui-btn--ghost btn-partilhar-produto" title="Partilhar produto" aria-label="Partilhar produto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                </button>
+            </div>
+            <p id="modalPreco"><?php if ($em_promocao): ?><del><?php echo $currency_symbol_esc . number_format($preco_normal, 2, ',', '.'); ?></del> <strong><?php echo $currency_symbol_esc . number_format($preco_promo, 2, ',', '.'); ?></strong><?php else: ?><?php echo $currency_symbol_esc . number_format($preco_seo, 2, ',', '.'); ?><?php endif; ?></p>
             <div class="produto-meta-info">
                 <span id="meta-referencia" class="meta-item" style="display: none;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
@@ -127,7 +159,7 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
             
             <div class="detalhes-produto-acordeao">
                 <div class="acordeao-item">
-                    <button class="acordeao-header">Descrição</button>
+                    <button type="button" class="acordeao-header" aria-expanded="false">Descrição</button>
                     <div class="acordeao-conteudo">
                         <p id="modalDescricao"><?php echo nl2br(htmlspecialchars((string)($produto['descricao'] ?? ''), ENT_QUOTES, 'UTF-8')); ?></p>
                     </div>
@@ -150,10 +182,10 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
     <div id="produtosRelacionadosContainer" class="produtos-relacionados-container"></div>
 <?php
 $imagens_ld = array_values(array_map(
-    fn($img) => $base_url . '/public/images/' . rawurlencode($img),
-    !empty($imagens) ? $imagens : (array)($produto['foto_principal'] ?? [])
+    fn($img) => brand_url('/public/images/' . rawurlencode((string)$img)),
+    !empty($imagens) ? $imagens : [$foto_principal_segura]
 ));
-$url_canonica_abs = $base_url . '/produto/' . $slug_produto;
+$url_canonica_abs = brand_url('/produto/' . $slug_produto);
 
 $product_ld = [
     '@type' => 'Product',
@@ -183,8 +215,8 @@ if (!empty($produto['categoria'])) {
 }
 
 $breadcrumb_items = [
-    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => $base_url . '/'],
-    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Produtos', 'item' => $base_url . '/produtos'],
+    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => brand_url('/')],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Produtos', 'item' => brand_url('/produtos')],
 ];
 $pos = 3;
 if (!empty($produto['categoria'])) {
@@ -192,7 +224,7 @@ if (!empty($produto['categoria'])) {
         '@type' => 'ListItem',
         'position' => $pos++,
         'name' => $produto['categoria'],
-        'item' => $base_url . '/produtos?categorias%5B%5D=' . rawurlencode($produto['categoria']),
+        'item' => brand_url('/produtos?categorias%5B%5D=' . rawurlencode($produto['categoria'])),
     ];
 }
 $breadcrumb_items[] = [
@@ -218,7 +250,7 @@ $schema_graph = [
     </script>
 </main>
 
-<script src="/public/js/modalProduto.js?v=<?php echo isset($asset_v) ? $asset_v : (@filemtime(__DIR__ . '/public/js/modalProduto.js') ?: '1'); ?>"></script>
+<script src="/public/js/modalProduto.js?v=<?php echo isset($versao_global) ? $versao_global : (@filemtime(__DIR__ . '/public/js/modalProduto.js') ?: '1'); ?>"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // --- LÓGICA DO ACORDEÃO DE DESCRIÇÃO ---
@@ -226,8 +258,9 @@ document.addEventListener('DOMContentLoaded', function() {
         header.addEventListener('click', () => {
             const item = header.parentElement;
             const content = item.querySelector('.acordeao-conteudo');
-            item.classList.toggle('ativo');
-            if (item.classList.contains('ativo')) {
+            const ativo = item.classList.toggle('ativo');
+            header.setAttribute('aria-expanded', ativo ? 'true' : 'false');
+            if (ativo) {
                 // Usa scrollHeight para obter a altura total do conteúdo
                 content.style.maxHeight = content.scrollHeight + "px";
             } else {
