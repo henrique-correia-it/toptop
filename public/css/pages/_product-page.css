@@ -450,6 +450,10 @@
     flex-shrink: 0;
 }
 
+.pagina-produto-detalhe .modal-acoes-principais.seletor-visivel .ui-qty {
+    height: 100%;
+}
+
 .pagina-produto-detalhe #adicionarCarrinhoBtn {
     width: 100%;
     min-height: 48px;
@@ -582,7 +586,7 @@
 
     .pagina-produto-detalhe .modal-acoes-principais.seletor-visivel .ui-qty {
         --ui-qty-btn-size: 34px;
-        --ui-qty-val-width: 32px;
+        --ui-qty-val-width: 30px;
     }
 
     .pagina-produto-detalhe #adicionarCarrinhoBtn {

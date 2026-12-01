@@ -382,7 +382,7 @@ main:has(.select-wrapper.is-open),
    3. INPUTS GLOBAIS REFINADOS
    ========================================================================== */
 input[type="text"],
-input[type="number"],
+input[type="number"]:not(.ui-qty__input),
 input[type="email"],
 input[type="password"],
 textarea {
@@ -394,7 +394,7 @@ textarea {
     color: var(--cor-preto);
 }
 
-input:focus,
+input:not(.ui-qty__input):focus,
 textarea:focus {
     border-color: var(--cor-preto);
     box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);

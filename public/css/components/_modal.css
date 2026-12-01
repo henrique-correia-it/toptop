@@ -315,6 +315,10 @@
     flex-shrink: 0;
 }
 
+.modal-acoes-principais.seletor-visivel .ui-qty {
+    height: 100%;
+}
+
 /* --- INÍCIO DA CORREÇÃO PARA PRODUTOS SEM ATRIBUTOS --- */
 .bloco-acoes-compra.sem-variacoes {
     background-color: transparent;
@@ -913,7 +917,7 @@
 
     .modal .modal-acoes-principais.seletor-visivel .ui-qty {
         --ui-qty-btn-size: 34px;
-        --ui-qty-val-width: 32px;
+        --ui-qty-val-width: 30px;
     }
 
     .modal #adicionarCarrinhoBtn {

@@ -8,7 +8,7 @@ form label {
 }
 
 form input[type="text"],
-form input[type="number"],
+form input[type="number"]:not(.ui-qty__input),
 form input[type="password"],
 form input[type="email"],
 form input[type="tel"],
@@ -27,7 +27,7 @@ form textarea {
     resize: none;
 }
 
-form input:focus, form textarea:focus {
+form input:not(.ui-qty__input):focus, form textarea:focus {
     outline: none;
     border-color: var(--cor-texto);
     box-shadow: 0 0 0 3px rgba(28, 28, 28, 0.1);
