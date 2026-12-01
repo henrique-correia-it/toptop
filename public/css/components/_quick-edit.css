@@ -234,9 +234,14 @@ dialog.ui-dialog .qe-card {
     .qe-btns {
         flex-wrap: wrap;
     }
-    #guia-conteudo th,
+    #guia-conteudo th {
+        padding: 10px 8px;
+        font-size: 0.64rem;
+        letter-spacing: 0.04em;
+        white-space: normal;
+    }
     #guia-conteudo td {
-        padding: 10px 12px;
+        padding: 10px 8px;
         font-size: 0.82rem;
     }
 }
