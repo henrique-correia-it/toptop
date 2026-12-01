@@ -110,18 +110,6 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
     data-peso="<?php echo $produto['peso_gramas'] ?? 0; ?>"
     data-filtros-url='<?php echo $filtros_url_json; ?>'>
 
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Início</a>
-        <span class="separador" aria-hidden="true">/</span>
-        <a href="/produtos">Produtos</a>
-        <?php if (!empty($produto['categoria'])): ?>
-            <span class="separador" aria-hidden="true">/</span>
-            <a href="/produtos?categorias%5B%5D=<?php echo rawurlencode((string)$produto['categoria']); ?>"><?php echo htmlspecialchars((string)$produto['categoria'], ENT_QUOTES, 'UTF-8'); ?></a>
-        <?php endif; ?>
-        <span class="separador" aria-hidden="true">/</span>
-        <span class="atual" aria-current="page"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></span>
-    </nav>
-
     <div class="produto-detalhe-container">
         <div class="modal-galeria">
             <div class="zoom-container">
