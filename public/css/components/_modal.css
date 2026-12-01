@@ -609,14 +609,9 @@
     gap: 12px;
 }
 
-.modal #adicionarCarrinhoBtn {
-    width: 100%;
-}
-
 .modal #btn-guia-tamanhos {
     width: 100%;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin: 0;
 }
 
 .modal .seletor-quantidade {
@@ -631,7 +626,7 @@
 
 .modal .seletor-quantidade .input-wrapper {
     height: 46px;
-    border-radius: 999px;
+    border-radius: var(--button-radius);
     border-color: var(--cor-slate-300);
 }
 
@@ -975,9 +970,7 @@
 }
 
 .modal #adicionarCarrinhoBtn {
-    min-height: 50px;
-    border-radius: 999px;
-    box-shadow: 0 12px 26px rgba(16, 24, 39, 0.12);
+    min-height: 48px;
 }
 
 .modal .detalhes-produto-acordeao .acordeao-header {

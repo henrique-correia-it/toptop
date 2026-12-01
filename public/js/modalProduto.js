@@ -276,11 +276,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (oldBtn) oldBtn.remove();
       if (guiaId && descricaoAcordeao) {
         const btnGuia = document.createElement("button");
+        btnGuia.type = "button";
         btnGuia.id = "btn-guia-tamanhos";
-        btnGuia.className = "ui-btn ui-btn--sm";
+        btnGuia.className = "ui-btn ui-btn--sm ui-btn--full";
         btnGuia.textContent = "Guia de Tamanhos";
-        btnGuia.style.marginTop = "8px";
-        btnGuia.style.marginBottom = "15px";
         btnGuia.addEventListener("click", async () => {
           const guiaModal = obterElementosGuia();
           if (!guiaModal) {

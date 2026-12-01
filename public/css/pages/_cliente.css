@@ -288,41 +288,7 @@ main.cliente-area-page {
 }
 
 /* --- BOTÃ•ES TIPO PÃLULA (PADRÃƒO SITE) --- */
-.btn-premium {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 32px;
-    border: 1px solid var(--cor-cta-bg);
-    border-radius: 99px;
-    background: var(--cor-cta-bg);
-    color: var(--cor-cta-texto);
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
 
-.btn-premium:hover {
-    background: var(--cor-cta-hover);
-    border-color: var(--cor-cta-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.btn-premium-secondary {
-    background: var(--cor-branco);
-    color: var(--cor-texto);
-    border-color: var(--cor-slate-200);
-}
-
-.btn-premium-secondary:hover {
-    background: var(--cor-slate-50);
-    border-color: var(--cor-slate-300);
-}
 
 /* =============================================
    LAYOUT PRINCIPAL DA ÃREA DE CLIENTE
@@ -624,36 +590,18 @@ main.cliente-area-page {
     margin-bottom: 0;
 }
 
-.cliente-panel-head a {
+.cliente-panel-head a:not(.ui-btn) {
     color: var(--cor-slate-500);
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
     padding: 6px 14px;
     border: 1px solid var(--cor-slate-200);
-    border-radius: 99px;
+    border-radius: var(--button-radius);
     transition: all 0.15s ease;
 }
 
-.cliente-panel-head a.btn-track-primary {
-    background: var(--cor-preto);
-    color: var(--cor-branco);
-    border-color: var(--cor-preto);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.78rem;
-    padding: 8px 16px;
-}
-
-.cliente-panel-head a.btn-track-primary:hover {
-    background: var(--cor-cinza-escuro);
-    border-color: var(--cor-cinza-escuro);
-    color: var(--cor-branco) !important;
-    transform: translateY(-1px);
-}
-
-.cliente-panel-head a:hover {
+.cliente-panel-head a:not(.ui-btn):hover {
     background: var(--cor-slate-50);
     border-color: var(--cor-slate-300);
     color: var(--cor-gray-900);
@@ -788,27 +736,6 @@ main.cliente-area-page {
     align-items: center;
     justify-content: center;
     gap: 8px;
-}
-
-.btn-track-mini {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 34px;
-    padding: 0 12px;
-    background: var(--cor-preto);
-    color: var(--cor-branco);
-    border-radius: 99px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.btn-track-mini:hover {
-    background: var(--cor-cinza-escuro);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .order-icon-btn {

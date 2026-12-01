@@ -513,17 +513,19 @@ include 'templates/header.php';
 
             </form>
 
-            <div class="filtros-mobile-footer">
-                <?php echo ui_button('Limpar', [
-                    'href'    => '/produtos',
-                    'variant' => 'default',
-                    'id'      => 'filtro-acoes-limpar-mobile',
-                    'class'   => 'filtros-mobile-clear-btn',
-                    'attrs'   => [
-                        'data-clear-filters' => true,
-                        'hidden'             => $total_filtros_ativos <= 0,
-                    ],
-                ]); ?>
+            <div class="filtros-mobile-footer<?php echo $total_filtros_ativos > 0 ? ' has-clear' : ''; ?>" id="filtros-mobile-footer">
+                <div class="filtros-mobile-clear-wrap">
+                    <?php echo ui_button('Limpar', [
+                        'href'    => '/produtos',
+                        'variant' => 'default',
+                        'id'      => 'filtro-acoes-limpar-mobile',
+                        'class'   => 'filtros-mobile-clear-btn',
+                        'attrs'   => [
+                            'aria-hidden' => $total_filtros_ativos > 0 ? 'false' : 'true',
+                            'tabindex'    => $total_filtros_ativos > 0 ? '0' : '-1',
+                        ],
+                    ]); ?>
+                </div>
                 <?php echo ui_button('Ver produtos', [
                     'variant' => 'primary',
                     'full'    => true,
@@ -599,7 +601,7 @@ include 'templates/header.php';
                             <label for="modalQuantidade">Quantidade:</label>
                             <?php echo ui_qty_stepper(1, ['variant' => 'product', 'id' => 'modalQuantidade', 'min' => 1, 'max' => 10]); ?>
                         </div>
-                        <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'class' => 'add-btn', 'disabled' => true]); ?>
+                        <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'full' => true, 'disabled' => true]); ?>
                     </div>
                 </div>
             </div>
@@ -696,6 +698,8 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
         const botaoFiltrosMobile = document.querySelector('.botao-filtros-mobile');
         const fecharFiltrosBtn = document.getElementById('fechar-filtros-btn');
         const aplicarFiltrosMobileBtn = document.getElementById('aplicar-filtros-mobile-btn');
+        const filtrosMobileFooter = document.getElementById('filtros-mobile-footer');
+        const filtrosMobileClearBtn = document.getElementById('filtro-acoes-limpar-mobile');
         const filtrosCountBadge = document.getElementById('filtros-count-badge');
         const clearFilterElements = document.querySelectorAll('[data-clear-filters]');
 
@@ -714,6 +718,14 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
             clearFilterElements.forEach(el => {
                 el.hidden = total <= 0;
             });
+            if (filtrosMobileFooter) {
+                const temFiltros = total > 0;
+                filtrosMobileFooter.classList.toggle('has-clear', temFiltros);
+                if (filtrosMobileClearBtn) {
+                    filtrosMobileClearBtn.setAttribute('aria-hidden', temFiltros ? 'false' : 'true');
+                    filtrosMobileClearBtn.tabIndex = temFiltros ? 0 : -1;
+                }
+            }
         }
 
         function atualizarProdutos(pagina = 1) {

@@ -415,42 +415,6 @@
 .pagina-info .form-actions {
     margin-top: 1.6rem;
 }
-.pagina-info .button.add-btn,
-.pagina-info .form-actions .add-btn,
-.pagina-info .form-actions button[type="submit"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .55rem;
-    width: 100%;
-    padding: 1rem 2.4rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--i-ink);
-    color: var(--cor-branco);
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 18px 40px -20px rgba(28, 28, 28, .55);
-    transition: transform .45s var(--i-ease), background .35s ease;
-}
-.pagina-info .button.add-btn:hover,
-.pagina-info .form-actions .add-btn:hover {
-    background: var(--i-accent);
-    transform: translateY(-3px);
-}
-.pagina-info .button.add-btn::after,
-.pagina-info .form-actions .add-btn::after {
-    content: "\2192";
-    display: inline-block;
-    transition: transform .35s var(--i-ease);
-}
-.pagina-info .button.add-btn:hover::after,
-.pagina-info .form-actions .add-btn:hover::after {
-    transform: translateX(4px);
-}
 
 .pagina-info .auth-message.error {
     margin-bottom: 1.2rem;
@@ -480,8 +444,7 @@
 @media (prefers-reduced-motion: reduce) {
     .info-premium { animation: none; }
     .pagina-info .info-card:hover,
-    .pagina-info .info-card:hover h3 svg,
-    .pagina-info .button.add-btn:hover { transform: none; }
+    .pagina-info .info-card:hover h3 svg { transform: none; }
 }
 
 /* ===================================================================

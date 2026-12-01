@@ -340,8 +340,7 @@
 
 .pagina-produto-detalhe #btn-guia-tamanhos {
     width: 100%;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin: 0;
 }
 
 .pagina-produto-detalhe > .produtos-relacionados-container {
@@ -631,9 +630,7 @@
 
 .pagina-produto-detalhe #adicionarCarrinhoBtn {
     width: 100%;
-    min-height: 50px;
-    border-radius: 999px;
-    box-shadow: 0 12px 26px rgba(16, 24, 39, 0.12);
+    min-height: 48px;
 }
 
 .pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-header {

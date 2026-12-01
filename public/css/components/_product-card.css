@@ -119,36 +119,43 @@
 }
 
 .btn-adicionar-rapido {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: var(--font-sans);
-    font-weight: 500;
+    font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    border-radius: var(--radius-btn);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    border-radius: var(--button-radius);
+    text-transform: none;
+    letter-spacing: 0;
     text-align: center;
     position: absolute;
     bottom: 15px;
     left: 50%;
     width: 85%;
-    padding: 14px 10px;
-    font-size: 0.85rem;
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: var(--text-sm);
     z-index: 5;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.94);
     color: var(--cor-texto);
-    border: 1px solid var(--cor-borda-subtil);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid var(--button-border);
+    box-shadow: var(--sombra-subtil);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
     transform: translateX(-50%) translateY(10px);
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-adicionar-rapido:hover {
-    background-color: var(--cor-texto);
-    color: var(--cor-branco);
-    border-color: var(--cor-texto);
+    background-color: var(--cor-cta-bg);
+    color: var(--cor-cta-texto);
+    border-color: var(--cor-cta-bg);
+    box-shadow: var(--button-hover-shadow);
 }
 
 

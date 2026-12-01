@@ -1302,9 +1302,14 @@ if (!function_exists('ui_customer_orders_table')) {
                     ['attrs' => ['data-label' => 'Estado'], 'html' => '<span class="order-status status-' . ui_e($estadoClass) . '">' . ui_e($estado) . '</span>'],
                     ['attrs' => ['data-label' => 'Total'], 'class' => 'is-money', 'html' => '<strong class="order-total">' . ui_e($fmtMoney($total)) . '</strong>'],
                     ['class' => 'is-action', 'html' => '<div class="order-actions-cell">'
-                        . '<a href="/estado_encomenda?id=' . $id . '&amp;token=' . urlencode($token) . '" class="btn-track-mini" title="Rastrear Encomenda">'
-                        . '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>'
-                        . '<span>Tracking</span></a>'
+                        . ui_button('Tracking', [
+                            'href'    => '/estado_encomenda?id=' . $id . '&token=' . urlencode($token),
+                            'variant' => 'primary',
+                            'size'    => 'sm',
+                            'class'   => 'btn-track-mini',
+                            'title'   => 'Rastrear Encomenda',
+                            'icon'    => '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>',
+                        ])
                         . '<a href="/minha-conta/encomenda?id=' . $id . '" class="order-icon-btn" aria-label="Ver detalhes da encomenda #' . $id . '">'
                         . '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>'
                         . '</a></div>'],
