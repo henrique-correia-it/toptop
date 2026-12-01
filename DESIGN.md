@@ -206,7 +206,7 @@ Every UI element on the site MUST be composed from these **16 minimal composable
 - `ui_tabs($tabs, $activeKey)`: Pill tab bar with optional badge counts.
 - `ui_accordion($title, $bodyHtml)`: Native `<details>` collapsible panel.
 - `ui_progress_bar($percent, $tone)`: Accessible `role="progressbar"` (`uso_armazenamento.php`).
-- `ui_qty_stepper($value, $opts)`: `- / input / +` quantity selector.
+- `ui_qty_stepper($value, $opts)`: Canonical `.ui-qty` quantity selector (`md` 48px for product detail/modal, `sm` 34px for cart/side-cart/checkout), paired with JS helper `window.uiQtyStepperHtml()`.
 - `ui_kv_list($items)`: Icon + label + value metadata list.
 
 ---

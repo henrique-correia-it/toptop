@@ -1585,27 +1585,37 @@ if (!function_exists('ui_spinner')) {
 if (!function_exists('ui_qty_stepper')) {
     function ui_qty_stepper(int $value = 1, array $opts = []): string
     {
-        $min  = (int)($opts['min'] ?? 1);
-        $max  = isset($opts['max']) ? (int)$opts['max'] : null;
-        $id   = (string)($opts['id'] ?? '');
-        $name = (string)($opts['name'] ?? '');
+        $min      = (int)($opts['min'] ?? 1);
+        $max      = isset($opts['max']) ? (int)$opts['max'] : null;
+        $id       = (string)($opts['id'] ?? '');
+        $name     = (string)($opts['name'] ?? '');
+        $label    = (string)($opts['label'] ?? 'Quantidade');
+        $readonly = (($opts['variant'] ?? '') === 'product') || !empty($opts['readonly']);
 
-        if (($opts['variant'] ?? '') === 'product') {
-            return '<div class="' . ui_e(trim('input-wrapper ' . ($opts['class'] ?? ''))) . '">'
-                . '<button type="button" class="btn-qty" data-action="minus">-</button>'
-                . '<input type="number"' . ($id !== '' ? ' id="' . ui_e($id) . '"' : '') . ($name !== '' ? ' name="' . ui_e($name) . '"' : '')
-                . ' value="' . $value . '" min="' . $min . '"' . ($max !== null ? ' max="' . $max . '"' : '') . ' readonly>'
-                . '<button type="button" class="btn-qty" data-action="plus">+</button>'
-                . '</div>';
+        $classes = ['ui-qty'];
+        if (($opts['size'] ?? '') === 'sm') {
+            $classes[] = 'ui-qty--sm';
+        }
+        if (!empty($opts['full'])) {
+            $classes[] = 'ui-qty--full';
+        }
+        if (!empty($opts['class'])) {
+            $classes[] = (string)$opts['class'];
         }
 
-        $nameAttr = $name !== '' ? $name : 'quantidade';
-        return '<div class="' . ui_e(trim('cart-qty-editor ui-qty ' . ($opts['class'] ?? ''))) . '">'
-            . '<button type="button" class="qty-btn" data-action="dec" aria-label="Diminuir quantidade">&minus;</button>'
-            . '<input type="number" class="ui-qty__input" name="' . ui_e($nameAttr) . '"'
+        $minusSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+        $plusSvg  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+        return '<div class="' . ui_e(trim(implode(' ', $classes))) . '" role="group" aria-label="' . ui_e($label) . '">'
+            . '<button type="button" class="ui-qty__btn" data-action="minus" aria-label="Diminuir quantidade">' . $minusSvg . '</button>'
+            . '<input type="number" class="ui-qty__input"'
             . ($id !== '' ? ' id="' . ui_e($id) . '"' : '')
-            . ' value="' . $value . '" min="' . $min . '"' . ($max !== null ? ' max="' . $max . '"' : '') . '>'
-            . '<button type="button" class="qty-btn" data-action="inc" aria-label="Aumentar quantidade">+</button>'
+            . ($name !== '' ? ' name="' . ui_e($name) . '"' : '')
+            . ' value="' . $value . '" min="' . $min . '"'
+            . ($max !== null ? ' max="' . $max . '"' : '')
+            . ($readonly ? ' readonly' : '')
+            . ' aria-label="' . ui_e($label) . '">'
+            . '<button type="button" class="ui-qty__btn" data-action="plus" aria-label="Aumentar quantidade">' . $plusSvg . '</button>'
             . '</div>';
     }
 }

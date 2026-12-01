@@ -598,7 +598,6 @@ include 'templates/header.php';
                     <div id="variacoesContainer" class="variacoes-container"></div>
                     <div class="modal-acoes-principais">
                         <div class="seletor-quantidade">
-                            <label for="modalQuantidade">Quantidade:</label>
                             <?php echo ui_qty_stepper(1, ['variant' => 'product', 'id' => 'modalQuantidade', 'min' => 1, 'max' => 10]); ?>
                         </div>
                         <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'full' => true, 'disabled' => true]); ?>

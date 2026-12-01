@@ -1585,21 +1585,124 @@ table.is-sorting {
 }
 
 /* ── 15. QTY STEPPER (.ui-qty) ── */
-.ui-qty__input {
-    width: 42px;
-    text-align: center;
-    border: none;
+.ui-qty {
+    --ui-qty-height: 48px;
+    --ui-qty-btn-size: 40px;
+    --ui-qty-val-width: 40px;
+    --ui-qty-radius: var(--button-radius, 14px);
+    display: inline-grid;
+    grid-template-columns: var(--ui-qty-btn-size) minmax(var(--ui-qty-val-width), 1fr) var(--ui-qty-btn-size);
+    align-items: center;
+    height: var(--ui-qty-height);
+    padding: 3px;
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--ui-qty-radius);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--button-shadow);
+    box-sizing: border-box;
+    user-select: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ui-qty:hover {
+    border-color: var(--cor-slate-300);
+}
+
+.ui-qty:focus-within {
+    border-color: var(--cor-preto-suave);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+.ui-qty__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-qty-radius) - 4px);
     background: transparent;
+    color: var(--cor-slate-600);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.ui-qty__btn:hover:not(:disabled) {
+    background: var(--cor-slate-100);
+    color: var(--cor-preto-suave);
+}
+
+.ui-qty__btn:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.ui-qty__btn:focus-visible {
+    outline: 2px solid var(--cor-preto-suave);
+    outline-offset: -2px;
+}
+
+.ui-qty__btn:disabled {
+    color: var(--cor-slate-300);
+    background: transparent;
+    cursor: not-allowed;
+}
+
+.ui-qty__btn svg {
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.ui-qty__input,
+.ui-qty__value {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cor-preto-suave);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
     font-weight: 600;
-    font-size: var(--text-sm);
-    color: var(--cor-texto);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    line-height: 1;
     -moz-appearance: textfield;
+}
+
+.ui-qty__input:focus {
+    outline: none;
 }
 
 .ui-qty__input::-webkit-inner-spin-button,
 .ui-qty__input::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+.ui-qty--sm {
+    --ui-qty-height: 34px;
+    --ui-qty-btn-size: 28px;
+    --ui-qty-val-width: 26px;
+    --ui-qty-radius: var(--radius-input, 10px);
+    padding: 2px;
+}
+
+.ui-qty--sm .ui-qty__btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.ui-qty--sm .ui-qty__input,
+.ui-qty--sm .ui-qty__value {
+    font-size: 0.85rem;
+}
+
+.ui-qty--full {
+    width: 100%;
 }
 
 /* ── 16. KEY-VALUE LIST (.ui-kv-list) ── */

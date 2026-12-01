@@ -41,7 +41,8 @@
     height: 108px;
 }
 
-/* Empurra o qty-editor para baixo dentro da coluna de aÃ§Ãµes */
+/* Empurra o qty-editor para baixo dentro da coluna de ações */
+.pagina-carrinho .item-carrinho .ui-qty,
 .pagina-carrinho .item-carrinho .cart-qty-editor {
     margin-top: auto;
 }

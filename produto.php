@@ -146,8 +146,7 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
                 <div id="variacoesContainer" class="variacoes-container"></div>
 
                 <div class="modal-acoes-principais">
-                    <div class="seletor-quantidade" >
-                        <label for="modalQuantidade">Quantidade:</label>
+                    <div class="seletor-quantidade">
                         <?php echo ui_qty_stepper(1, ['variant' => 'product', 'id' => 'modalQuantidade', 'min' => 1, 'max' => 10]); ?>
                     </div>
                     <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'full' => true, 'disabled' => true]); ?>

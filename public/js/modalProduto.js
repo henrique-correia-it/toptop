@@ -1019,24 +1019,26 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   seletorQuantidadeWrapper.addEventListener("click", (e) => {
-    if (e.target.matches(".btn-qty:not(:disabled)")) {
-      const action = e.target.dataset.action;
-      let qty = parseInt(inputQuantidade.value, 10);
-      const max = parseInt(inputQuantidade.max, 10);
+    const btn = e.target.closest(".ui-qty__btn:not(:disabled), .btn-qty:not(:disabled)");
+    if (!btn) return;
 
-      if (action === "plus" && qty < max) {
-        inputQuantidade.value = qty + 1;
-      } else if (action === "minus" && qty > 1) {
-        inputQuantidade.value = qty - 1;
-      }
+    const action = btn.dataset.action;
+    let qty = parseInt(inputQuantidade.value, 10) || 1;
+    const max = parseInt(inputQuantidade.max, 10) || 1;
+    const min = parseInt(inputQuantidade.min, 10) || 1;
 
-      inputQuantidade.classList.add("qty-updated");
-      setTimeout(() => {
-        inputQuantidade.classList.remove("qty-updated");
-      }, 200);
-
-      atualizarEstadoBotoesQty();
+    if (action === "plus" && qty < max) {
+      inputQuantidade.value = qty + 1;
+    } else if (action === "minus" && qty > min) {
+      inputQuantidade.value = qty - 1;
     }
+
+    inputQuantidade.classList.add("qty-updated");
+    setTimeout(() => {
+      inputQuantidade.classList.remove("qty-updated");
+    }, 200);
+
+    atualizarEstadoBotoesQty();
   });
 
   if (inputQuantidade) {

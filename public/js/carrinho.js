@@ -241,11 +241,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const hasStock = item.stock !== undefined && item.stock !== null && item.stock !== "" && Number.isFinite(Number(item.stock));
       const isMaxStock = hasStock && qty >= Number(item.stock);
       const isMinStock = qty <= 1;
-      const quantidadeHTML = `
-                <div class="cart-qty-editor">
-                    <button class="qty-btn" onclick="diminuirQuantidade(${index})" ${isMinStock ? "disabled" : ""}>-</button>
-                    <span class="cart-qty-val">${parseInt(item.quantidade, 10) || 1}</span>
-                    <button class="qty-btn" onclick="aumentarQuantidade(${index})" ${isMaxStock ? "disabled" : ""}>+</button>
+      const qtyVal = parseInt(item.quantidade, 10) || 1;
+      const quantidadeHTML = typeof window.uiQtyStepperHtml === "function"
+        ? window.uiQtyStepperHtml({
+            value: qtyVal,
+            size: "sm",
+            minDisabled: isMinStock,
+            maxDisabled: isMaxStock,
+            onDec: `diminuirQuantidade(${index})`,
+            onInc: `aumentarQuantidade(${index})`,
+          })
+        : `
+                <div class="ui-qty ui-qty--sm" role="group" aria-label="Quantidade">
+                    <button type="button" class="ui-qty__btn" data-action="minus" aria-label="Diminuir quantidade" onclick="diminuirQuantidade(${index})" ${isMinStock ? "disabled" : ""}>-</button>
+                    <span class="ui-qty__value">${qtyVal}</span>
+                    <button type="button" class="ui-qty__btn" data-action="plus" aria-label="Aumentar quantidade" onclick="aumentarQuantidade(${index})" ${isMaxStock ? "disabled" : ""}>+</button>
                 </div>
             `;
 
@@ -518,12 +528,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const hasStock = item.stock !== undefined && item.stock !== null && item.stock !== "" && Number.isFinite(Number(item.stock));
       const isMaxStock = hasStock && qty >= Number(item.stock);
       const isMinStock = qty <= 1;
+      const qtyVal = parseInt(item.quantidade, 10) || 1;
 
-      const quantidadeHTML = `
-        <div class="cart-qty-editor">
-            <button class="qty-btn" onclick="diminuirQuantidade(${index})" ${isMinStock ? "disabled" : ""}>-</button>
-            <span class="cart-qty-val">${parseInt(item.quantidade, 10) || 1}</span>
-            <button class="qty-btn" onclick="aumentarQuantidade(${index})" ${isMaxStock ? "disabled" : ""}>+</button>
+      const quantidadeHTML = typeof window.uiQtyStepperHtml === "function"
+        ? window.uiQtyStepperHtml({
+            value: qtyVal,
+            size: "sm",
+            minDisabled: isMinStock,
+            maxDisabled: isMaxStock,
+            onDec: `diminuirQuantidade(${index})`,
+            onInc: `aumentarQuantidade(${index})`,
+          })
+        : `
+        <div class="ui-qty ui-qty--sm" role="group" aria-label="Quantidade">
+            <button type="button" class="ui-qty__btn" data-action="minus" aria-label="Diminuir quantidade" onclick="diminuirQuantidade(${index})" ${isMinStock ? "disabled" : ""}>-</button>
+            <span class="ui-qty__value">${qtyVal}</span>
+            <button type="button" class="ui-qty__btn" data-action="plus" aria-label="Aumentar quantidade" onclick="aumentarQuantidade(${index})" ${isMaxStock ? "disabled" : ""}>+</button>
         </div>
       `;
 

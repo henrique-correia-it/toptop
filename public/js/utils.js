@@ -501,6 +501,26 @@ function number_format(number, decimals, dec_point, thousands_sep) {
         return { wrapper: wrapper, select: select };
     };
 
+    // Helper global para renderizar o seletor de quantidade canónico (.ui-qty) em JS
+    window.uiQtyStepperHtml = function(opts = {}) {
+        const val = parseInt(opts.value, 10) || 1;
+        const sizeCls = opts.size === 'sm' ? ' ui-qty--sm' : '';
+        const extraCls = opts.className ? ' ' + String(opts.className).trim() : '';
+        const label = window.escapeHtml(opts.label || 'Quantidade');
+        const decAttr = opts.onDec ? ' onclick="' + window.escapeHtml(opts.onDec) + '"' : '';
+        const incAttr = opts.onInc ? ' onclick="' + window.escapeHtml(opts.onInc) + '"' : '';
+        const minDis = opts.minDisabled ? ' disabled' : '';
+        const maxDis = opts.maxDisabled ? ' disabled' : '';
+        const minusSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+        const plusSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+        return '<div class="ui-qty' + sizeCls + extraCls + '" role="group" aria-label="' + label + '">'
+            + '<button type="button" class="ui-qty__btn" data-action="minus" aria-label="Diminuir quantidade"' + decAttr + minDis + '>' + minusSvg + '</button>'
+            + '<span class="ui-qty__value" aria-live="polite">' + val + '</span>'
+            + '<button type="button" class="ui-qty__btn" data-action="plus" aria-label="Aumentar quantidade"' + incAttr + maxDis + '>' + plusSvg + '</button>'
+            + '</div>';
+    };
+
     const inicializarTodos = function(root) {
         if (!root || !root.querySelectorAll) return;
         root.querySelectorAll('.select-wrapper select').forEach(inicializarCustomSelect);

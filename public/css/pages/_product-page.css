@@ -359,36 +359,26 @@
 }
 
 .pagina-produto-detalhe .modal-acoes-principais {
-    gap: 12px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
 }
 
 .pagina-produto-detalhe .seletor-quantidade {
-    width: 100%;
-    min-width: 0;
-}
-
-.pagina-produto-detalhe .seletor-quantidade .input-wrapper {
-    border-color: var(--cor-borda-cartao);
-    background-color: var(--cor-superficie-cartao);
-}
-
-.pagina-produto-detalhe .seletor-quantidade .input-wrapper:hover {
-    border-color: var(--cor-preto-suave);
+    display: none;
 }
 
 .pagina-produto-detalhe .modal-acoes-principais.seletor-visivel {
     display: grid;
-    grid-template-columns: minmax(150px, auto) minmax(0, 1fr);
-    align-items: end;
-    gap: 14px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
 }
 
 .pagina-produto-detalhe .modal-acoes-principais.seletor-visivel .seletor-quantidade {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    max-height: none;
-    margin-bottom: 0;
+    display: inline-flex;
+    align-items: stretch;
+    flex-shrink: 0;
 }
 
 .pagina-produto-detalhe #adicionarCarrinhoBtn {
@@ -516,12 +506,19 @@
         font-size: clamp(1.75rem, 8.5vw, 2.35rem);
     }
 
-    .pagina-produto-detalhe .modal-acoes-principais {
-        flex-direction: column;
+    .pagina-produto-detalhe .modal-acoes-principais.seletor-visivel {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px;
     }
 
-    .pagina-produto-detalhe .modal-acoes-principais.seletor-visivel {
-        grid-template-columns: 1fr;
+    .pagina-produto-detalhe .modal-acoes-principais.seletor-visivel .ui-qty {
+        --ui-qty-btn-size: 34px;
+        --ui-qty-val-width: 32px;
+    }
+
+    .pagina-produto-detalhe #adicionarCarrinhoBtn {
+        padding-inline: 12px;
+        font-size: 0.84rem;
     }
 
     .pagina-produto-detalhe .bloco-acoes-compra,

@@ -416,13 +416,24 @@ function renderSum() {
         if (passoAtual === 1) {
             const isMin = it.quantidade <= 1;
             const isMax = it.stock && it.quantidade >= it.stock;
+            const qtyVal = parseInt(it.quantidade, 10) || 1;
+            const qtyHTML = (typeof window.uiQtyStepperHtml === 'function')
+                ? window.uiQtyStepperHtml({
+                    value: qtyVal,
+                    size: 'sm',
+                    minDisabled: isMin,
+                    maxDisabled: isMax,
+                    onDec: `window.updateQtyCheckout(${idx}, -1)`,
+                    onInc: `window.updateQtyCheckout(${idx}, 1)`,
+                  })
+                : `<div class="ui-qty ui-qty--sm" role="group" aria-label="Quantidade">
+                    <button type="button" class="ui-qty__btn" data-action="minus" aria-label="Diminuir quantidade" onclick="window.updateQtyCheckout(${idx}, -1)" ${isMin ? 'disabled' : ''}>-</button>
+                    <span class="ui-qty__value">${qtyVal}</span>
+                    <button type="button" class="ui-qty__btn" data-action="plus" aria-label="Aumentar quantidade" onclick="window.updateQtyCheckout(${idx}, 1)" ${isMax ? 'disabled' : ''}>+</button>
+                </div>`;
             acoesHTML = `
                 <button type="button" class="btn-close-unified remover-item-btn" onclick="window.updateQtyCheckout(${idx}, -999)" title="Remover item">&times;</button>
-                <div class="cart-qty-editor">
-                    <button class="qty-btn" onclick="window.updateQtyCheckout(${idx}, -1)" ${isMin ? 'disabled' : ''}>-</button>
-                    <span class="cart-qty-val">${it.quantidade}</span>
-                    <button class="qty-btn" onclick="window.updateQtyCheckout(${idx}, 1)" ${isMax ? 'disabled' : ''}>+</button>
-                </div>`;
+                ${qtyHTML}`;
         } else {
             acoesHTML = `<div style="height: 32px;"></div><span style="font-size: .82rem; color: #64748b; font-weight: 600; margin-bottom: 4px;">Qtd: ${it.quantidade}</span>`;
         }
