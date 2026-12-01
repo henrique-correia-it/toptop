@@ -291,31 +291,51 @@
     border: 1px solid var(--cor-borda-subtil); margin-bottom: 25px;
 }
 
-/* Ações de compra e seletor de quantidade (.ui-qty) inline com o CTA */
+/* Ações de compra e seletor de quantidade (.ui-qty) com entrada fluida inline */
 .modal-acoes-principais {
+    --qty-slot-width: 118px;
     display: flex;
     align-items: stretch;
     gap: 0;
 }
 
 .seletor-quantidade {
-    display: none;
-}
-
-.modal-acoes-principais.seletor-visivel {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    display: flex;
     align-items: stretch;
-    gap: 10px;
+    flex: 0 0 0px;
+    min-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-right: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translateX(-8px) scale(0.96);
+    transition:
+        flex-basis 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-right 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.36s;
 }
 
 .modal-acoes-principais.seletor-visivel .seletor-quantidade {
-    display: inline-flex;
-    align-items: stretch;
-    flex-shrink: 0;
+    flex-basis: var(--qty-slot-width);
+    margin-right: 10px;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    transition:
+        flex-basis 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-right 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease 0.06s,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
 }
 
-.modal-acoes-principais.seletor-visivel .ui-qty {
+.seletor-quantidade .ui-qty {
+    width: var(--qty-slot-width);
+    flex-shrink: 0;
     height: 100%;
 }
 
@@ -856,6 +876,9 @@
 }
 
 .modal #adicionarCarrinhoBtn {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
     min-height: 48px;
 }
 
@@ -910,12 +933,15 @@
         border-radius: var(--radius-card);
     }
 
-    .modal .modal-acoes-principais.seletor-visivel {
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 8px;
+    .modal .modal-acoes-principais {
+        --qty-slot-width: 106px;
     }
 
-    .modal .modal-acoes-principais.seletor-visivel .ui-qty {
+    .modal .modal-acoes-principais.seletor-visivel .seletor-quantidade {
+        margin-right: 8px;
+    }
+
+    .modal .seletor-quantidade .ui-qty {
         --ui-qty-btn-size: 34px;
         --ui-qty-val-width: 30px;
     }
