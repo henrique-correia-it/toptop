@@ -103,66 +103,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function obterCorMediaImagem(img) {
-    if (!img || !img.naturalWidth || !img.naturalHeight) return null;
-
-    const tamanho = 32;
-    const canvas = document.createElement("canvas");
-    canvas.width = tamanho;
-    canvas.height = tamanho;
-
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return null;
-
-    try {
-      ctx.drawImage(img, 0, 0, tamanho, tamanho);
-      const pixels = ctx.getImageData(0, 0, tamanho, tamanho).data;
-      let rTotal = 0;
-      let gTotal = 0;
-      let bTotal = 0;
-      let pesoTotal = 0;
-
-      for (let i = 0; i < pixels.length; i += 4) {
-        const alpha = pixels[i + 3];
-        if (alpha < 128) continue;
-
-        const r = pixels[i];
-        const g = pixels[i + 1];
-        const b = pixels[i + 2];
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-        const saturacao = max === 0 ? 0 : (max - min) / max;
-        const luminosidade = (r + g + b) / 3;
-        const extremo = luminosidade > 246 || luminosidade < 18 ? 0.25 : 1;
-        const peso = (0.2 + saturacao * saturacao) * extremo;
-
-        rTotal += r * peso;
-        gTotal += g * peso;
-        bTotal += b * peso;
-        pesoTotal += peso;
-      }
-
-      if (!pesoTotal) return null;
-
-      return [
-        Math.round(rTotal / pesoTotal),
-        Math.round(gTotal / pesoTotal),
-        Math.round(bTotal / pesoTotal),
-      ];
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function atualizarFundoModalPelaImagem() {
-    if (!modal || !modalConteudo || !modalImagemPrincipal) return;
-
-    const cor = obterCorMediaImagem(modalImagemPrincipal);
-    if (cor) {
-      modalConteudo.style.setProperty("--modal-foto-rgb", cor.join(", "));
-    }
-  }
-
   window.abrirModalProduto = async function (
     elementoProduto,
     imagemPreSelecionada = null,
@@ -187,9 +127,6 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.style.overflow = "hidden";
       }
       estado.isModalOpen = true;
-      if (modalConteudo) {
-        modalConteudo.style.removeProperty("--modal-foto-rgb");
-      }
       if (modalLoadingOverlay) modalLoadingOverlay.classList.add("ativo");
       if (modalGridConteudo) modalGridConteudo.style.visibility = "hidden";
       scrollModalParaTopo();
@@ -619,7 +556,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (mesmaImagem) {
       if (zoomContainer) zoomContainer.classList.remove("loading");
       modalImagemPrincipal.style.opacity = "1";
-      atualizarFundoModalPelaImagem();
       return;
     }
 
@@ -642,7 +578,6 @@ document.addEventListener("DOMContentLoaded", function () {
         zoomContainer.classList.remove("loading");
       }
       modalImagemPrincipal.style.opacity = "1";
-      atualizarFundoModalPelaImagem();
     };
     modalImagemPrincipal._currentLoadHandler = onImageLoad;
     modalImagemPrincipal.addEventListener("load", onImageLoad);

@@ -842,28 +842,19 @@
 
 /* Product modal polish */
 .modal {
-    --product-surface: color-mix(in srgb, var(--tema-superficie) 94%, var(--cor-fundo-pagina) 6%);
-    --product-surface-soft: color-mix(in srgb, var(--tema-superficie) 88%, var(--cor-fundo-pagina) 12%);
-    --product-line: color-mix(in srgb, var(--tema-linha) 82%, transparent);
-    --product-shadow: 0 24px 70px rgba(16, 24, 39, 0.14);
-    background:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 42%),
-        rgba(16, 24, 39, 0.52);
+    background: rgba(16, 24, 39, 0.52);
 }
 
 .modal-conteudo {
     --product-modal-inline-gap: clamp(18px, 2.8vw, 30px);
     width: min(94vw, 1120px);
     padding: clamp(46px, 4vw, 52px) var(--product-modal-inline-gap) clamp(20px, 3vw, 32px);
-    border: 0;
-    border-radius: 24px;
-    background:
-        radial-gradient(circle at 18% 8%, rgba(var(--modal-foto-rgb, 250, 248, 244), 0.32) 0%, rgba(var(--modal-foto-rgb, 250, 248, 244), 0.18) 28%, transparent 58%),
-        linear-gradient(135deg, rgba(var(--modal-foto-rgb, 250, 248, 244), 0.16) 0%, transparent 46%),
-        var(--cor-fundo-pagina, var(--cor-fundo));
-    box-shadow: 0 30px 90px rgba(16, 24, 39, 0.28);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-fundo-pagina);
+    box-shadow: 0 28px 80px rgba(16, 24, 39, 0.24);
     scrollbar-gutter: auto;
-    transition: background 0.35s ease, transform 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
 .modal-grid-conteudo {
@@ -898,12 +889,10 @@
     align-items: center;
     justify-content: center;
     aspect-ratio: 4 / 5;
-    border: 0;
-    border-radius: 22px;
-    background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.22)),
-        var(--product-surface-soft);
-    box-shadow: var(--product-shadow);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-slate-100);
+    box-shadow: var(--sombra-subtil);
 }
 
 .modal #modalImagemPrincipal {
@@ -915,8 +904,10 @@
 }
 
 .modal .modal-thumbnail {
-    border: 0;
-    box-shadow: 0 6px 16px rgba(16, 24, 39, 0.04);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-md);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--sombra-subtil);
 }
 
 .modal .modal-thumbnail.ativa,
@@ -926,29 +917,33 @@
     box-shadow: 0 10px 24px rgba(16, 24, 39, 0.14);
 }
 
+.modal .modal-thumbnail:focus-visible {
+    outline: 2px solid var(--cor-preto-suave);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
 .modal .modal-info {
     gap: 16px;
-    border-color: var(--product-line);
-    border-radius: 22px;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.38)),
-        var(--product-surface);
-    box-shadow: 0 22px 58px -32px rgba(16, 24, 39, 0.28);
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--sombra-subtil);
 }
 
 .modal .meta-item {
-    border-color: var(--product-line);
-    background: color-mix(in srgb, var(--product-surface) 82%, var(--cor-branco) 18%);
+    border-color: var(--cor-borda-cartao);
+    background-color: var(--cor-superficie-cartao);
 }
 
 .modal .seletor-quantidade .input-wrapper {
-    border-color: var(--product-line);
-    background-color: color-mix(in srgb, var(--cor-branco) 88%, var(--cor-fundo-pagina) 12%);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+    border-color: var(--cor-borda-cartao);
+    background-color: var(--cor-superficie-cartao);
+    box-shadow: none;
 }
 
 .modal .seletor-quantidade .input-wrapper:hover {
-    border-color: color-mix(in srgb, var(--cor-texto) 20%, var(--product-line));
+    border-color: var(--cor-preto-suave);
 }
 
 .modal .modal-acoes-principais.seletor-visivel {
@@ -983,18 +978,27 @@
     color: var(--cor-texto);
 }
 
+.modal .produtos-relacionados-container {
+    border-top: 1px solid var(--cor-divisor-pagina);
+}
+
 .modal .modal-related-footer .relacionado-item {
-    border-color: var(--product-line);
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42)),
-        var(--product-surface);
+    border-color: var(--cor-borda-cartao);
+    border-radius: var(--radius-card);
+    background: var(--cor-superficie-cartao);
+    box-shadow: var(--sombra-subtil);
+}
+
+.modal .modal-related-footer .relacionado-item:hover {
+    border-color: var(--cor-preto-suave);
+    box-shadow: var(--sombra-media);
 }
 
 @media (max-width: 820px) {
     .modal-conteudo {
         width: min(96vw, 660px);
         padding: 48px 18px 22px;
-        border-radius: 20px;
+        border-radius: var(--radius-card);
     }
 
     .modal-grid-conteudo {
@@ -1009,10 +1013,10 @@
 @media (max-width: 520px) {
     .modal-conteudo {
         width: 100%;
-        border-radius: 20px 20px 0 0;
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
     }
 
     .modal .zoom-container {
-        border-radius: 18px;
+        border-radius: var(--radius-card);
     }
 }
