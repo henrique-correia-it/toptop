@@ -1011,6 +1011,11 @@ if (!function_exists('ui_table')) {
 
         $sortCfg    = is_array($opts['sort'] ?? null) ? $opts['sort'] : null;
         $clientSort = !empty($opts['client_sort']);
+        // 'striped' => true: linhas alternadas, para tabelas de consulta (valores lidos
+        // na horizontal). Listas de registos com ações/seleção ficam sem riscas.
+        if (!empty($opts['striped'])) {
+            $tableClass = trim($tableClass . ' ui-table--striped');
+        }
         $tableAttrs = ['class' => $tableClass];
         if ($clientSort && !$sortCfg) {
             $tableAttrs['data-client-sort'] = '1';

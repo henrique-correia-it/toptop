@@ -95,16 +95,16 @@
     transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .table-wrapper.sel-mode tbody tr[data-id]:hover td {
-    background: #f0f7ff;
+    background: var(--cor-info-bg);
 }
 .table-wrapper.sel-mode tbody tr[data-id]:hover td:first-child {
-    box-shadow: inset 3px 0 0 #93c5fd;
+    box-shadow: inset 3px 0 0 var(--cor-info-alert-borda);
 }
 .table-wrapper.sel-mode tbody tr.selecionado td {
-    background: #dbeafe !important;
+    background: var(--cor-info-borda) !important;
 }
 .table-wrapper.sel-mode tbody tr.selecionado td:first-child {
-    box-shadow: inset 4px 0 0 #2563eb;
+    box-shadow: inset 4px 0 0 var(--cor-info);
 }
 .table-wrapper.sel-mode .acoes-tabela {
     pointer-events: none;

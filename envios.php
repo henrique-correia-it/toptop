@@ -125,7 +125,7 @@ function formatPrice($price, $iso) {
                             echo ui_table(
                                 [translateTerm('weight', $iso), translateTerm('cost', $iso)],
                                 $regraRows,
-                                ['wrap_class' => 'portes-tabela-wrapper', 'table_class' => 'portes-tabela', 'client_sort' => true]
+                                ['wrap_class' => 'portes-tabela-wrapper', 'table_class' => 'portes-tabela', 'client_sort' => true, 'striped' => true]
                             );
                             ?>
                         </div>

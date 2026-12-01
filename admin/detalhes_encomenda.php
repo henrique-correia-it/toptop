@@ -328,7 +328,7 @@ include '../templates/header.php';
                     ['label' => 'Total', 'class' => 'cell-right'],
                 ],
                 $itemRows,
-                ['wrap_class' => 'table-wrapper', 'table_class' => 'admin-table tabela-itens-encomenda']
+                ['wrap_class' => 'table-wrapper', 'table_class' => 'admin-table tabela-itens-encomenda', 'striped' => true]
             );
             ?>
             <div class="detalhes-card-sumario">

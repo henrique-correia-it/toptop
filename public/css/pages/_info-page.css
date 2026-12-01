@@ -263,7 +263,12 @@
     color: var(--i-ink);
 }
 .portes-tabela tr:last-child td { border-bottom: none; }
-.portes-tabela tr:hover td { background: var(--tema-tinte); }
+.portes-tabela tr:hover td { background: color-mix(in srgb, var(--tema-linha) 70%, transparent); }
+/* Riscas no tom do tema (ui_table striped); o acordeão já tem fundo --tema-tinte */
+.portes-tabela.ui-table--striped {
+    --ui-table-stripe: color-mix(in srgb, var(--tema-linha) 35%, transparent);
+    --ui-table-stripe-hover: color-mix(in srgb, var(--tema-linha) 70%, transparent);
+}
 
 .badge-pais {
     display: inline-flex;

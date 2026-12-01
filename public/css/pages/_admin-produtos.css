@@ -41,8 +41,6 @@
 }
 
 /* ── Page Specific ── */
-.sel-mode .tabela-produtos tbody tr:hover { background: #f5f9ff; }
-.sel-mode .tabela-produtos tbody tr.selecionado { background: #dbeafe; }
 
 .prod-foto-wrap img {
     display: block;

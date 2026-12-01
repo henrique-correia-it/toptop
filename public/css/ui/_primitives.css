@@ -1066,6 +1066,16 @@ button.ui-badge {
     background: var(--cor-slate-50);
 }
 
+/* Variante com riscas: ui_table(..., ['striped' => true]).
+   Cores ajustáveis por contexto com --ui-table-stripe / --ui-table-stripe-hover. */
+.ui-table--striped tbody tr:nth-child(even) td {
+    background: var(--ui-table-stripe, var(--cor-slate-50));
+}
+
+.ui-table--striped tbody tr:hover td {
+    background: var(--ui-table-stripe-hover, var(--cor-slate-100));
+}
+
 /* Tipografia unificada em todas as células de dados das tabelas da app */
 .admin-table td:not(.attr-subrow-cell):not(.portes-subrow-cell):not(.email-subrow-cell),
 .ui-table td,
