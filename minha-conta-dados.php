@@ -108,7 +108,6 @@ include __DIR__ . '/templates/header.php';
         <section class="cliente-content">
             <div class="cliente-page-head">
                 <h1>Dados pessoais</h1>
-                <p>Atualiza os dados usados para preencher o checkout.</p>
             </div>
 
             <?php if ($erro): ?>

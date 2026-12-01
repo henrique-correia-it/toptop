@@ -70,9 +70,8 @@ function formatPrice($price, $iso) {
 
 <main class="pagina-info info-premium">
     <?php echo ui_page_header('Portes e Envios', [
-        'layout'   => 'editorial',
-        'kicker'   => 'Entregas',
-        'subtitle' => 'Consulta as nossas tarifas de envio por país e peso. Entregas rápidas e seguras em toda a Europa.',
+        'layout' => 'editorial',
+        'kicker' => 'Entregas',
     ]); ?>
 
     <?php if ($portes_gratis_ativo): ?>

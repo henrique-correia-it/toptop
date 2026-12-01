@@ -215,7 +215,6 @@ $portes_por_pais = $portes_js ?? [];
         <section class="cliente-content">
             <div class="cliente-page-head">
                 <h1>Moradas</h1>
-                <p>Estas moradas podem ser usadas rapidamente no checkout.</p>
             </div>
 
             <?php if ($erro): ?>

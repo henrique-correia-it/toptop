@@ -28,7 +28,6 @@ include __DIR__ . '/templates/header.php';
         <section class="cliente-content">
             <div class="cliente-page-head">
                 <h1>Minha conta</h1>
-                <p>Bem-vindo de volta, <?php echo htmlspecialchars(explode(' ', $cliente['nome'])[0]); ?>. Aqui está o resumo da tua conta.</p>
             </div>
 
             <div class="cliente-grid">

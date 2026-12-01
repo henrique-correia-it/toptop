@@ -45,7 +45,6 @@ include 'templates/header.php';
     <?php echo ui_page_header('Consultar Encomenda', [
         'layout'     => 'editorial',
         'kicker'     => 'Acompanhamento',
-        'subtitle'   => 'Insira o número da sua encomenda e o email utilizado na compra para aceder à página de acompanhamento.',
         'extra_html' => is_cliente_logged_in() ? '<p><a href="/minha-conta/encomendas">Ver encomendas da minha conta</a></p>' : '',
     ]); ?>
 

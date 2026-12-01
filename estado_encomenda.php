@@ -275,9 +275,8 @@ $data_formatada_pt = sprintf(
 <div class="acomp-wrap">
 
     <?php echo ui_page_header('Encomenda #' . (int)$encomenda_id, [
-        'layout'   => 'editorial',
-        'kicker'   => 'Acompanhamento',
-        'subtitle' => 'Realizada em ' . $data_formatada_pt,
+        'layout' => 'editorial',
+        'kicker' => 'Acompanhamento',
     ]); ?>
 
     <!-- ── TIMELINE ── -->

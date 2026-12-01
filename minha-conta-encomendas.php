@@ -26,7 +26,6 @@ include __DIR__ . '/templates/header.php';
         <section class="cliente-content">
             <div class="cliente-page-head">
                 <h1>Encomendas</h1>
-                <p>Acompanha o estado, tracking e detalhes das tuas compras.</p>
             </div>
             <div class="cliente-panel">
                 <div class="cliente-panel-head">

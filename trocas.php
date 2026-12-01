@@ -74,12 +74,10 @@ $troca_icone = function ($chave) use ($troca_icones, $troca_icone_default) {
 
 <main class="pagina-info info-premium<?php echo $ed ? ' troca-editavel' : ''; ?>"<?php echo $ed ? ' data-troca-editor' : ''; ?>>
     <?php echo ui_page_header((string)$trocas['titulo'], [
-        'layout'         => 'editorial',
-        'kicker'         => (string)$trocas['kicker'],
-        'subtitle'       => (string)$trocas['intro'],
-        'kicker_attrs'   => $ed ? ['data-field' => 'kicker', 'contenteditable' => 'true', 'data-placeholder' => 'Kicker (ex: Apoio ao Cliente)'] : [],
-        'title_attrs'    => $ed ? ['data-field' => 'titulo', 'contenteditable' => 'true', 'data-placeholder' => 'Título da página'] : [],
-        'subtitle_attrs' => $ed ? ['data-field' => 'intro', 'contenteditable' => 'true', 'data-placeholder' => 'Texto introdutório'] : [],
+        'layout'       => 'editorial',
+        'kicker'       => (string)$trocas['kicker'],
+        'kicker_attrs' => $ed ? ['data-field' => 'kicker', 'contenteditable' => 'true', 'data-placeholder' => 'Kicker (ex: Apoio ao Cliente)'] : [],
+        'title_attrs'  => $ed ? ['data-field' => 'titulo', 'contenteditable' => 'true', 'data-placeholder' => 'Título da página'] : [],
     ]); ?>
 
     <div class="info-grid">
@@ -312,7 +310,7 @@ $troca_icone = function ($chave) use ($troca_icones, $troca_icone_default) {
         }
 
         // Campos de uma só linha: Enter confirma (não insere quebra).
-        if (e.target.closest('.troca-card-title, [data-field="kicker"], [data-field="titulo"], [data-field="intro"]')) {
+        if (e.target.closest('.troca-card-title, [data-field="kicker"], [data-field="titulo"]')) {
             e.preventDefault();
             e.target.blur();
         }
@@ -331,7 +329,7 @@ $troca_icone = function ($chave) use ($troca_icones, $troca_icone_default) {
         return {
             kicker: txt('[data-field="kicker"]'),
             titulo: txt('[data-field="titulo"]'),
-            intro: txt('[data-field="intro"]'),
+            intro: '',
             cards,
         };
     }

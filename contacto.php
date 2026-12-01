@@ -67,10 +67,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <main class="pagina-contacto">
 
     <?php echo ui_page_header('Fale Connosco', [
-        'layout'   => 'editorial',
-        'kicker'   => 'Contacto',
-        'subtitle' => 'Tem alguma questão ou quer visitar-nos? Estamos aqui para ajudar.',
-        'attrs'    => ['data-reveal' => true],
+        'layout' => 'editorial',
+        'kicker' => 'Contacto',
+        'attrs'  => ['data-reveal' => true],
     ]); ?>
 
     <div class="contacto-grid" data-reveal>
