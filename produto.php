@@ -134,13 +134,10 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
                 </span>
             </div>
             
-            <div class="detalhes-produto-acordeao">
-                <div class="acordeao-item">
-                    <button type="button" class="acordeao-header" aria-expanded="false">Descrição</button>
-                    <div class="acordeao-conteudo">
-                        <p id="modalDescricao"><?php echo nl2br(htmlspecialchars((string)($produto['descricao'] ?? ''), ENT_QUOTES, 'UTF-8')); ?></p>
-                    </div>
-                </div>
+            <?php $tem_descricao = trim((string)($produto['descricao'] ?? '')) !== ''; ?>
+            <div class="produto-descricao-bloco"<?php echo $tem_descricao ? '' : ' hidden'; ?>>
+                <span class="produto-descricao-titulo">Descrição</span>
+                <p id="modalDescricao"><?php echo nl2br(htmlspecialchars((string)($produto['descricao'] ?? ''), ENT_QUOTES, 'UTF-8')); ?></p>
             </div>
             <div class="bloco-acoes-compra">
                 <div id="variacoesContainer" class="variacoes-container"></div>
@@ -235,22 +232,6 @@ $schema_graph = [
 <script src="/public/js/modalProduto.js?v=<?php echo isset($versao_global) ? $versao_global : (@filemtime(__DIR__ . '/public/js/modalProduto.js') ?: '1'); ?>"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // --- LÓGICA DO ACORDEÃO DE DESCRIÇÃO ---
-    document.querySelectorAll('.acordeao-header').forEach(header => {
-        header.addEventListener('click', () => {
-            const item = header.parentElement;
-            const content = item.querySelector('.acordeao-conteudo');
-            const ativo = item.classList.toggle('ativo');
-            header.setAttribute('aria-expanded', ativo ? 'true' : 'false');
-            if (ativo) {
-                // Usa scrollHeight para obter a altura total do conteúdo
-                content.style.maxHeight = content.scrollHeight + "px";
-            } else {
-                content.style.maxHeight = '0px';
-            }
-        });
-    });
-
     // --- INICIALIZAÇÃO PRINCIPAL ---
     const produtoContainer = document.querySelector('.pagina-produto-detalhe');
     if (produtoContainer) {

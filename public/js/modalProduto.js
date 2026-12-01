@@ -231,8 +231,8 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const guiaId = produtoData.guiaTamanhoId;
-      const descricaoAcordeao = escopo.querySelector(
-        ".detalhes-produto-acordeao",
+      const descricaoBloco = escopo.querySelector(
+        ".produto-descricao-bloco",
       );
       escopo
         .querySelectorAll("#btn-guia-tamanhos, .guia-tamanhos-fallback")
@@ -240,6 +240,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       modalNome.textContent = produtoData.nome;
       modalDescricao.textContent = produtoData.descricao;
+      if (descricaoBloco) {
+        descricaoBloco.hidden = !String(produtoData.descricao || "").trim();
+      }
       atualizarPreco(
         parseFloat(produtoData.preco) || 0,
         parseFloat(produtoData.precoPromocional) || 0,
@@ -325,10 +328,10 @@ document.addEventListener("DOMContentLoaded", function () {
             : null;
           if (blocoAcoes && acoesPrincipais) {
             blocoAcoes.insertBefore(fallbackWrap, acoesPrincipais);
-          } else if (descricaoAcordeao && descricaoAcordeao.parentNode) {
-            descricaoAcordeao.parentNode.insertBefore(
+          } else if (descricaoBloco && descricaoBloco.parentNode) {
+            descricaoBloco.parentNode.insertBefore(
               fallbackWrap,
-              descricaoAcordeao.nextSibling,
+              descricaoBloco.nextSibling,
             );
           }
         }
@@ -508,19 +511,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (relacionadosContainers) {
       relacionadosContainers.forEach((container) => (container.innerHTML = ""));
-    }
-
-    const acordeaoItem = escopo.querySelector(".acordeao-item");
-    const acordeaoHeader = acordeaoItem
-      ? acordeaoItem.querySelector(".acordeao-header")
-      : null;
-    const acordeaoConteudo = escopo.querySelector(".acordeao-conteudo");
-    if (acordeaoItem && acordeaoConteudo) {
-      acordeaoItem.classList.remove("ativo");
-      acordeaoConteudo.style.maxHeight = null;
-      if (acordeaoHeader) {
-        acordeaoHeader.setAttribute("aria-expanded", "false");
-      }
     }
 
     const acoesPrincipaisContainer = escopo.querySelector(

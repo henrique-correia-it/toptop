@@ -249,80 +249,31 @@
     border-color: var(--cor-perigo-borda-forte);
 }
 
-/* Description accordion */
-.pagina-produto-detalhe .detalhes-produto-acordeao {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding-top: 0;
-}
-
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-item {
-    overflow: hidden;
-    border: 0;
+/* Product description (always open) */
+.pagina-produto-detalhe .produto-descricao-bloco {
+    padding: 14px 0 0;
     border-top: 1px solid var(--tema-linha);
-    border-radius: 0;
-    background: transparent;
 }
 
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 52px;
-    padding: 0 36px 0 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    color: var(--cor-texto);
-    font-size: 0.95rem;
+.pagina-produto-detalhe .produto-descricao-bloco[hidden] {
+    display: none;
+}
+
+.pagina-produto-detalhe .produto-descricao-titulo {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--cor-slate-500);
+    font-size: 0.74rem;
     font-weight: 700;
-    text-align: left;
-    text-transform: none;
-    transform: none;
-    cursor: pointer;
-    transition: color 0.2s ease;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-header:hover {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    color: var(--cor-preto);
-    transform: none;
-}
-
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-header::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: 4px;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: translateY(-60%) rotate(45deg);
-    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-item.ativo .acordeao-header::after {
-    transform: translateY(-35%) rotate(225deg);
-}
-
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-conteudo {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-}
-
-.pagina-produto-detalhe .detalhes-produto-acordeao .acordeao-conteudo p {
+.pagina-produto-detalhe .produto-descricao-bloco p {
     margin: 0;
-    padding: 0 0 16px;
     color: var(--cor-slate-600);
-    font-size: 0.96rem;
-    line-height: 1.7;
+    font-size: 0.94rem;
+    line-height: 1.65;
     white-space: pre-line;
     text-align: left;
 }
@@ -330,13 +281,17 @@
 /* Variations & purchase actions */
 .pagina-produto-detalhe .bloco-acoes-compra,
 .pagina-produto-detalhe .bloco-acoes-compra.sem-variacoes {
-    margin: 2px 0 0;
-    padding: 20px 0 0;
+    margin: 0;
+    padding: 16px 0 0;
     border: 0;
     border-top: 1px solid var(--tema-linha);
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+}
+
+.pagina-produto-detalhe .produto-descricao-bloco:not([hidden]) + .bloco-acoes-compra {
+    margin-top: -6px;
 }
 
 .pagina-produto-detalhe .selecao-variacao {

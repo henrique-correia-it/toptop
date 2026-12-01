@@ -585,13 +585,9 @@ include 'templates/header.php';
                     </span>
                 </div>
 
-                <div class="detalhes-produto-acordeao">
-                    <div class="acordeao-item">
-                        <button type="button" class="acordeao-header" aria-expanded="false">Descrição</button>
-                        <div class="acordeao-conteudo">
-                            <p id="modalDescricao"></p>
-                        </div>
-                    </div>
+                <div class="produto-descricao-bloco">
+                    <span class="produto-descricao-titulo">Descrição</span>
+                    <p id="modalDescricao"></p>
                 </div>
 
                 <div class="bloco-acoes-compra">
@@ -678,24 +674,6 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
 <script src="/public/js/modalProduto.js?v=<?php echo $versao_global; ?>"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const modal = document.getElementById('produtoModal');
-        if (modal) {
-            modal.addEventListener('click', function (e) {
-                if (e.target.classList.contains('acordeao-header')) {
-                    const header = e.target;
-                    const item = header.parentElement;
-                    const content = item.querySelector('.acordeao-conteudo');
-                    const ativo = item.classList.toggle('ativo');
-                    header.setAttribute('aria-expanded', ativo ? 'true' : 'false');
-                    if (ativo) {
-                        content.style.maxHeight = content.scrollHeight + "px";
-                    } else {
-                        content.style.maxHeight = '0px';
-                    }
-                }
-            });
-        }
-
         const formFiltros = document.getElementById('form-filtros');
         const produtosContainer = document.getElementById('produtos-container');
         const produtosGridContainer = document.getElementById('produtos-grid-container');
