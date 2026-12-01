@@ -835,13 +835,6 @@ if (!function_exists('ui_page_header')) {
             $titleAttrs['class'] = trim('ui-editorial-header__title ' . ($titleAttrs['class'] ?? ''));
             $html .= '<' . $tag . ui_attrs($titleAttrs) . '>' . ui_e($title) . '</' . $tag . '>';
 
-            $subtitle = isset($opts['subtitle']) ? (string)$opts['subtitle'] : '';
-            $subtitleAttrs = is_array($opts['subtitle_attrs'] ?? null) ? $opts['subtitle_attrs'] : [];
-            if ($subtitle !== '' || !empty($subtitleAttrs)) {
-                $subtitleAttrs['class'] = trim('ui-editorial-header__subtitle ' . ($subtitleAttrs['class'] ?? ''));
-                $html .= '<p' . ui_attrs($subtitleAttrs) . '>' . ui_e($subtitle) . '</p>';
-            }
-
             if (!empty($opts['extra_html'])) {
                 $html .= '<div class="ui-editorial-header__extra">' . (string)$opts['extra_html'] . '</div>';
             }

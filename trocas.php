@@ -11,7 +11,7 @@ $isGlobalEditMode = $isAdminHeader ?? false;
 $trocas_default = [
     'kicker' => 'Apoio ao Cliente',
     'titulo' => 'Política de Trocas',
-    'intro'  => 'Garantimos um processo de troca simples e transparente para que possas comprar com total confiança.',
+    'intro'  => '',
     'cards'  => [
         [
             'titulo' => 'Prazos e Condições',
@@ -51,7 +51,6 @@ if (!is_array($trocas)) {
 }
 $trocas['kicker'] = $trocas['kicker'] ?? '';
 $trocas['titulo'] = $trocas['titulo'] ?? '';
-$trocas['intro']  = $trocas['intro'] ?? '';
 $trocas['cards']  = (isset($trocas['cards']) && is_array($trocas['cards'])) ? $trocas['cards'] : [];
 
 $ed = $isGlobalEditMode;

@@ -254,20 +254,6 @@ foreach ($timeline_passos as $nome => $info) {
 $total_passos = count($timeline_final) - 1;
 $progresso    = ($total_passos > 0 && $indice_atual >= 0) ? max(0, min(100, ($indice_atual / $total_passos) * 100)) : 0;
 if ($indice_atual >= $total_passos) $progresso = 100;
-
-$ts_enc = strtotime((string)($encomenda['data_encomenda'] ?? '')) ?: time();
-$meses_pt = [
-    1 => 'janeiro', 2 => 'fevereiro', 3 => 'março', 4 => 'abril',
-    5 => 'maio', 6 => 'junho', 7 => 'julho', 8 => 'agosto',
-    9 => 'setembro', 10 => 'outubro', 11 => 'novembro', 12 => 'dezembro',
-];
-$data_formatada_pt = sprintf(
-    '%s de %s de %s, às %s',
-    date('d', $ts_enc),
-    $meses_pt[(int)date('n', $ts_enc)] ?? date('m', $ts_enc),
-    date('Y', $ts_enc),
-    date('H\hi', $ts_enc)
-);
 ?>
 
 

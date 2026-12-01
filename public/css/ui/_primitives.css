@@ -904,15 +904,6 @@ button.ui-badge {
     text-align: left;
 }
 
-.ui-editorial-header__subtitle {
-    max-width: 44rem;
-    margin: 0.75rem 0 0;
-    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-    line-height: 1.65;
-    color: var(--tema-muted);
-    text-align: left;
-}
-
 .ui-editorial-header__extra {
     margin-top: 0.65rem;
     font-size: 0.92rem;
@@ -927,8 +918,7 @@ button.ui-badge {
     text-align: inherit;
 }
 
-.ui-editorial-header__extra a,
-.ui-editorial-header__subtitle a {
+.ui-editorial-header__extra a {
     color: var(--cor-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -954,7 +944,6 @@ button.ui-badge {
 }
 
 .ui-editorial-header--center .ui-editorial-header__title,
-.ui-editorial-header--center .ui-editorial-header__subtitle,
 .ui-editorial-header--center .ui-editorial-header__extra {
     text-align: center;
     margin-left: auto;
