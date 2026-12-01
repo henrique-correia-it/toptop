@@ -258,3 +258,38 @@ form input:not(.ui-qty__input):focus, form textarea:focus {
     }
 }
 /* --- FIM DO NOVO LAYOUT DE LOGIN --- */
+/* Páginas de autenticação (entrar, registar, recuperar, redefinir) */
+.auth-main {
+    background-color: transparent;
+}
+
+.login-card .login-subtitle {
+    text-align: center;
+    color: var(--cor-cinza-medio);
+    font-size: 0.95rem;
+    margin-top: -25px;
+    margin-bottom: 25px;
+}
+
+.caps-lock-warning {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: var(--cor-aviso-alert-bg);
+    border: 1px solid var(--cor-aviso-alert-borda);
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cor-aviso-alert-texto);
+    letter-spacing: 0.01em;
+}
+
+.form-actions-footer--compact {
+    margin-top: 1.5rem;
+}
+
+.form-submit-row {
+    margin-top: 10px;
+}

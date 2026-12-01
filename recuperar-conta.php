@@ -85,12 +85,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 include __DIR__ . '/templates/header.php';
 ?>
 
-<main style="background-color: transparent;">
+<main class="auth-main">
     <div class="login-container">
         <div class="login-card">
             <h2>Recuperar Conta</h2>
             <?php if ($tipo === 'sucesso'): ?>
-                <p class="cliente-auth-copy" style="text-align:center;">Verifica a tua caixa de entrada (e a pasta de spam) e segue o link enviado para redefinir a palavra-passe.</p>
+                <p class="cliente-auth-copy cliente-auth-copy--center">Verifica a tua caixa de entrada (e a pasta de spam) e segue o link enviado para redefinir a palavra-passe.</p>
             <?php else: ?>
                 <?php if ($tipo === 'erro' && $mensagem !== ''): ?>
                     <?php echo ui_alert($mensagem, 'danger'); ?>

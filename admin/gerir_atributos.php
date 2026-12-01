@@ -251,7 +251,7 @@ include '../templates/header.php';
                 'data-nome' => $grupo['nome'],
             ],
             'cells' => [
-                '<strong class="attr-grupo-nome" style="color:var(--cor-slate-800);">' . ui_e($grupo['nome']) . '</strong>',
+                '<strong class="attr-grupo-nome">' . ui_e($grupo['nome']) . '</strong>',
                 $valsPreview,
                 $filtroCheckbox,
                 $acoesCell,
@@ -266,7 +266,7 @@ include '../templates/header.php';
         'Ações',
     ], $attrRows, [
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'table_class'   => 'admin-table tabela-atributos',
         'empty_message' => ($filtro_q !== '' || $filtro_tipo !== '') ? 'Nenhum atributo encontrado com os filtros selecionados.' : 'Ainda não existem grupos de atributos.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir],

@@ -137,7 +137,7 @@ $qs_base = http_build_query(array_filter([
             $logRows[] = [
                 'attrs' => ['data-id' => (int)$log['id']],
                 'cells' => [
-                    ['style' => 'white-space:nowrap;', 'html' => ui_e($data_formatada)],
+                    ['class' => 'cell-nowrap', 'html' => ui_e($data_formatada)],
                     ui_e($log['username']),
                     $roleCell,
                     $resCell,
@@ -158,7 +158,7 @@ $qs_base = http_build_query(array_filter([
             'selectable'        => true,
             'sel_hidden_inline' => true,
             'wrap_id'           => 'table-wrapper',
-            'wrap_style'        => 'max-width: 1200px; width: 100%;',
+            'wrap_class'        => 'table-wrapper table-wrapper--page',
             'table_class'       => 'admin-table logs-table',
             'empty_message'     => 'Nenhum registo encontrado para os filtros selecionados.',
             'sort'              => ['by' => $sort_by, 'dir' => $sort_dir, 'page_param' => 'p'],

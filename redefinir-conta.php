@@ -120,14 +120,14 @@ if (!$reset) {
 include __DIR__ . '/templates/header.php';
 ?>
 
-<main style="background-color: transparent;">
+<main class="auth-main">
     <div class="login-container">
         <div class="login-card">
             <h2>Redefinir Palavra-passe</h2>
             <?php if ($tipo === 'sucesso'): ?>
-                <p class="cliente-auth-copy" style="text-align:center;">Já podes entrar com a tua nova palavra-passe.</p>
+                <p class="cliente-auth-copy cliente-auth-copy--center">Já podes entrar com a tua nova palavra-passe.</p>
             <?php elseif ($mensagem && !$reset): ?>
-                <p class="cliente-auth-copy" style="text-align:center; color:var(--cor-erro);">Link inválido ou expirado.</p>
+                <p class="cliente-auth-copy cliente-auth-copy--erro">Link inválido ou expirado.</p>
             <?php endif; ?>
 
             <?php if ($reset && $tipo !== 'sucesso'): ?>
@@ -137,21 +137,11 @@ include __DIR__ . '/templates/header.php';
                 <input type="hidden" name="token" value="<?php echo htmlspecialchars($token, ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="form-group">
                     <label for="password">Nova palavra-passe</label>
-                    <div class="password-wrapper">
-                        <?php echo ui_input('password', ['type' => 'password', 'id' => 'password', 'required' => true, 'autocomplete' => 'new-password']); ?>
-                        <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="password" style="background:none;border:none;padding:0;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                        </button>
-                    </div>
+                    <?php echo ui_input('password', ['type' => 'password', 'id' => 'password', 'required' => true, 'autocomplete' => 'new-password', 'password_toggle' => true]); ?>
                 </div>
                 <div class="form-group">
                     <label for="password_confirm">Confirmar palavra-passe</label>
-                    <div class="password-wrapper">
-                        <?php echo ui_input('password_confirm', ['type' => 'password', 'id' => 'password_confirm', 'required' => true, 'autocomplete' => 'new-password']); ?>
-                        <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="password_confirm" style="background:none;border:none;padding:0;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                        </button>
-                    </div>
+                    <?php echo ui_input('password_confirm', ['type' => 'password', 'id' => 'password_confirm', 'required' => true, 'autocomplete' => 'new-password', 'password_toggle' => true]); ?>
                 </div>
                 <?php echo ui_button('Guardar palavra-passe', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
             </form>

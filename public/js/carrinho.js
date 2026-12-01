@@ -9,11 +9,26 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
 
+  // Foto de um item do carrinho: aceita URL absoluto/relativo à raiz e, para carrinhos
+  // antigos guardados no browser, o nome do ficheiro simples (ex.: "abc123.jpg").
+  const FOTO_DEFAULT = "/public/images/default.jpg";
   const safeImageUrl = (url) => {
     const val = String(url ?? "").trim();
     if (/^(?:\/(?!\/)|https?:\/\/)/i.test(val)) return escapeHtml(val);
-    return "/public/images/default.jpg";
+    if (/^[\w.-]+\.(?:jpe?g|png|webp|avif|gif)$/i.test(val)) return "/public/images/" + encodeURIComponent(val);
+    return FOTO_DEFAULT;
   };
+  window.cartImageUrl = safeImageUrl;
+
+  // Se a foto de um item deixar de existir (produto editado/apagado depois de ir para o
+  // carrinho), mostra a imagem por defeito em vez de uma imagem partida.
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.fotoFallback) return;
+    if (!img.closest(".item-carrinho, .side-cart-item, .ck-prod-item")) return;
+    img.dataset.fotoFallback = "1";
+    img.src = FOTO_DEFAULT;
+  }, true);
 
   const canonicalizeSelecoes = (sel) => {
     if (!sel || typeof sel !== "object" || Array.isArray(sel)) return {};
@@ -483,28 +498,23 @@ document.addEventListener("DOMContentLoaded", () => {
     container.innerHTML = "";
     if (carrinho.length === 0) {
       container.innerHTML = `
-        <div class="cart-empty-state">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" style="width:64px; height:64px; margin-bottom:20px;">
-                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-            </svg>
+        <div class="ui-empty cart-empty-state">
+            <span class="ui-empty__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </span>
             <p>O seu carrinho está vazio.</p>
-            <a href="/produtos.php" class="ui-btn" style="margin-top:20px;">Explorar Produtos</a>
+            <a class="ui-btn" href="/produtos">Explorar Produtos</a>
         </div>`;
       const cartContainer = document.querySelector('.cart-container');
       if (cartContainer) cartContainer.classList.add('vazio');
 
-      if (totalContainer) totalContainer.parentElement.style.display = "none";
       const checkoutWrapper = document.querySelector('.cart-summary-wrapper');
-      if (checkoutWrapper) checkoutWrapper.style.display = "none";
-      const actionsBottom = document.querySelector('.cart-actions-bottom');
-      if (actionsBottom) actionsBottom.style.display = "none";
+      if (checkoutWrapper) checkoutWrapper.hidden = true;
       return;
     }
 
     const checkoutWrapper = document.querySelector('.cart-summary-wrapper');
-    if (checkoutWrapper) checkoutWrapper.style.display = "block";
-    const actionsBottom = document.querySelector('.cart-actions-bottom');
-    if (actionsBottom) actionsBottom.style.display = "flex";
+    if (checkoutWrapper) checkoutWrapper.hidden = false;
 
     let totalPrecoCents = 0;
     let totalPeso = 0;

@@ -1,6 +1,6 @@
-/* â”€â”€ ADMIN UI COMPONENTS (SHARED) â”€â”€ */
+/* ── ADMIN UI COMPONENTS (SHARED) ── */
 
-/* â”€â”€ Sistema unificado de badges / pills â”€â”€ */
+/* ── Sistema unificado de badges / pills ── */
 .badge,
 .badge-status {
     display: inline-flex;
@@ -15,7 +15,7 @@
     white-space: nowrap;
 }
 
-/* Variantes de cor genÃ©ricas */
+/* Variantes de cor genéricas */
 .badge-verde    { background: var(--cor-sucesso-bg); color: #15803d; border-color: #dcfce7; }
 .badge-vermelho { background: var(--cor-perigo-bg); color: #b91c1c; border-color: #fee2e2; }
 .badge-azul     { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
@@ -25,7 +25,7 @@
 .badge-cinzento { background: var(--cor-slate-50); color: var(--cor-slate-600); border-color: var(--cor-slate-200); }
 .badge-dourado  { background: #fefce8; color: #a16207; border-color: #fef08a; }
 
-/* Visibilidade (toggle em admin_produtos â€” classes mantidas para compat. JS) */
+/* Visibilidade (toggle em admin_produtos — classes mantidas para compat. JS) */
 .badge.visivel, .badge-status.visivel { background: var(--cor-sucesso-bg); color: #15803d; border-color: #dcfce7; }
 .badge.oculto,  .badge-status.oculto  { background: var(--cor-slate-50); color: var(--cor-slate-600); border-color: var(--cor-slate-200); }
 

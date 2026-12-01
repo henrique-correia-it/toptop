@@ -1,8 +1,8 @@
 /* Inline editors for header/footer content */
 
-/* Ã¢â€â‚¬Ã¢â€â‚¬ EdiÃƒÂ§ÃƒÂ£o INLINE (sem modal): escreve-se direto no elemento Ã¢â€â‚¬Ã¢â€â‚¬
-   Aplica-se aos elementos de texto que nÃƒÂ£o sÃƒÂ£o links/imagens. NÃƒÂ£o mostra
-   o lÃƒÂ¡pis (nÃƒÂ£o hÃƒÂ¡ modal a abrir); contorno azul no hover e sÃƒÂ³lido no foco. */
+/* ── Edição INLINE (sem modal): escreve-se direto no elemento ──
+   Aplica-se aos elementos de texto que não são links/imagens. Não mostra
+   o lápis (não há modal a abrir); contorno azul no hover e sólido no foco. */
 .global-edit-mode-active .inline-editavel {
     cursor: text;
 }
@@ -93,7 +93,7 @@
     border-color: var(--cor-info);
 }
 
-/* Ajustes especÃƒÂ­ficos para o Logo (evita transbordar o cabeÃƒÂ§alho) */
+/* Ajustes específicos para o Logo (evita transbordar o cabeçalho) */
 .logo.header-editable:hover {
     outline-offset: -3px;
     background-color: rgba(37, 99, 235, 0.04);
@@ -571,4 +571,57 @@
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
+}
+
+/* Editor do logótipo (cabeçalho): recorte e zona de upload */
+#header-cropper-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-height: 400px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--cor-slate-50);
+    border: 1px solid var(--cor-slate-200);
+}
+
+#header-cropper-img {
+    display: block;
+    max-height: 400px;
+    max-width: 100%;
+}
+
+#header-cropper-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer-editor-modal .custom-file-upload {
+    display: block;
+    border: 2px dashed var(--cor-slate-300);
+    border-radius: 8px;
+    padding: 25px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--cor-slate-50);
+    transition: all 0.2s ease;
+}
+
+.footer-editor-modal .custom-file-upload svg {
+    color: var(--cor-slate-500);
+}
+
+.custom-file-upload__titulo {
+    font-weight: 500;
+    color: var(--cor-slate-700);
+    font-size: 0.95rem;
+}
+
+.custom-file-upload__nota {
+    font-size: 0.8rem;
+    color: var(--cor-slate-400);
+    margin-top: 6px;
 }

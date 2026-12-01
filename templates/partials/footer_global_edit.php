@@ -65,7 +65,7 @@
         <?php
         echo ui_card(ob_get_clean(), [
             'variant'     => 'form',
-            'style'       => 'border:0; box-shadow:none; margin:0;',
+            'class'       => 'form-card--plain',
             'header_html' => '<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4L18.5 2.5z"></path></svg></div><h3>Editar Elemento</h3>',
         ]);
         ?>
@@ -93,12 +93,12 @@
                 </div>
                 
                 <!-- Novo contentor para o Cropper -->
-                <div id="header-cropper-container" style="display: none; width: 100%; max-height: 400px; margin-bottom: 15px; border-radius: 8px; overflow: hidden; background: #f8fafc; border: 1px solid #e2e8f0; justify-content: center;">
-                    <img id="header-cropper-img" src="" style="display: block; max-height: 400px; max-width: 100%;">
+                <div id="header-cropper-container" hidden>
+                    <img id="header-cropper-img" src="" alt="">
                 </div>
                 
                 <!-- Ferramentas do Cropper -->
-                <div id="header-cropper-actions" style="display: none; margin-bottom: 15px; gap: 10px; justify-content: center;">
+                <div id="header-cropper-actions" hidden>
                     <?php
                     echo ui_button('↺ Rodar Esq.', ['size' => 'sm', 'onclick' => 'window.headerCropper && window.headerCropper.rotate(-90)']);
                     echo ui_button('↻ Rodar Dir.', ['size' => 'sm', 'onclick' => 'window.headerCropper && window.headerCropper.rotate(90)']);
@@ -106,11 +106,11 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="custom-file-upload" style="display: block; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 25px 20px; text-align: center; cursor: pointer; background: #f8fafc; transition: all 0.2s ease;">
-                        <input type="file" id="header-edit-logo" accept="image/jpeg,image/png,image/webp,image/avif" style="display: none;">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 10px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                        <div style="font-weight: 500; color: #334155; font-size: 0.95rem;">Clique para escolher a nova foto</div>
-                        <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px;">Formatos suportados: JPG, PNG, WebP. Max: 2MB</div>
+                    <label class="custom-file-upload">
+                        <input type="file" id="header-edit-logo" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <div class="custom-file-upload__titulo">Clique para escolher a nova foto</div>
+                        <div class="custom-file-upload__nota">Formatos suportados: JPG, PNG, WebP. Max: 2MB</div>
                     </label>
                 </div>
             </div>
@@ -124,7 +124,7 @@
         <?php
         echo ui_card(ob_get_clean(), [
             'variant'     => 'form',
-            'style'       => 'border:0; box-shadow:none; margin:0;',
+            'class'       => 'form-card--plain',
             'header_html' => '<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4L18.5 2.5z"></path></svg></div><h3>Editar Elemento do Cabeçalho</h3>',
         ]);
         ?>
@@ -192,9 +192,9 @@ function abrirEditorHeader() {
             window.headerCropper = null;
         }
         const cropperContainer = document.getElementById('header-cropper-container');
-        if (cropperContainer) cropperContainer.style.display = 'none';
+        if (cropperContainer) cropperContainer.hidden = true;
         const cropperActions = document.getElementById('header-cropper-actions');
-        if (cropperActions) cropperActions.style.display = 'none';
+        if (cropperActions) cropperActions.hidden = true;
         const previewContainer = document.getElementById('header-logo-preview-container');
         if (previewContainer) previewContainer.style.display = 'flex';
         
@@ -761,8 +761,8 @@ document.getElementById('header-edit-logo')?.addEventListener('change', function
 
     // Mudar de preview normal para Cropper
     previewContainer.style.display = 'none';
-    cropperContainer.style.display = 'flex';
-    cropperActions.style.display = 'flex';
+    cropperContainer.hidden = false;
+    cropperActions.hidden = false;
 
     if (window.headerCropper) {
         window.headerCropper.destroy();

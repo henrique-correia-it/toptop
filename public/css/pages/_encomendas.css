@@ -359,3 +359,16 @@
     max-height: 90vh;
     overflow-y: auto;
 }
+
+#modal-comunicacao .modal-confirmacao-conteudo {
+    max-width: 560px;
+    text-align: left;
+}
+
+.pagamento-pendente-nota {
+    color: var(--cor-cinza-medio);
+}
+
+.zona-perigo .ui-btn {
+    margin-bottom: 10px;
+}

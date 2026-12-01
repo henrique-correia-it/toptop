@@ -97,7 +97,7 @@ include __DIR__ . '/templates/header.php';
                 <?php if (!empty($erro)): ?>
                     <?php echo ui_alert($erro, 'danger'); ?>
                 <?php else: ?>
-                    <p class="cliente-auth-copy" style="text-align:center;">Clica no botão abaixo para confirmar o teu email e ativar a tua conta.</p>
+                    <p class="cliente-auth-copy cliente-auth-copy--center">Clica no botão abaixo para confirmar o teu email e ativar a tua conta.</p>
                 <?php endif; ?>
                 <form method="post" action="/verificar-email.php">
                     <?php echo csrf_input(); ?>

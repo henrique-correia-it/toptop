@@ -163,7 +163,7 @@ include __DIR__ . '/../templates/header.php';
                 'data-template-key' => $key,
             ],
             'cells' => [
-                ['style' => 'text-align: left;', 'html' => $tplCell],
+                ['class' => 'cell-left', 'html' => $tplCell],
                 ui_badge($grupo, tone_grupo_email($grupo)),
                 '<span class="email-tpl-gatilho">' . ui_e($trig) . '</span>',
                 $acoesCell,
@@ -172,13 +172,13 @@ include __DIR__ . '/../templates/header.php';
     }
 
     echo ui_table([
-        ['label' => 'Template', 'sort' => 'nome', 'attrs' => ['style' => 'text-align: left;']],
+        ['label' => 'Template', 'sort' => 'nome', 'class' => 'cell-left'],
         ['label' => 'Grupo', 'sort' => 'grupo'],
         'Gatilho',
         'Ações',
     ], $tplRows, [
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'table_class'   => 'admin-table tabela-emails',
         'empty_message' => ($filtro_q !== '' || $filtro_grupo !== '') ? 'Nenhum template encontrado com os filtros selecionados.' : 'Ainda não existem templates de email.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir],

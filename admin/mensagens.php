@@ -149,7 +149,7 @@ include '../templates/header.php';
 
         $acoesHtml = '<div class="acoes-tabela">'
             . (!$respondida ? ui_icon_button('reply', ['class' => 'btn-responder-email', 'title' => 'Ver e responder por email']) : '')
-            . '<form action="mensagens.php" method="POST" style="margin:0;">'
+            . '<form action="mensagens.php" method="POST">'
             . '<input type="hidden" name="id" value="' . $id . '">'
             . '<input type="hidden" name="csrf_token" value="' . ui_e($_SESSION['csrf_token']) . '">'
             . ui_icon_button('delete', [
@@ -176,7 +176,7 @@ include '../templates/header.php';
             'cells' => [
                 $remetenteHtml,
                 $previewHtml,
-                ['style' => 'color:var(--cor-slate-500); white-space:nowrap;', 'html' => date('d/m/Y H:i', strtotime($msg['data_hora']))],
+                ['class' => 'cell-nowrap', 'html' => date('d/m/Y H:i', strtotime($msg['data_hora']))],
                 $estadoBadge,
                 $acoesHtml,
             ],
@@ -191,7 +191,7 @@ include '../templates/header.php';
         'Ações',
     ], $msgRows, [
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'table_class'   => 'admin-table tabela-mensagens',
         'empty_message' => ($filtro_q !== '' || $filtro_estado !== '') ? 'Nenhuma mensagem encontrada com os filtros selecionados.' : 'Não existem mensagens de contacto de momento.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir],

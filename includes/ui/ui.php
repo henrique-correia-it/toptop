@@ -90,9 +90,6 @@ if (!function_exists('ui_button')) {
         if (!empty($opts['title'])) {
             $attrs['title'] = $opts['title'];
         }
-        if (!empty($opts['style'])) {
-            $attrs['style'] = $opts['style'];
-        }
         if (!empty($opts['onclick'])) {
             $attrs['onclick'] = $opts['onclick'];
         }
@@ -180,9 +177,6 @@ if (!function_exists('ui_icon_button')) {
         if (!empty($opts['onclick'])) {
             $attrs['onclick'] = $opts['onclick'];
         }
-        if (!empty($opts['style'])) {
-            $attrs['style'] = $opts['style'];
-        }
 
         if (!empty($opts['href'])) {
             $attrs['href'] = $opts['href'];
@@ -229,16 +223,10 @@ if (!function_exists('ui_card')) {
             if (!empty($opts['id'])) {
                 $attrs['id'] = $opts['id'];
             }
-            if (!empty($opts['style'])) {
-                $attrs['style'] = $opts['style'];
-            }
             $html = '<div' . ui_attrs($attrs) . '>';
             if (!empty($opts['title']) || !empty($opts['title_html']) || !empty($opts['header_html'])) {
                 $hdrAttrs = is_array($opts['header_attrs'] ?? null) ? $opts['header_attrs'] : [];
                 $hdrAttrs['class'] = trim('form-card-header ' . ($opts['header_class'] ?? ''));
-                if (!empty($opts['header_style'])) {
-                    $hdrAttrs['style'] = $opts['header_style'];
-                }
                 $html .= '<div' . ui_attrs($hdrAttrs) . '>';
                 if (!empty($opts['header_html'])) {
                     $html .= (string)$opts['header_html'];
@@ -255,9 +243,6 @@ if (!function_exists('ui_card')) {
             }
             $bodyAttrs = is_array($opts['body_attrs'] ?? null) ? $opts['body_attrs'] : [];
             $bodyAttrs['class'] = trim('form-card-body ' . ($opts['body_class'] ?? ''));
-            if (!empty($opts['body_style'])) {
-                $bodyAttrs['style'] = $opts['body_style'];
-            }
             $html .= '<div' . ui_attrs($bodyAttrs) . '>' . $bodyHtml . '</div></div>';
             return $html;
         }
@@ -399,7 +384,7 @@ if (!function_exists('ui_input')) {
         if (array_key_exists('value', $opts) && $opts['value'] !== null && $opts['value'] !== false) {
             $attrs['value'] = (string)$opts['value'];
         }
-        foreach (['placeholder', 'autocomplete', 'inputmode', 'min', 'max', 'step', 'maxlength', 'pattern', 'title', 'style', 'form'] as $prop) {
+        foreach (['placeholder', 'autocomplete', 'inputmode', 'min', 'max', 'step', 'maxlength', 'pattern', 'title', 'form'] as $prop) {
             if (array_key_exists($prop, $opts) && $opts[$prop] !== null && $opts[$prop] !== false && $opts[$prop] !== '') {
                 $attrs[$prop] = (string)$opts[$prop];
             }
@@ -415,10 +400,11 @@ if (!function_exists('ui_input')) {
 
         if ($type === 'password' && !empty($opts['password_toggle'])) {
             $targetAttr = !empty($attrs['id']) ? ' data-target="' . ui_e($attrs['id']) . '"' : '';
-            return '<div class="password-wrapper"><input' . ui_attrs($attrs) . '>'
+            $wrapTag = ($opts['wrapper_tag'] ?? 'div') === 'span' ? 'span' : 'div';
+            return '<' . $wrapTag . ' class="password-wrapper"><input' . ui_attrs($attrs) . '>'
                 . '<button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe"' . $targetAttr . '>'
                 . '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
-                . '</button></div>';
+                . '</button></' . $wrapTag . '>';
         }
         if (!empty($opts['prefix'])) {
             return '<div class="ui-field__prefix-wrap"><span class="ui-field__prefix">' . ui_e($opts['prefix']) . '</span><input' . ui_attrs($attrs) . '></div>';
@@ -450,7 +436,7 @@ if (!function_exists('ui_textarea')) {
             $attrs['class'] = implode(' ', array_unique(array_filter($classes)));
         }
 
-        foreach (['placeholder', 'maxlength', 'style', 'title', 'form'] as $prop) {
+        foreach (['placeholder', 'maxlength', 'title', 'form'] as $prop) {
             if (array_key_exists($prop, $opts) && $opts[$prop] !== null && $opts[$prop] !== false && $opts[$prop] !== '') {
                 $attrs[$prop] = (string)$opts[$prop];
             }
@@ -674,9 +660,6 @@ if (!function_exists('ui_switch')) {
             if (!empty($opts['title'])) {
                 $wrapAttrs['title'] = (string)$opts['title'];
             }
-            if (!empty($opts['style'])) {
-                $wrapAttrs['style'] = (string)$opts['style'];
-            }
             $lblHtml = ($label !== '') ? '<span>' . ui_e($label) . '</span>' : '';
             return '<label' . ui_attrs($wrapAttrs) . '>'
                 . '<input' . ui_attrs($inputAttrs) . '>'
@@ -725,9 +708,6 @@ if (!function_exists('ui_empty_state')) {
     {
         $attrs = is_array($opts['attrs'] ?? null) ? $opts['attrs'] : [];
         $attrs['class'] = trim('ui-empty ' . ($opts['class'] ?? ''));
-        if (!empty($opts['style'])) {
-            $attrs['style'] = (string)$opts['style'];
-        }
         $defaultIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>';
         $iconHtml = !empty($opts['icon']) ? (string)$opts['icon'] : $defaultIcon;
 
@@ -1018,7 +998,6 @@ if (!function_exists('ui_table')) {
     {
         $wrapClass    = (string)($opts['wrap_class'] ?? 'table-wrapper');
         $wrapId       = (string)($opts['wrap_id'] ?? '');
-        $wrapStyle    = (string)($opts['wrap_style'] ?? '');
         $tableClass   = (string)($opts['table_class'] ?? 'admin-table');
         $emptyMessage = (string)($opts['empty_message'] ?? 'Nenhum registo encontrado.');
         $emptyClass   = (string)($opts['empty_class'] ?? 'reservation-empty');
@@ -1026,9 +1005,6 @@ if (!function_exists('ui_table')) {
         $wrapAttrs = ['class' => $wrapClass];
         if ($wrapId !== '') {
             $wrapAttrs['id'] = $wrapId;
-        }
-        if ($wrapStyle !== '') {
-            $wrapAttrs['style'] = $wrapStyle;
         }
 
         $totalCols = count($columns);
@@ -1130,9 +1106,6 @@ if (!function_exists('ui_table')) {
                         if (!empty($cell['class'])) {
                             $cellAttrs['class'] = trim(($cellAttrs['class'] ?? '') . ' ' . $cell['class']);
                         }
-                        if (!empty($cell['style'])) {
-                            $cellAttrs['style'] = $cell['style'];
-                        }
                         $cellContent = array_key_exists('text', $cell)
                             ? ui_e($cell['text'])
                             : (string)($cell['html'] ?? '');
@@ -1176,7 +1149,7 @@ if (!function_exists('ui_table_toolbar')) {
         $html .= '<div class="prod-toolbar-right">';
 
         if ($filter !== null || $search !== null) {
-            $formAttrs = ['method' => 'GET', 'style' => 'display:flex; align-items:center; gap:10px;'];
+            $formAttrs = ['method' => 'GET', 'class' => 'prod-toolbar-form'];
             if ($formId !== '') {
                 $formAttrs['id'] = $formId;
             }
@@ -1243,7 +1216,7 @@ if (!function_exists('ui_bulk_bar')) {
             . '</div>';
 
         if ($formId !== '' && $action !== '') {
-            $html .= '<form id="' . ui_e($formId) . '" action="' . ui_e($action) . '" method="POST" style="display:none;">'
+            $html .= '<form id="' . ui_e($formId) . '" action="' . ui_e($action) . '" method="POST" hidden>'
                 . '<input type="hidden" name="csrf_token" value="' . ui_e($csrf) . '">';
             foreach ($extraHidden as $k => $v) {
                 $html .= '<input type="hidden" name="' . ui_e($k) . '" value="' . ui_e($v) . '">';

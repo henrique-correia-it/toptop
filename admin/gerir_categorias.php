@@ -97,7 +97,7 @@ include '../templates/header.php';
         $fotoCell = '<div class="gc-foto" id="gc-foto-wrap-' . $id . '" data-cat-id="' . $id . '" title="Clica para alterar a foto de capa">'
             . $thumbInner
             . '<div class="gc-foto-overlay"><span>Alterar</span></div>'
-            . '<input type="file" class="gc-foto-input" id="gc-foto-input-' . $id . '" accept="image/*" style="display:none;" data-cat-id="' . $id . '">'
+            . '<input type="file" class="gc-foto-input" id="gc-foto-input-' . $id . '" accept="image/*" hidden data-cat-id="' . $id . '">'
             . '</div>';
 
         $nomeCell = '<span class="gc-nome-texto" id="gc-nome-' . $id . '">' . ui_e($cat['nome']) . '</span>';
@@ -155,7 +155,7 @@ include '../templates/header.php';
         'Ações',
     ], $catRows, [
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'table_class'   => 'admin-table tabela-categorias',
         'empty_message' => ($filtro_q !== '' || $filtro_visivel !== '') ? 'Nenhuma categoria encontrada com os filtros selecionados.' : 'Ainda não existem categorias. Cria a primeira acima.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir],
@@ -201,11 +201,11 @@ echo ui_modal('modal-editar-cat', 'Editar Categoria', $editarCatBody, [
 
 <!-- ── Modal: Mover Produtos e Apagar Categoria (mesmo estilo de #modalConfirmacao) ── -->
 <div id="modal-migrar-cat" class="modal-confirmacao" role="dialog" aria-modal="true" aria-labelledby="modal-migrar-cat-titulo">
-    <div class="modal-confirmacao-conteudo" style="max-width: 440px; overflow: visible;">
+    <div class="modal-confirmacao-conteudo">
         <h3 id="modal-migrar-cat-titulo">Mover produtos antes de apagar</h3>
         <p id="migrar-cat-aviso"></p>
-        <div id="migrar-cat-select-wrap" style="text-align: left; margin-bottom: 20px;">
-            <label for="migrar-cat-destino" style="display:block; font-size:0.8rem; font-weight:600; color:var(--cor-slate-600); margin-bottom:6px;">Mover produtos para</label>
+        <div id="migrar-cat-select-wrap">
+            <label for="migrar-cat-destino">Mover produtos para</label>
             <?php echo ui_select('', [], '', ['id' => 'migrar-cat-destino']); ?>
         </div>
         <div class="modal-confirmacao-acoes">
@@ -358,7 +358,7 @@ function adicionarLinhaCategoria(id, nome, visivel = 1, totalProdutos = 0) {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 </div>
                 <div class="gc-foto-overlay"><span>Alterar</span></div>
-                <input type="file" class="gc-foto-input" id="gc-foto-input-${id}" accept="image/*" style="display:none;" data-cat-id="${id}">
+                <input type="file" class="gc-foto-input" id="gc-foto-input-${id}" accept="image/*" hidden data-cat-id="${id}">
             </div>
         </td>
         <td><span class="gc-nome-texto" id="gc-nome-${id}">${safeNome}</span></td>

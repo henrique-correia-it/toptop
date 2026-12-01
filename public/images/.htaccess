@@ -10,3 +10,11 @@ Options -Indexes -ExecCGI
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
 </IfModule>
+
+# Imagem por defeito dos produtos: "default.jpg" (valor histórico na BD, carrinhos e código)
+# é servido a partir do SVG neutro versionado em public/assets/. Mantém as regras da raiz.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteOptions Inherit
+    RewriteRule ^default\.jpg$ /public/assets/default-produto.svg [L]
+</IfModule>

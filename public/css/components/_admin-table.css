@@ -96,3 +96,16 @@
         gap: 6px;
     }
 }
+/* Tabela principal de página (largura máxima e centrada) — igual em todo o backoffice */
+.table-wrapper--page {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Alinhamento por célula/coluna (ui_table: 'class' => 'cell-left' ...) */
+.admin-table .cell-left { text-align: left; }
+.admin-table .cell-right { text-align: right; }
+.admin-table .cell-center { text-align: center; }
+.admin-table .cell-nowrap { white-space: nowrap; }

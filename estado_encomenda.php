@@ -271,7 +271,7 @@ if ($indice_atual >= $total_passos) $progresso = 100;
         <div class="timeline-wrap">
             <div class="timeline-track" style="--timeline-offset: calc(100% / <?php echo max(1, count($timeline_final) * 2); ?>);">
                 <?php if ($encomenda['estado'] === 'cancelada'): ?>
-                    <div class="tl-step cancelada" style="flex:1;">
+                    <div class="tl-step cancelada">
                         <div class="tl-circle">✕</div>
                         <div class="tl-label">Cancelada</div>
                     </div>
@@ -339,7 +339,7 @@ if ($indice_atual >= $total_passos) $progresso = 100;
             <div>
                 <strong><?php echo htmlspecialchars($descricao); ?></strong>
                 <?php if ($estado === 'enviada' && empty($encomenda['codigo_tracking'])): ?>
-                    <span style="color:#888;font-size:.85em;">O código de tracking será adicionado em breve.</span>
+                    <span class="tracking-pendente">O código de tracking será adicionado em breve.</span>
                 <?php endif; ?>
             </div>
         </div>
@@ -390,14 +390,14 @@ if ($indice_atual >= $total_passos) $progresso = 100;
     <!-- ── DETALHES DE ENTREGA ── -->
     <div class="acomp-card">
         <h3>Entrega e Pagamento</h3>
-        <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="entrega-info-lista">
             <?php if (!empty($encomenda['cliente_morada'])): ?>
             <div class="entrega-info">
                 <?php if ($encomenda['metodo_entrega'] === 'recolha'): ?>
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     <div>
                         <strong>Recolha na Loja</strong>
-                        <span style="color:#555; display:block; margin-top:2px;">O cliente virá levantar à loja física.</span>
+                        <span class="entrega-info-nota">O cliente virá levantar à loja física.</span>
                     </div>
                 <?php else: ?>
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
@@ -447,7 +447,7 @@ if ($indice_atual >= $total_passos) $progresso = 100;
     </div>
     <?php endif; ?>
 
-    <div style="text-align:center; margin-top:20px;">
+    <div class="estado-acoes">
         <?php echo ui_button('Continuar a comprar', ['href' => '/produtos', 'variant' => 'primary']); ?>
     </div>
 

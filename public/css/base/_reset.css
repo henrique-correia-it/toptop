@@ -39,3 +39,9 @@ summary,
         scroll-behavior: auto !important;
     }
 }
+
+/* O atributo [hidden] tem sempre prioridade sobre o display definido por classes.
+   Mostrar/esconder elementos: el.hidden = true|false (nunca style.display). */
+[hidden] {
+    display: none !important;
+}

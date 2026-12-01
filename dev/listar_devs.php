@@ -117,7 +117,7 @@ $logged_in_id = (int)($_SESSION['admin_id'] ?? 0);
                 . ui_icon_button('edit', ['href' => $editUrl, 'title' => $isSelf ? 'O meu perfil' : 'Editar desenvolvedor']);
 
             if (!$isSelf) {
-                $acoes .= '<form action="apagar_dev.php" method="POST" style="margin:0;">'
+                $acoes .= '<form action="apagar_dev.php" method="POST">'
                     . '<input type="hidden" name="id" value="' . $devId . '">'
                     . '<input type="hidden" name="csrf_token" value="' . ui_e($_SESSION['csrf_token']) . '">'
                     . ui_icon_button('delete', [
@@ -156,7 +156,7 @@ $logged_in_id = (int)($_SESSION['admin_id'] ?? 0);
         'Ações',
     ], $devRows, [
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'empty_message' => 'Nenhum desenvolvedor encontrado.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir],
     ]);

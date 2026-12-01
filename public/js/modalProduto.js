@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function obterElementosGuia() {
     const modalGuia = document.getElementById("modalGuiaTamanhos");
-    const guiaTitulo = document.getElementById("guia-titulo");
+    const guiaTitulo = document.getElementById("modalGuiaTamanhos-title");
     const guiaConteudo = document.getElementById("guia-conteudo");
     const btnFecharGuia = modalGuia
       ? modalGuia.querySelector(".btn-fechar-guia, .qe-close")
@@ -163,8 +163,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const atributosDoProduto = JSON.parse(produtoData.atributos || "{}");
       const temAtributos = Object.keys(atributosDoProduto).length > 0;
 
-      if (metaReferencia) metaReferencia.style.display = "none";
-      if (metaStock) metaStock.style.display = "none";
+      if (metaReferencia) metaReferencia.hidden = true;
+      if (metaStock) metaStock.hidden = true;
 
       const blocoAcoes = escopo.querySelector(".bloco-acoes-compra");
       if (blocoAcoes && !temAtributos) {
@@ -306,6 +306,10 @@ document.addEventListener("DOMContentLoaded", function () {
             if (data.sucesso) {
               guiaModal.guiaTitulo.textContent = data.guia.titulo;
               guiaModal.guiaConteudo.innerHTML = data.guia.conteudo;
+              // Guias sem cabeçalho trazem um <thead> só com <br>: não mostrar a barra vazia
+              guiaModal.guiaConteudo.querySelectorAll("thead").forEach((thead) => {
+                if (!thead.textContent.trim()) thead.remove();
+              });
               guiaModal.modalGuia.classList.add("ativo");
               if (window.ttScrollLock) {
                 window.ttScrollLock.lock("guia-tamanhos");
@@ -904,7 +908,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (refTexto && metaReferencia) {
         metaReferencia.querySelector(".meta-texto").textContent =
           `Ref: ${refTexto}`;
-        metaReferencia.style.display = "inline-flex";
+        metaReferencia.hidden = false;
       }
       if (metaStock) {
         metaStock.classList.remove("stock-ok", "stock-low", "stock-out");
@@ -921,7 +925,7 @@ document.addEventListener("DOMContentLoaded", function () {
           metaStock.querySelector(".meta-texto").textContent = "Esgotado";
           metaStock.classList.add("stock-out");
         }
-        metaStock.style.display = "inline-flex";
+        metaStock.hidden = false;
       }
       const precoVariacao = v.preco !== null && v.preco !== undefined ? parseFloat(v.preco) : 0;
       atualizarPreco(
@@ -942,8 +946,8 @@ document.addEventListener("DOMContentLoaded", function () {
         acoesPrincipaisContainer.classList.remove("seletor-visivel");
       }
     } else {
-      if (metaReferencia) metaReferencia.style.display = "none";
-      if (metaStock) metaStock.style.display = "none";
+      if (metaReferencia) metaReferencia.hidden = true;
+      if (metaStock) metaStock.hidden = true;
       atualizarPreco(precoBase, precoPromoBase);
       adicionarCarrinhoBtn.textContent = "Selecione as opções";
       adicionarCarrinhoBtn.disabled = true;

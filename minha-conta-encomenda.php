@@ -54,16 +54,16 @@ include __DIR__ . '/templates/header.php';
         include __DIR__ . '/templates/cliente-sidebar.php'; 
         ?>
         <section class="cliente-content">
-            <div class="cliente-back-link" style="margin-bottom: 16px;">
+            <div class="cliente-back-link cliente-back-link--spaced">
                 <a href="/minha-conta/encomendas">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                     Voltar às encomendas
                 </a>
             </div>
             <div class="cliente-page-head">
-                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-                    <h1 style="margin:0;">Encomenda #<?php echo (int)$encomenda['id']; ?></h1>
-                    <span class="order-status status-<?php echo str_replace(' ', '-', $encomenda['estado']); ?>" style="font-size:0.8rem;">
+                <div class="cliente-page-head-row">
+                    <h1>Encomenda #<?php echo (int)$encomenda['id']; ?></h1>
+                    <span class="order-status status-<?php echo str_replace(' ', '-', $encomenda['estado']); ?>">
                         <?php echo htmlspecialchars($encomenda['estado']); ?>
                     </span>
                 </div>

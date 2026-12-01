@@ -498,3 +498,14 @@
         width: 100%;
     }
 }
+
+/* Formulário de produto: largura, nota da galeria */
+.admin-form-container--wide {
+    max-width: 1200px;
+}
+
+.galeria-hint {
+    font-size: 0.85rem;
+    color: var(--cor-slate-500);
+    margin-bottom: 15px;
+}

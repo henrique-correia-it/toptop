@@ -57,7 +57,7 @@
             if (match) visiveis++;
         });
         const vazio = document.getElementById('portesSemResultados');
-        if (vazio) vazio.style.display = visiveis === 0 ? '' : 'none';
+        if (vazio) vazio.hidden = visiveis !== 0;
     }
 
     document.addEventListener('DOMContentLoaded', function () {

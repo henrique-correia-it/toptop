@@ -67,3 +67,21 @@
     width: calc(100% - 24px);
     border-radius: 18px;
 }
+
+/* Modal: mover produtos antes de apagar a categoria */
+#modal-migrar-cat .modal-confirmacao-conteudo {
+    overflow: visible;
+}
+
+#migrar-cat-select-wrap {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+#migrar-cat-select-wrap > label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cor-slate-600);
+    margin-bottom: 6px;
+}

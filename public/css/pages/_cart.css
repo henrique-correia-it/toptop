@@ -1,4 +1,4 @@
-/* â”€â”€ PÃGINA DO CARRINHO (PREMIUM REDESIGN) â”€â”€ */
+/* ── PÁGINA DO CARRINHO (PREMIUM REDESIGN) ── */
 
 .pagina-carrinho {
     max-width: 1200px;
@@ -18,7 +18,7 @@
     display: block;
 }
 
-/* â”€â”€ Lista de Itens â”€â”€ */
+/* ── Lista de Itens ── */
 .cart-items-wrapper {
     background: transparent;
     min-width: 0; /* Evita quebra de grid com textos longos */
@@ -47,7 +47,7 @@
     margin-top: auto;
 }
 
-/* â”€â”€ SumÃ¡rio Lateral â”€â”€ */
+/* ── Sumário Lateral ── */
 .cart-summary-wrapper {
     position: sticky;
     top: 120px;
@@ -56,7 +56,7 @@
 .cart-summary-card {
     background: var(--cor-superficie-cartao);
     border: 1px solid var(--cor-borda-cartao);
-    border-radius: 20px;
+    border-radius: var(--radius-card);
     padding: 30px;
     margin-bottom: 24px;
     color: var(--cor-texto);
@@ -150,50 +150,17 @@
     height: 14px;
 }
 
-/* AÃ§Ãµes Inferiores */
-.cart-actions-bottom {
-    margin-top: 30px;
-    padding-top: 30px;
-    border-top: 1px solid var(--cor-divisor-pagina);
-}
-
-.btn-continue-shopping {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--cor-slate-500);
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.btn-continue-shopping:hover {
-    color: var(--cor-preto);
-}
-
-.btn-continue-shopping svg {
-    width: 18px;
-    height: 18px;
-}
-
 /* Loading & Empty State */
 .cart-loading, .cart-empty-state {
     text-align: center;
     padding: 100px 0;
 }
 
-.pagina-carrinho .spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--cor-slate-100);
-    border-top: 3px solid var(--cor-preto);
-    border-radius: 50%;
-    margin: 0 auto 20px;
-    animation: spin 1s linear infinite;
+.cart-loading .ui-spinner {
+    margin-bottom: 20px;
 }
 
-/* â”€â”€ Responsividade â”€â”€ */
+/* ── Responsividade ── */
 @media (max-width: 992px) {
     .cart-container {
         grid-template-columns: 1fr;
@@ -206,13 +173,18 @@
 }
 
 @media (max-width: 600px) {
-    .item-carrinho {
+    .pagina-carrinho .item-carrinho {
         grid-template-columns: 70px minmax(0, 1fr) auto;
         gap: 12px;
     }
 
-    .item-carrinho img {
+    .pagina-carrinho .item-carrinho img {
         width: 70px;
         height: 88px;
     }
+}
+
+.cart-noscript {
+    max-width: 900px;
+    margin: 0 auto 20px;
 }

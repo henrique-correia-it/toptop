@@ -145,3 +145,10 @@ main.pagina-info:has(.acomp-wrap) {
     .tracking-box { flex-direction: column; align-items: stretch; text-align: center; }
     .tracking-box a { margin-left: 0; margin-top: 10px; }
 }
+
+/* Timeline cancelada, notas de entrega e ações finais */
+.tl-step.cancelada { flex: 1; }
+.tracking-pendente { color: var(--cor-cinza-medio); font-size: .85em; }
+.entrega-info-lista { display: flex; flex-direction: column; gap: 14px; }
+.entrega-info-nota { color: var(--cor-cinza-texto); display: block; margin-top: 2px; }
+.estado-acoes { text-align: center; margin-top: 20px; }

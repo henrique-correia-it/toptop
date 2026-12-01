@@ -563,7 +563,7 @@ include 'templates/header.php';
                 <h2 id="modalNome"></h2>
                 <p id="modalPreco"></p>
                 <div class="produto-meta-info">
-                    <span id="meta-referencia" class="meta-item" style="display: none;">
+                    <span id="meta-referencia" class="meta-item" hidden>
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z">
@@ -572,7 +572,7 @@ include 'templates/header.php';
                         </svg>
                         <span class="meta-texto"></span>
                     </span>
-                    <span id="meta-stock" class="meta-item" style="display: none;">
+                    <span id="meta-stock" class="meta-item" hidden>
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path
@@ -647,7 +647,7 @@ if ($abrir_produto_id > 0 && !in_array($abrir_produto_id, array_map('intval', $p
             $preload_foto = $preload_imgs[0] ?? 'default.jpg';
             $preload_slug = criar_slug($preload_row['nome'] . '-' . $preload_row['id']);
             ?>
-            <div id="produto-modal-preload" class="produto" style="display:none;"
+            <div id="produto-modal-preload" class="produto" hidden
                 data-id="<?php echo (int) $preload_row['id']; ?>"
                 data-slug="<?php echo htmlspecialchars($preload_slug, ENT_QUOTES, 'UTF-8'); ?>"
                 data-categoria="<?php echo htmlspecialchars((string)($preload_row['categoria'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>"

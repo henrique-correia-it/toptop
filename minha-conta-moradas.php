@@ -294,7 +294,7 @@ $portes_por_pais = $portes_js ?? [];
                 <?php endif; ?>
             </div>
 
-            <div class="cliente-panel" id="painel-form-morada" style="overflow: visible;">
+            <div class="cliente-panel" id="painel-form-morada">
                 <div class="cliente-panel-head"><h2 id="form-morada-titulo">Adicionar morada</h2></div>
                 <div class="cliente-form-wrap">
                     <form method="post" class="cliente-form-grid" id="form-nova-morada">
@@ -317,7 +317,7 @@ $portes_por_pais = $portes_js ?? [];
                             <span id="lbl-mor-loc">Localidade</span>
                             <?php echo ui_input('localidade', ['id' => 'mor-loc', 'required' => true, 'placeholder' => 'Porto']); ?>
                         </label>
-                        <div id="bloco-mor-provincia" style="display:none; grid-column: 1 / -1;">
+                        <div id="bloco-mor-provincia" hidden>
                             <label for="mor-prov">
                                 <span id="lbl-mor-prov">Província/Estado</span>
                                 <?php echo ui_input('provincia', ['id' => 'mor-prov']); ?>
@@ -327,7 +327,7 @@ $portes_por_pais = $portes_js ?? [];
                         <div class="form-morada-actions">
                             <?php
                             echo ui_button('Guardar morada', ['type' => 'submit', 'id' => 'btn-submit-morada', 'variant' => 'primary']);
-                            echo ui_button('Cancelar', ['id' => 'btn-cancelar-edicao', 'style' => 'display:none;', 'onclick' => 'cancelarEdicao()']);
+                            echo ui_button('Cancelar', ['id' => 'btn-cancelar-edicao', 'attrs' => ['hidden' => true], 'onclick' => 'cancelarEdicao()']);
                             ?>
                         </div>
                     </form>
@@ -400,11 +400,11 @@ function fetchAddressConfig(iso) {
     inputLoc.placeholder = fb.cityPh;
 
     if (fb.hasState) {
-        blocoProv.style.display = '';
+        blocoProv.hidden = false;
         lblProv.textContent = fb.state;
         inputProv.placeholder = fb.statePh || 'Ex: ...';
     } else {
-        blocoProv.style.display = 'none';
+        blocoProv.hidden = true;
         inputProv.value = '';
     }
 }
@@ -419,7 +419,7 @@ window.editarMorada = function(data) {
     document.getElementById('mor-edit-id').value = data.id;
     document.getElementById('form-morada-titulo').textContent = 'Editar morada';
     document.getElementById('btn-submit-morada').textContent = 'Atualizar morada';
-    document.getElementById('btn-cancelar-edicao').style.display = '';
+    document.getElementById('btn-cancelar-edicao').hidden = false;
 
     const paisRaw = (data.pais_regiao || 'PT').toUpperCase();
     const pais = (paisRaw === 'UK' && ![...selectPais.options].some(o => o.value === 'UK') && [...selectPais.options].some(o => o.value === 'GB')) ? 'GB' : paisRaw;
@@ -446,7 +446,7 @@ window.cancelarEdicao = function() {
     document.getElementById('mor-edit-id').value = '';
     document.getElementById('form-morada-titulo').textContent = 'Adicionar morada';
     document.getElementById('btn-submit-morada').textContent = 'Guardar morada';
-    document.getElementById('btn-cancelar-edicao').style.display = 'none';
+    document.getElementById('btn-cancelar-edicao').hidden = true;
     document.getElementById('form-nova-morada').reset();
     selectPais.value = 'PT';
     selectPais.dispatchEvent(new Event('change', { bubbles: true }));

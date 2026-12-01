@@ -121,8 +121,8 @@ include '../templates/header.php';
         }
 
         $clienteInfo = $enc['cliente_nome'] !== ''
-            ? '<strong>' . ui_e($enc['cliente_nome']) . '</strong>' . ($enc['cliente_email'] !== '' ? '<br><small style="color:var(--cor-slate-500);">' . ui_e($enc['cliente_email']) . '</small>' : '')
-            : ($enc['cliente_email'] !== '' ? ui_e($enc['cliente_email']) : '<span style="color:var(--cor-slate-400);">-</span>');
+            ? '<strong>' . ui_e($enc['cliente_nome']) . '</strong>' . ($enc['cliente_email'] !== '' ? '<br><small>' . ui_e($enc['cliente_email']) . '</small>' : '')
+            : ($enc['cliente_email'] !== '' ? ui_e($enc['cliente_email']) : '<span>-</span>');
 
         $reservaRows[] = [
             'attrs' => ['data-id' => (int)$enc['id']],

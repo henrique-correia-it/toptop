@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <?php
 $clienteRows = [];
 foreach ($clientes as $c) {
-    $acoes = '<div class="acoes-tabela"><form action="apagar_cliente_admin.php" method="POST" style="margin:0;">'
+    $acoes = '<div class="acoes-tabela"><form action="apagar_cliente_admin.php" method="POST">'
         . '<input type="hidden" name="id" value="' . (int)$c['id'] . '">'
         . '<input type="hidden" name="csrf_token" value="' . ui_e($_SESSION['csrf_token']) . '">'
         . ui_icon_button('delete', [
@@ -180,7 +180,7 @@ echo ui_table([
     'selectable'        => true,
     'sel_hidden_inline' => true,
     'wrap_id'           => 'table-wrapper',
-    'wrap_style'        => 'max-width:1200px;margin:0 auto;',
+    'wrap_class'        => 'table-wrapper table-wrapper--page',
     'empty_message'     => 'Nenhum cliente encontrado.',
     'sort'              => ['by' => $sort_by, 'dir' => $sort_dir, 'page_param' => 'p'],
 ]);

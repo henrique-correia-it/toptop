@@ -123,7 +123,7 @@ $ordem    = ['col' => $sort_map[$sort_by], 'dir' => strtoupper($sort_dir)];
 
                 $fotoCell = "<div class='prod-foto-wrap'><img src='/public/images/" . ui_e($row['foto_principal']) . "' alt='" . ui_e($row['nome']) . "'></div>";
 
-                $acoesCell = '<div class="acoes-tabela" style="display:flex; gap:8px;">'
+                $acoesCell = '<div class="acoes-tabela">'
                     . ui_icon_button('edit', ['href' => 'editar.php?id=' . $id . '&return_to=admin_produtos', 'title' => 'Editar produto'])
                     . ui_icon_button('duplicate', ['class' => 'btn-duplicar', 'title' => 'Duplicar produto', 'attrs' => ['data-id' => $id, 'data-csrf' => $_SESSION['csrf_token']]])
                     . ui_icon_button('delete', ['class' => 'btn-del-single', 'title' => 'Apagar produto', 'attrs' => ['data-id' => $id, 'data-nome' => $row['nome']]])
@@ -131,7 +131,7 @@ $ordem    = ['col' => $sort_map[$sort_by], 'dir' => strtoupper($sort_dir)];
 
                 $temPromo = !empty($row['preco_promocional']) && $row['preco_promocional'] > 0;
                 $precoHtml = $temPromo
-                    ? "<span class='promo-tabela'>" . format_money($row['preco_promocional']) . "</span><br><small style='text-decoration:line-through;'>" . format_money($row['preco']) . '</small>'
+                    ? "<span class='promo-tabela'>" . format_money($row['preco_promocional']) . "</span><br><small class='preco-riscado'>" . format_money($row['preco']) . '</small>'
                     : "<span class='preco-tabela'>" . format_money($row['preco']) . '</span>';
 
                 $produtoHtml = "<span class='nome-produto-tabela'>" . ui_e($row['nome']) . '</span>';
@@ -156,7 +156,7 @@ $ordem    = ['col' => $sort_map[$sort_by], 'dir' => strtoupper($sort_dir)];
                         ui_e($row['categoria']),
                         ['class' => 'preco-cell', 'html' => $precoHtml],
                         ['class' => 'stock-cell', 'html' => "<span class='stock-value'>{$stock_total}</span>{$aviso_stock_html}"],
-                        ['style' => 'text-align:center;', 'html' => ui_badge($ativo === 1 ? 'Visível' : 'Oculto', $ativo === 1 ? 'success' : 'neutral', [
+                        ['class' => 'cell-center', 'html' => ui_badge($ativo === 1 ? 'Visível' : 'Oculto', $ativo === 1 ? 'success' : 'neutral', [
                             'tag'         => 'button',
                             'interactive' => true,
                             'class'       => 'btn-toggle-status ' . ($ativo === 1 ? 'visivel' : 'oculto'),
@@ -180,7 +180,7 @@ $ordem    = ['col' => $sort_map[$sort_by], 'dir' => strtoupper($sort_dir)];
             'Ações',
         ], $prodRows, [
             'wrap_id'       => 'table-wrapper',
-            'wrap_style'    => 'max-width: 1200px; width: 100%; margin-left:auto; margin-right:auto;',
+            'wrap_class'    => 'table-wrapper table-wrapper--page',
             'table_class'   => 'admin-table tabela-produtos',
             'empty_message' => ($filtro_q !== '' || $filtro_cat !== '') ? 'Nenhum produto encontrado com os filtros selecionados.' : 'Ainda não há produtos registados.',
             'sort'          => ['by' => $sort_by, 'dir' => $sort_dir, 'page_param' => 'pagina', 'unset_params' => ['ordenar']],
@@ -268,7 +268,7 @@ renderContextMenu([
 </template>
 
 <!-- Hidden form for bulk/single delete -->
-<form id="form-delete" action="apagar_massa.php" method="POST" style="display:none;">
+<form id="form-delete" action="apagar_massa.php" method="POST" hidden>
     <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
     <div id="form-ids"></div>
 </form>
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             const precoStr = '€' + data.preco.toFixed(2).replace('.', ',');
                             if (data.preco_promocional && data.preco_promocional > 0) {
                                 const promoStr = '€' + data.preco_promocional.toFixed(2).replace('.', ',');
-                                precoCell.innerHTML = `<span class="promo-tabela">${promoStr}</span><br><small style="text-decoration:line-through;">${precoStr}</small>`;
+                                precoCell.innerHTML = `<span class="promo-tabela">${promoStr}</span><br><small class="preco-riscado">${precoStr}</small>`;
                             } else {
                                 precoCell.innerHTML = `<span class="preco-tabela">${precoStr}</span>`;
                             }

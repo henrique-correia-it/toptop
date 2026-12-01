@@ -249,7 +249,7 @@ include '../templates/header.php';
                     <?php
                     $mp = $encomenda['metodo_pagamento'] ?? 'N/D';
                     if ($mp === 'Stripe' && $encomenda['estado'] === 'pendente') {
-                        echo '<span style="color:#888;">A aguardar confirmação de pagamento…</span>';
+                        echo '<span class="pagamento-pendente-nota">A aguardar confirmação de pagamento…</span>';
                     } elseif ($mp === 'Stripe') {
                         echo '<span>Stripe</span>';
                     } else {
@@ -288,7 +288,7 @@ include '../templates/header.php';
             <?php
             echo ui_card(ob_get_clean(), [
                 'variant'    => 'form',
-                'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Informação do Cliente',
+                'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Informação do Cliente',
             ]);
             ?>
 
@@ -315,17 +315,17 @@ include '../templates/header.php';
 
                 $itemRows[] = [
                     'cells' => [
-                        ['style' => 'text-align: left;', 'html' => $prodCell],
+                        ['class' => 'cell-left', 'html' => $prodCell],
                         ui_e($item['quantidade']),
-                        ['style' => 'text-align: right;', 'html' => format_money($item['preco_unitario'] * $item['quantidade'])],
+                        ['class' => 'cell-right', 'html' => format_money($item['preco_unitario'] * $item['quantidade'])],
                     ],
                 ];
             }
             echo ui_table(
                 [
-                    ['label' => 'Produto', 'attrs' => ['style' => 'text-align: left;']],
+                    ['label' => 'Produto', 'class' => 'cell-left'],
                     'Qtd',
-                    ['label' => 'Total', 'attrs' => ['style' => 'text-align: right;']],
+                    ['label' => 'Total', 'class' => 'cell-right'],
                 ],
                 $itemRows,
                 ['wrap_class' => 'table-wrapper', 'table_class' => 'admin-table tabela-itens-encomenda']
@@ -342,14 +342,14 @@ include '../templates/header.php';
             echo ui_card(ob_get_clean(), [
                 'variant'    => 'form',
                 'class'      => 'order-card-clip',
-                'body_style' => 'padding: 0;',
-                'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Produtos da Encomenda',
+                'body_class' => 'form-card-body--flush',
+                'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Produtos da Encomenda',
             ]);
             ?>
 
             <?php if (!empty($mensagens_enviadas)): ?>
             <?php ob_start(); ?>
-            <div class="historico-mensagens" style="padding: 0;">
+            <div class="historico-mensagens">
                 <?php foreach (array_reverse($mensagens_enviadas) as $msg): ?>
                 <div class="mensagem-item">
                     <div class="mensagem-header">
@@ -369,8 +369,8 @@ include '../templates/header.php';
             <?php
             echo ui_card(ob_get_clean(), [
                 'variant'    => 'form',
-                'body_style' => 'padding-top: 10px;',
-                'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Histórico de Comunicações',
+                'body_class' => 'form-card-body--tight-top',
+                'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Histórico de Comunicações',
             ]);
             ?>
             <?php endif; ?>
@@ -422,7 +422,7 @@ include '../templates/header.php';
                     );
                     ?>
                     <div class="zona-perigo">
-                        <?php echo ui_button('Cancelar e Repor Stock', ['id' => 'btn-eliminar-incompleta', 'variant' => 'danger', 'style' => 'width: 100%; margin-bottom: 10px;']); ?>
+                        <?php echo ui_button('Cancelar e Repor Stock', ['id' => 'btn-eliminar-incompleta', 'variant' => 'danger', 'full' => true]); ?>
                         <p>Repõe as unidades reservadas no stock e elimina esta encomenda incompleta.</p>
                     </div>
                 <?php else: ?>
@@ -438,22 +438,22 @@ include '../templates/header.php';
                         'value'   => $encomenda['estado'],
                     ]);
                     ?>
-                    <div id="campos-contexto-tracking" style="display:none;">
+                    <div id="campos-contexto-tracking" hidden>
                         <?php echo ui_field('', 'Código de Tracking (Opcional)', [
                             'id'          => 'codigo_tracking',
                             'placeholder' => 'Ex: PT123456789PT',
                             'value'       => $encomenda['codigo_tracking'] ?? '',
                         ]); ?>
                     </div>
-                    <?php echo ui_button('Guardar Alterações', ['id' => 'btn-atualizar-estado', 'variant' => 'primary', 'style' => 'width: 100%;']); ?>
+                    <?php echo ui_button('Guardar Alterações', ['id' => 'btn-atualizar-estado', 'variant' => 'primary', 'full' => true]); ?>
                     <?php if (in_array($encomenda['estado'], ['pendente', 'pago'])): ?>
                     <hr class="order-panel-divider">
                     <div class="zona-perigo">
                         <?php if ($encomenda['estado'] === 'pendente'): ?>
-                            <?php echo ui_button('Cancelar Encomenda', ['id' => 'btn-cancelar-encomenda', 'variant' => 'danger', 'style' => 'width: 100%; margin-bottom: 10px;', 'attrs' => ['data-tipo' => 'nao_paga']]); ?>
+                            <?php echo ui_button('Cancelar Encomenda', ['id' => 'btn-cancelar-encomenda', 'variant' => 'danger', 'full' => true, 'attrs' => ['data-tipo' => 'nao_paga']]); ?>
                             <p>O pagamento ainda não foi confirmado.</p>
                         <?php elseif ($encomenda['estado'] === 'pago'): ?>
-                            <?php echo ui_button('Cancelar e Reembolsar', ['id' => 'btn-cancelar-reembolsar', 'variant' => 'danger', 'style' => 'width: 100%; margin-bottom: 10px;']); ?>
+                            <?php echo ui_button('Cancelar e Reembolsar', ['id' => 'btn-cancelar-reembolsar', 'variant' => 'danger', 'full' => true]); ?>
                             <p>Ação irreversível via Stripe.</p>
                         <?php endif; ?>
                     </div>
@@ -475,7 +475,7 @@ include '../templates/header.php';
                     'rows'          => 6,
                     'placeholder'   => 'Escreva aqui a sua mensagem...',
                 ]);
-                echo ui_button('Enviar Email', ['id' => 'btn-enviar-email', 'variant' => 'primary', 'style' => 'width: 100%;']);
+                echo ui_button('Enviar Email', ['id' => 'btn-enviar-email', 'variant' => 'primary', 'full' => true]);
                 ?>
             </div>
 
@@ -488,17 +488,17 @@ include '../templates/header.php';
                     'control_class' => 'auto-resize-textarea',
                     'rows'          => 6,
                 ]);
-                echo ui_button('Guardar Notas', ['id' => 'btn-guardar-notas', 'variant' => 'default', 'style' => 'width: 100%;']);
+                echo ui_button('Guardar Notas', ['id' => 'btn-guardar-notas', 'variant' => 'default', 'full' => true]);
                 ?>
             </div>
             <?php endif; ?>
-            <?php echo ui_card(ob_get_clean(), ['variant' => 'form', 'class' => 'order-actions-card', 'body_style' => 'padding: 0;']); ?>
+            <?php echo ui_card(ob_get_clean(), ['variant' => 'form', 'class' => 'order-actions-card', 'body_class' => 'form-card-body--flush']); ?>
         </div>
     </div>
 </main>
 
 <div id="modal-comunicacao" class="modal-confirmacao" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-    <div class="modal-confirmacao-conteudo" style="max-width: 560px; text-align: left;">
+    <div class="modal-confirmacao-conteudo">
         <h3 id="modal-titulo">Notificar Cliente</h3>
         <p id="modal-subtitulo">A alterar estado para: <strong id="modal-novo-estado-texto"></strong></p>
 
@@ -558,7 +558,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function toggleCamposContextuais() {
         if (!selectEstado) return;
-        campoTracking.style.display = (selectEstado.value === 'enviada') ? 'block' : 'none';
+        campoTracking.hidden = selectEstado.value !== 'enviada';
     }
 
     async function abrirModalNotificacao(novoEstado) {
@@ -612,7 +612,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const tracking   = document.getElementById('codigo_tracking')?.value || '';
 
         const mudouEstado   = novoEstado !== estadoOriginal;
-        const mudouTracking = campoTracking.style.display !== 'none' && tracking !== (encomenda.codigo_tracking || '');
+        const mudouTracking = !campoTracking.hidden && tracking !== (encomenda.codigo_tracking || '');
 
         if (!mudouEstado && !mudouTracking) {
             mostrarPopup('Nenhuma alteração para guardar.', 'erro');

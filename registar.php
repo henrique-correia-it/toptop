@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 include __DIR__ . '/templates/header.php';
 ?>
 
-<main style="background-color: transparent;">
+<main class="auth-main">
     <div class="login-container">
         <div class="login-card">
 
@@ -84,7 +84,7 @@ include __DIR__ . '/templates/header.php';
                 ?>
                 <h2>Verifica o teu email</h2>
                 <p class="cliente-auth-copy">Enviámos um link de confirmação para <strong><?php echo htmlspecialchars($email_pendente !== '' ? $email_pendente : 'o teu email', ENT_QUOTES, 'UTF-8'); ?></strong>. Abre o email e clica no link para ativares a conta.</p>
-                <div class="form-actions-footer" style="margin-top:1.5rem;">
+                <div class="form-actions-footer form-actions-footer--compact">
                     <a href="/entrar" class="link-recuperar">Já ativei - entrar</a>
                 </div>
             <?php else: ?>
@@ -113,24 +113,14 @@ include __DIR__ . '/templates/header.php';
                 </div>
                 <div class="form-group">
                     <label for="password">Palavra-passe</label>
-                    <div class="password-wrapper">
-                        <?php echo ui_input('password', ['type' => 'password', 'id' => 'password', 'required' => true, 'autocomplete' => 'new-password']); ?>
-                        <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="password" style="background:none;border:none;padding:0;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                        </button>
-                    </div>
+                    <?php echo ui_input('password', ['type' => 'password', 'id' => 'password', 'required' => true, 'autocomplete' => 'new-password', 'password_toggle' => true]); ?>
                 </div>
                 <div class="form-group">
                     <label for="password_confirm">Confirmar palavra-passe</label>
-                    <div class="password-wrapper">
-                        <?php echo ui_input('password_confirm', ['type' => 'password', 'id' => 'password_confirm', 'required' => true, 'autocomplete' => 'new-password']); ?>
-                        <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="password_confirm" style="background:none;border:none;padding:0;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                        </button>
-                    </div>
+                    <?php echo ui_input('password_confirm', ['type' => 'password', 'id' => 'password_confirm', 'required' => true, 'autocomplete' => 'new-password', 'password_toggle' => true]); ?>
                 </div>
 
-                <div style="margin-top: 10px;">
+                <div class="form-submit-row">
                     <?php echo ui_button('Criar conta', ['type' => 'submit', 'variant' => 'primary', 'full' => true]); ?>
                 </div>
             </form>

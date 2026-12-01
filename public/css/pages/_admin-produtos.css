@@ -26,31 +26,19 @@
     margin-left: auto;
 }
 
+/* Todos os controlos da toolbar (botões, selects e pesquisa) têm a mesma altura.
+   O botão "Selecionar" é um .ui-btn normal; o estado ativo vem de ui/_primitives.css. */
+.prod-toolbar .ui-btn,
+.prod-toolbar .select-wrapper .custom-select-trigger,
+.prod-toolbar .select-wrapper select,
+.prod-toolbar .search-input-toolbar {
+    height: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+}
 .btn-sel-mode {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background-color: var(--cor-branco) !important;
-    color: var(--cor-texto) !important;
-    border-color: var(--cor-texto) !important;
     white-space: nowrap;
-    transition: all .2s ease;
-    height: 44px;
-    box-sizing: border-box;
 }
-.prod-toolbar .button {
-    display: inline-flex; align-items: center; justify-content: center;
-    height: 44px;
-    box-sizing: border-box;
-}
-.btn-sel-mode:hover { 
-    background-color: var(--cor-texto) !important; 
-    color: var(--cor-branco) !important;
-}
-.btn-sel-mode.active { 
-    border-color: #3b82f6 !important; 
-    background-color: #eff6ff !important; 
-    color: #1d4ed8 !important; 
-}
-.btn-sel-mode svg { transition: transform .2s; }
 
 /* ── Page Specific ── */
 .sel-mode .tabela-produtos tbody tr:hover { background: #f5f9ff; }
@@ -173,8 +161,6 @@
         grid-column: 1 / -1;
         order: 1;
         width: 100%;
-        height: 44px;
-        min-height: 44px;
         justify-content: center;
     }
 
@@ -187,7 +173,6 @@
     }
     .prod-toolbar .search-input-toolbar {
         width: 100%;
-        height: 44px;
         font-size: 0.88rem;
     }
 
@@ -201,8 +186,6 @@
     }
     .prod-toolbar .select-wrapper .custom-select-trigger {
         width: 100%;
-        height: 42px;
-        min-height: 42px;
         font-size: 0.85rem;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -212,13 +195,13 @@
         grid-column: 2;
         order: 4;
         width: auto;
-        height: 42px;
-        min-height: 42px;
-        padding-left: 16px !important;
-        padding-right: 16px !important;
+        padding-left: 16px;
+        padding-right: 16px;
         font-size: 0.84rem;
         white-space: nowrap;
     }
 }
 
 
+
+.preco-riscado { text-decoration: line-through; }

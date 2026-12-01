@@ -81,8 +81,8 @@ $rows = [
 
         <?php
         echo ui_table([
-            ['label' => 'Categoria', 'attrs' => ['style' => 'text-align: left;']],
-            ['label' => 'Conteúdo', 'attrs' => ['style' => 'text-align: left;']],
+            ['label' => 'Categoria', 'class' => 'cell-left'],
+            ['label' => 'Conteúdo', 'class' => 'cell-left'],
             'Tamanho',
             'Peso',
             'Ações',

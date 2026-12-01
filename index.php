@@ -333,7 +333,7 @@ $recentes = $recentes_query ? $recentes_query->fetch_all(MYSQLI_ASSOC) : [];
         </div>
         <?php if ($isGlobalEditMode): ?>
             <div class="home-bento-editbar" id="home-bento-editbar">
-                <div class="bento-layout-selector home-layout-selector" id="home-layout-selector" style="display:none;">
+                <div class="bento-layout-selector home-layout-selector" id="home-layout-selector" hidden>
                     <span class="layout-label">Layout:</span>
                     <div class="layout-btns">
                         <button type="button" class="layout-btn" data-variant="1">1</button>

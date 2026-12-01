@@ -125,10 +125,10 @@ $recent_logs = getRecentAppLogs(5);
             <p>Bem-vindo ao centro de controlo técnico, <strong><?php echo htmlspecialchars($_SESSION['admin_username']); ?></strong>.</p>
         </div>
         <div class="header-actions">
-            <form id="backup-db-form" method="post" action="ajax_backup_db.php" style="display:inline; margin:0;">
+            <form id="backup-db-form" method="post" action="ajax_backup_db.php">
                 <?php echo csrf_input(); ?>
                 <input type="hidden" name="current_password" value="">
-                <?php echo ui_button('Cópia de Segurança (DB)', ['class' => 'btn-backup', 'title' => 'Gerar dump SQL completo', 'onclick' => "document.getElementById('backup-password-dialog').showModal()", 'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ']); ?>
+                <?php echo ui_button('Cópia de Segurança (DB)', ['class' => 'btn-backup', 'title' => 'Gerar dump SQL completo', 'onclick' => "document.getElementById('backup-password-dialog').showModal()", 'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ']); ?>
             </form>
             <dialog id="backup-password-dialog" class="ui-dialog">
                 <div class="qe-card">
@@ -136,9 +136,9 @@ $recent_logs = getRecentAppLogs(5);
                         <h3>Confirmar backup</h3>
                     </div>
                     <form method="dialog" onsubmit="event.preventDefault(); descarregarBackupDb();" class="qe-body">
-                        <p style="margin:0;">Introduza a sua palavra-passe para descarregar a base de dados.</p>
+                        <p>Introduza a sua palavra-passe para descarregar a base de dados.</p>
                         <?php echo ui_input('', ['id' => 'backup-current-password', 'type' => 'password', 'class' => 'qe-in', 'required' => true, 'autocomplete' => 'current-password', 'placeholder' => 'Palavra-passe atual']); ?>
-                        <p id="backup-error" role="alert" style="display:none; margin:0; padding:10px 12px; border-radius:10px; background:var(--cor-perigo-bg); color:#b91c1c; font-size:0.84rem;"></p>
+                        <p id="backup-error" class="ui-alert ui-alert--danger" role="alert" hidden></p>
                         <div class="qe-btns">
                             <?php
                             echo ui_button('Cancelar', ['onclick' => "document.getElementById('backup-password-dialog').close()"]);
@@ -154,9 +154,9 @@ $recent_logs = getRecentAppLogs(5);
                         <h3>Confirmar alteração do Stripe</h3>
                     </div>
                     <form id="stripe-password-form" method="dialog" class="qe-body">
-                        <p style="margin:0;">Introduza a sua palavra-passe para alterar o modo do Stripe para <strong id="stripe-target-mode-label" style="color:var(--cor-slate-900);">LIVE</strong>.</p>
+                        <p>Introduza a sua palavra-passe para alterar o modo do Stripe para <strong id="stripe-target-mode-label">LIVE</strong>.</p>
                         <?php echo ui_input('', ['id' => 'stripe-current-password', 'type' => 'password', 'class' => 'qe-in', 'required' => true, 'autocomplete' => 'current-password', 'placeholder' => 'Palavra-passe atual']); ?>
-                        <p id="stripe-password-error" role="alert" style="display:none; margin:0; padding:10px 12px; border-radius:10px; background:var(--cor-perigo-bg); color:#b91c1c; font-size:0.84rem;"></p>
+                        <p id="stripe-password-error" class="ui-alert ui-alert--danger" role="alert" hidden></p>
                         <div class="qe-btns">
                             <?php
                             echo ui_button('Cancelar', ['onclick' => "document.getElementById('stripe-password-dialog').close()"]);
@@ -176,7 +176,7 @@ $recent_logs = getRecentAppLogs(5);
 
                 if (!input.reportValidity()) return;
 
-                errorBox.style.display = 'none';
+                errorBox.hidden = true;
                 errorBox.textContent = '';
                 button.disabled = true;
                 button.textContent = 'A preparar...';
@@ -210,7 +210,7 @@ $recent_logs = getRecentAppLogs(5);
                     dialog.close();
                 } catch (error) {
                     errorBox.textContent = error.message;
-                    errorBox.style.display = 'block';
+                    errorBox.hidden = false;
                     input.select();
                     input.focus();
                 } finally {
@@ -219,43 +219,43 @@ $recent_logs = getRecentAppLogs(5);
                 }
             }
             </script>
-            <div class="simulate-wrap" style="position:relative;">
-                <?php echo ui_button('Simular Encomenda', ['id' => 'btn-criar-encomenda-fake', 'class' => 'btn-simulate', 'title' => 'Gerar encomenda fictícia', 'html' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Simular Encomenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; margin-left: 2px; transition: transform 0.2s;" id="simulate-chevron"><polyline points="6 9 12 15 18 9"/></svg>']); ?>
-                <div id="simulate-dropdown" class="simulate-dropdown" style="display:none;">
+            <div class="simulate-wrap">
+                <?php echo ui_button('Simular Encomenda', ['id' => 'btn-criar-encomenda-fake', 'class' => 'btn-simulate', 'title' => 'Gerar encomenda fictícia', 'html' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Simular Encomenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="simulate-chevron"><polyline points="6 9 12 15 18 9"/></svg>']); ?>
+                <div id="simulate-dropdown" class="simulate-dropdown" hidden>
                     <div class="simulate-dropdown-item" data-estado="pago">
-                        <span class="sim-dot" style="background:#10b981;"></span>
+                        <span class="sim-dot sim-dot--success"></span>
                         <div><strong>Pago</strong><span>Pagamento confirmado</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="a aguardar pagamento">
-                        <span class="sim-dot" style="background:#f59e0b;"></span>
+                        <span class="sim-dot sim-dot--warning"></span>
                         <div><strong>A Aguardar Pagamento</strong><span>Stripe criado, sem confirmação</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="incompleta">
-                        <span class="sim-dot" style="background:#f59e0b;"></span>
+                        <span class="sim-dot sim-dot--warning"></span>
                         <div><strong>Incompleta</strong><span>Checkout abandonado</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="em processamento">
-                        <span class="sim-dot" style="background:#3b82f6;"></span>
+                        <span class="sim-dot sim-dot--info"></span>
                         <div><strong>Em Processamento</strong><span>Admin a preparar</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="enviada">
-                        <span class="sim-dot" style="background:#3b82f6;"></span>
+                        <span class="sim-dot sim-dot--info"></span>
                         <div><strong>Enviada</strong><span>Com número de tracking</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="pronta para levantamento">
-                        <span class="sim-dot" style="background:#3b82f6;"></span>
+                        <span class="sim-dot sim-dot--info"></span>
                         <div><strong>Pronta para Levantamento</strong><span>Aguarda recolha na loja</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="concluida">
-                        <span class="sim-dot" style="background:#10b981;"></span>
+                        <span class="sim-dot sim-dot--success"></span>
                         <div><strong>Concluída</strong><span>Entregue e fechada</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="cancelada">
-                        <span class="sim-dot" style="background:#ef4444;"></span>
+                        <span class="sim-dot sim-dot--danger"></span>
                         <div><strong>Cancelada</strong><span>Cancelada e stock reposto</span></div>
                     </div>
                     <div class="simulate-dropdown-item" data-estado="pagamento na entrega">
-                        <span class="sim-dot" style="background:#7c3aed;"></span>
+                        <span class="sim-dot sim-dot--purple"></span>
                         <div><strong>Pagamento na Entrega</strong><span>Pagar ao receber / na loja</span></div>
                     </div>
                 </div>
@@ -269,9 +269,9 @@ $recent_logs = getRecentAppLogs(5);
         echo ui_stat_card($is_live ? 'LIVE' : 'TEST', 'Stripe Mode', [
             'class'      => $is_live ? 'stripe-live' : 'stripe-test',
             'value_id'   => 'stripe-mode-label',
-            'attrs'      => ['id' => 'stripe-card-toggle', 'style' => 'cursor: pointer; position: relative;'],
+            'attrs'      => ['id' => 'stripe-card-toggle'],
             'icon'       => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
-            'extra_html' => '<input type="checkbox" id="stripe-mode-hidden-checkbox" style="display:none;"' . ($is_live ? ' checked' : '') . '>',
+            'extra_html' => '<input type="checkbox" id="stripe-mode-hidden-checkbox" hidden' . ($is_live ? ' checked' : '') . '>',
         ]);
 
         echo ui_stat_card((string)$fotos_fantasma_real, 'Fotos Fantasma', [
@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const mode   = isLive ? 'LIVE' : 'TEST';
             if (stripeTargetModeLbl) stripeTargetModeLbl.textContent = mode;
             if (stripePwError) {
-                stripePwError.style.display = 'none';
+                stripePwError.hidden = true;
                 stripePwError.textContent = '';
             }
             if (stripePwInput) stripePwInput.value = '';
@@ -408,7 +408,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const mode   = isLive ? 'live' : 'test';
 
             if (stripePwError) {
-                stripePwError.style.display = 'none';
+                stripePwError.hidden = true;
                 stripePwError.textContent = '';
             }
             if (stripeConfirmBtn) {
@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     } else {
                         if (stripePwError) {
                             stripePwError.textContent = data.mensagem || 'Palavra-passe incorreta.';
-                            stripePwError.style.display = 'block';
+                            stripePwError.hidden = false;
                         }
                         stripePwInput.select();
                         stripePwInput.focus();
@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 .catch(() => {
                     if (stripePwError) {
                         stripePwError.textContent = 'Erro de rede ao alterar o modo Stripe.';
-                        stripePwError.style.display = 'block';
+                        stripePwError.hidden = false;
                     }
                 })
                 .finally(() => {
@@ -470,8 +470,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const simChevron  = document.getElementById('simulate-chevron');
 
     function criarEncomendaFake(estado) {
-        simDropdown.style.display = 'none';
-        simChevron.style.transform = '';
+        simDropdown.hidden = true;
+        simChevron.classList.remove('is-open');
         btnFakeEnc.disabled = true;
 
         fetch('ajax_criar_encomenda_fake.php', {
@@ -500,9 +500,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btnFakeEnc) {
         btnFakeEnc.addEventListener('click', function (e) {
             e.stopPropagation();
-            const open = simDropdown.style.display !== 'none';
-            simDropdown.style.display = open ? 'none' : 'block';
-            simChevron.style.transform = open ? '' : 'rotate(180deg)';
+            const open = !simDropdown.hidden;
+            simDropdown.hidden = open;
+            simChevron.classList.toggle('is-open', !open);
         });
 
         simDropdown.querySelectorAll('.simulate-dropdown-item').forEach(item => {
@@ -512,8 +512,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         document.addEventListener('click', function () {
-            simDropdown.style.display = 'none';
-            simChevron.style.transform = '';
+            simDropdown.hidden = true;
+            simChevron.classList.remove('is-open');
         });
         simDropdown.addEventListener('click', e => e.stopPropagation());
     }

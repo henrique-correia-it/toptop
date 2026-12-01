@@ -15,12 +15,12 @@ if (empty($isGlobalEditMode)) {
                     </div>
                 </div>
 
-                <div id="home-edit-image-fields" style="display: none;">
+                <div id="home-edit-image-fields" hidden>
                     <div class="header-logo-preview home-hero-upload-preview" id="home-hero-preview-container">
                     </div>
                     <div class="form-group">
                         <label class="custom-file-upload home-hero-upload-dropzone">
-                            <input type="file" id="home-edit-imagem" accept="image/jpeg,image/png,image/webp,image/avif" style="display: none;">
+                            <input type="file" id="home-edit-imagem" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
                             <svg class="home-hero-upload-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                             <div class="home-hero-upload-title">Clique para escolher a nova imagem</div>
                             <div class="home-hero-upload-hint">Formatos suportados: JPG, PNG, WebP, AVIF. Max: 5MB</div>
@@ -37,7 +37,7 @@ if (empty($isGlobalEditMode)) {
             <?php
             echo ui_card(ob_get_clean(), [
                 'variant'     => 'form',
-                'style'       => 'border:0; box-shadow:none; margin:0;',
+                'class'       => 'form-card--plain',
                 'header_html' => '<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4L18.5 2.5z"></path></svg></div><h3>Editar Texto Inicial</h3>',
             ]);
             ?>
@@ -62,7 +62,7 @@ if (empty($isGlobalEditMode)) {
             <?php
             echo ui_card(ob_get_clean(), [
                 'variant'     => 'form',
-                'style'       => 'border:0; box-shadow:none; margin:0;',
+                'class'       => 'form-card--plain',
                 'header_html' => '<div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4L18.5 2.5z"></path></svg></div><h3>Editar Categoria</h3>',
             ]);
             ?>
@@ -95,7 +95,7 @@ if (empty($isGlobalEditMode)) {
 
                     if (chave === 'home_hero_bg') {
                         document.getElementById('home-edit-text-fields').style.display = 'none';
-                        document.getElementById('home-edit-image-fields').style.display = 'block';
+                        document.getElementById('home-edit-image-fields').hidden = false;
                         document.getElementById('home-edit-imagem').value = '';
                         
                         // Preview da imagem atual
@@ -104,7 +104,7 @@ if (empty($isGlobalEditMode)) {
                         document.getElementById('home-hero-preview-container').style.backgroundImage = currentBg;
                     } else {
                         document.getElementById('home-edit-text-fields').style.display = 'block';
-                        document.getElementById('home-edit-image-fields').style.display = 'none';
+                        document.getElementById('home-edit-image-fields').hidden = true;
                         document.getElementById('home-edit-conteudo').value = editable.innerText.trim();
                     }
 
@@ -277,14 +277,14 @@ if (empty($isGlobalEditMode)) {
             const editbar = document.getElementById('home-bento-editbar');
             if (n >= 4 && n <= 8 && homeBentoDesktop.matches) {
                 if (editbar) editbar.style.display = 'flex';
-                homeLayoutSelector.style.display = 'flex';
+                homeLayoutSelector.hidden = false;
                 const variant = parseInt(homeSavedLayouts[n] || 1, 10);
                 homeLayoutSelector.querySelectorAll('.layout-btn').forEach(btn => {
                     btn.classList.toggle('active', parseInt(btn.dataset.variant, 10) === variant);
                 });
             } else {
                 if (editbar) editbar.style.display = 'none';
-                homeLayoutSelector.style.display = 'none';
+                homeLayoutSelector.hidden = true;
             }
         }
 

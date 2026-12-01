@@ -33,7 +33,7 @@
     min-width: 196px;
 }
 
-/* Seta / Chevron elegante com rotaÃ§Ã£o suave */
+/* Seta / Chevron elegante com rotação suave */
 .select-wrapper::after {
     content: '';
     position: absolute;
@@ -177,7 +177,7 @@
     white-space: nowrap;
 }
 
-/* Menu flutuante de opÃ§Ãµes */
+/* Menu flutuante de opções */
 .custom-select-options {
     position: absolute;
     top: calc(100% + 6px);

@@ -175,7 +175,7 @@ include '../templates/header.php';
         $mp = $enc['metodo_pagamento'] ?? 'Stripe';
         $acoes = '<div class="acoes-tabela">'
             . ui_icon_button('edit', ['href' => 'detalhes_encomenda.php?id=' . (int)$enc['id'] . '&return_to=encomendas', 'title' => 'Gerir encomenda'])
-            . '<form action="apagar_encomenda.php" method="POST" style="margin:0;">'
+            . '<form action="apagar_encomenda.php" method="POST">'
             . '<input type="hidden" name="id" value="' . (int)$enc['id'] . '">'
             . '<input type="hidden" name="csrf_token" value="' . ui_e($_SESSION['csrf_token']) . '">'
             . ui_icon_button('delete', [
@@ -219,7 +219,7 @@ include '../templates/header.php';
     ], $encRows, [
         'selectable'    => true,
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; width: 100%;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'table_class'   => 'admin-table tabela-encomendas',
         'empty_message' => 'Não foram encontradas encomendas com os critérios selecionados.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir, 'page_param' => 'pagina'],

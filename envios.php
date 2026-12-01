@@ -131,7 +131,7 @@ function formatPrice($price, $iso) {
                         </div>
                     </div>
                 <?php endforeach; ?>
-                <div id="portesSemResultados" class="portes-vazio" style="display:none;">Nenhum país encontrado para a pesquisa.</div>
+                <div id="portesSemResultados" class="portes-vazio" hidden>Nenhum país encontrado para a pesquisa.</div>
             <?php endif; ?>
         </div>
     </div>

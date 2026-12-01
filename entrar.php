@@ -275,11 +275,11 @@ if ($pendenteAtual && ($pendenteAtual['expira'] ?? 0) >= time()) {
 include __DIR__ . '/templates/header.php';
 ?>
 
-<main style="background-color: transparent;">
+<main class="auth-main">
     <div class="login-container">
         <div class="login-card">
             <h2><?php echo $mostrarEscolhaPerfil ? 'Escolher Perfil' : 'Entrar'; ?></h2>
-            <p style="text-align: center; color: var(--cor-cinza-medio); margin-bottom: 25px; font-size: 0.95rem; margin-top: -25px;">
+            <p class="login-subtitle">
                 <?php echo $mostrarEscolhaPerfil ? 'Estas credenciais correspondem a mais do que um perfil.' : 'Entra na tua conta.'; ?>
             </p>
 
@@ -325,13 +325,8 @@ include __DIR__ . '/templates/header.php';
                     </div>
                     <div class="form-group">
                         <label for="senha">Palavra-passe</label>
-                        <div class="password-wrapper">
-                            <?php echo ui_input('senha', ['type' => 'password', 'id' => 'senha', 'required' => true, 'autocomplete' => 'current-password', 'placeholder' => 'A sua palavra-passe']); ?>
-                            <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="senha" style="background:none;border:none;padding:0;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                            </button>
-                        </div>
-                        <div id="caps-lock-warning" style="display:none; align-items:center; gap:7px; margin-top:8px; padding:7px 12px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; font-size:0.78rem; font-weight:600; color:#92400e; letter-spacing:0.01em;">
+                        <?php echo ui_input('senha', ['type' => 'password', 'id' => 'senha', 'required' => true, 'autocomplete' => 'current-password', 'placeholder' => 'A sua palavra-passe', 'password_toggle' => true]); ?>
+                        <div id="caps-lock-warning" class="caps-lock-warning" hidden>
                             Caps Lock ativo
                         </div>
                     </div>
@@ -361,10 +356,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const capsLockWarning = document.getElementById('caps-lock-warning');
     if (senhaInput && capsLockWarning) {
         senhaInput.addEventListener('keyup', function(event) {
-            capsLockWarning.style.display = event.getModifierState && event.getModifierState('CapsLock') ? 'flex' : 'none';
+            capsLockWarning.hidden = !(event.getModifierState && event.getModifierState('CapsLock'));
         });
         senhaInput.addEventListener('blur', function() {
-            capsLockWarning.style.display = 'none';
+            capsLockWarning.hidden = true;
         });
     }
 });

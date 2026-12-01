@@ -67,7 +67,7 @@ $portes_por_pais = $portes_js ?? [];
                 <div class="ck-sec">
                     <div class="ck-sec-hd"><h2>Entrega</h2></div>
                     <input type="hidden" id="metodo_entrega" value="envio">
-                    <div class="ck-row" style="gap:10px; margin-bottom:15px;">
+                    <div class="ck-row ck-row--metodos">
                         <div class="ck-card ck-method-card active" data-method="envio">
                             <span class="ck-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
                             <div class="ck-card-txt"><strong>Envio</strong><small>Transportadora</small></div>
@@ -104,7 +104,7 @@ $portes_por_pais = $portes_js ?? [];
                             <label for="rua" id="lbl-rua">Rua e número</label>
                             <?php echo ui_input('', ['id' => 'rua', 'class' => 'ck-in', 'required' => true, 'placeholder' => 'Rua das Flores, 12', 'autocomplete' => 'address-line1']); ?>
                         </div>
-                        <div id="bloco-provincia" class="ck-f" style="display:none;">
+                        <div id="bloco-provincia" class="ck-f" hidden>
                             <label for="provincia">Província / Estado</label>
                             <?php echo ui_input('', ['id' => 'provincia', 'class' => 'ck-in', 'placeholder' => 'Ex: Pontevedra', 'autocomplete' => 'address-level1']); ?>
                         </div>
@@ -119,7 +119,7 @@ $portes_por_pais = $portes_js ?? [];
                             </div>
                         </div>
                     </div>
-                    <div id="info-recolha" class="ck-pickup-box" style="display:none;">
+                    <div id="info-recolha" class="ck-pickup-box" hidden>
                         <strong>Ponto de Recolha:</strong><br><?php echo htmlspecialchars((string)brand('address.pickup_label'), ENT_QUOTES, 'UTF-8'); ?>.
                     </div>
                 </div>
@@ -129,20 +129,20 @@ $portes_por_pais = $portes_js ?? [];
             </form>
         </div>
 
-        <div id="passo-2" style="display:none;">
-            <?php echo ui_button('← Editar dados', ['id' => 'btn-voltar', 'class' => 'ck-back', 'style' => 'margin-bottom:20px;']); ?>
+        <div id="passo-2" hidden>
+            <?php echo ui_button('← Editar dados', ['id' => 'btn-voltar', 'class' => 'ck-back']); ?>
             <div class="ck-review" id="review-content"></div>
             <div id="stripe-container">
                 <div class="ck-pay-hd"><h3>Pagamento Seguro</h3></div>
                 <div id="payment-element"></div>
-                <div id="payment-errors" class="ui-alert ui-alert--danger" style="display:none; margin-top:15px;"></div>
-                <?php echo ui_button('Pagar agora', ['id' => 'btn-pagar', 'variant' => 'primary', 'full' => true, 'class' => 'ck-btn', 'style' => 'margin-top:18px;']); ?>
+                <div id="payment-errors" class="ui-alert ui-alert--danger" hidden></div>
+                <?php echo ui_button('Pagar agora', ['id' => 'btn-pagar', 'variant' => 'primary', 'full' => true, 'class' => 'ck-btn']); ?>
             </div>
         </div>
     </div>
 
     <div class="ck-right">
-        <p style="font-size:.7rem; font-weight:700; color:#aaa; text-transform:uppercase; margin-bottom:15px;">Sumário</p>
+        <p class="ck-summary-title">Sumário</p>
         <div id="sum-itens"></div>
         <div class="ck-totals">
             <div class="ck-tr"><span>Subtotal</span><span id="sum-sub">€0,00</span></div>
@@ -153,7 +153,7 @@ $portes_por_pais = $portes_js ?? [];
 </div>
 </main>
 
-<div id="ck-loading"><div class="ck-spin" style="width:30px; height:30px;"></div><p>A processar...</p></div>
+<div id="ck-loading"><div class="ck-spin ck-spin--lg"></div><p>A processar...</p></div>
 
 <script src="https://js.stripe.com/v3/"></script>
 <script>
@@ -210,7 +210,7 @@ function hidePaymentError() {
     const errDiv = document.getElementById('payment-errors');
     if (errDiv) {
         errDiv.textContent = '';
-        errDiv.style.display = 'none';
+        errDiv.hidden = true;
     }
 }
 
@@ -350,12 +350,12 @@ function fetchAddressConfig(iso) {
     document.getElementById('localidade').placeholder = fb.cityPh;
 
     if (fb.hasState) {
-        blocoProv.style.display = 'block';
+        blocoProv.hidden = false;
         labelProv.textContent = fb.state;
         inputProv.placeholder = fb.statePh || "Ex: ...";
         inputProv.required = metodoEnt.value === 'envio';
     } else {
-        blocoProv.style.display = 'none';
+        blocoProv.hidden = true;
         inputProv.required = false;
     }
     if (fb.regex) inputCP.dataset.regex = fb.regex;
@@ -379,6 +379,7 @@ function updateValidacao() {
         // Ocultar tudo EXCETO o aviso e o bloco do país
         Array.from(camposMorada.children).forEach(child => {
             if (child.id === 'aviso-zona' || child.id === 'bloco-pais') child.style.display = 'block';
+            else if (child.id === 'bloco-provincia') child.hidden = true;
             else child.style.display = 'none';
         });
         document.getElementById('btn-continuar').disabled = true;
@@ -435,11 +436,11 @@ function renderSum() {
                 <button type="button" class="btn-close-unified remover-item-btn" onclick="window.updateQtyCheckout(${idx}, -999)" title="Remover item">&times;</button>
                 ${qtyHTML}`;
         } else {
-            acoesHTML = `<div style="height: 32px;"></div><span style="font-size: .82rem; color: #64748b; font-weight: 600; margin-bottom: 4px;">Qtd: ${it.quantidade}</span>`;
+            acoesHTML = `<div class="ck-item-qty-spacer"></div><span class="ck-item-qty">Qtd: ${it.quantidade}</span>`;
         }
 
         h += `<div class="ck-prod-item">
-                <img src="${escapeHTML(it.foto)}" alt="${escapeHTML(it.nome)}">
+                <img src="${window.cartImageUrl ? window.cartImageUrl(it.foto) : escapeHTML(it.foto)}" alt="${escapeHTML(it.nome)}">
                 <div class="ck-prod-info">
                     <strong class="ck-prod-title">${escapeHTML(it.nome)}</strong>
                     ${selecoesHTML}
@@ -548,7 +549,7 @@ document.querySelectorAll('.ck-method-card').forEach(card => {
         const isRecolha = metodoEnt.value === 'recolha';
         
         document.getElementById('campos-morada').style.display = isRecolha ? 'none' : 'block';
-        document.getElementById('info-recolha').style.display = isRecolha ? 'block' : 'none';
+        document.getElementById('info-recolha').hidden = !isRecolha;
         
         // Desativar/Ativar obrigatoriedade dos campos ocultos
         document.querySelectorAll('#campos-morada input, #campos-morada select').forEach(el => {
@@ -691,7 +692,7 @@ document.getElementById('btn-continuar').addEventListener('click', async () => {
             <div class="ck-review-row"><div class="ck-review-label">Entrega</div><div class="ck-review-data">${escapeHTML(moradaFinal).replace(/\n/g, ', ')}</div></div>
         `;
         document.getElementById('passo-1').style.display = 'none';
-        document.getElementById('passo-2').style.display = 'block';
+        document.getElementById('passo-2').hidden = false;
         passoAtual = 2;
         renderSum();
         window.scrollTo(0,0);
@@ -747,7 +748,7 @@ document.getElementById('btn-voltar').addEventListener('click', async () => {
         await libertarReservaCheckout();
         hidePaymentError();
         document.getElementById('passo-1').style.display = 'block';
-        document.getElementById('passo-2').style.display = 'none';
+        document.getElementById('passo-2').hidden = true;
         passoAtual = 1;
         renderSum();
     } catch (e) {
@@ -767,7 +768,7 @@ document.getElementById('btn-pagar').addEventListener('click', async () => {
         const friendlyMsg = translateStripeError(result.error);
         const errDiv = document.getElementById('payment-errors');
         errDiv.textContent = friendlyMsg;
-        errDiv.style.display = 'block';
+        errDiv.hidden = false;
         
         mostrarPopup(friendlyMsg, 'erro');
         

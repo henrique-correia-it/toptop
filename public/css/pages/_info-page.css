@@ -1,6 +1,6 @@
-/* ===== PÃƒÂGINAS DE INFORMAÃƒâ€¡ÃƒÆ’O (trocas, envios, consultar-encomenda...) =====
+/* ===== PÁGINAS DE INFORMAÇÃO (trocas, envios, consultar-encomenda...) =====
    Design editorial alinhado com a homepage: serif Fraunces, accent quente,
-   cards sÃƒÂ³lidos com borda subtil, ÃƒÂ­cones accent, botÃƒÂµes pÃƒÂ­lula. */
+   cards sólidos com borda subtil, ícones accent, botões pílula. */
 
 .pagina-info {
     /* Tokens espelhados da homepage */
@@ -24,7 +24,7 @@
     animation: fadeInPage 0.7s var(--i-ease, ease-out);
 }
 
-/* ---- BLOCO GENÃƒâ€°RICO (ex.: formulÃƒÂ¡rio consultar-encomenda) ---- */
+/* ---- BLOCO GENÉRICO (ex.: formulário consultar-encomenda) ---- */
 .pagina-info .info-bloco {
     background: var(--i-surface);
     border: 1px solid var(--i-line);
@@ -78,7 +78,7 @@
     opacity: 1;
 }
 
-/* tÃƒÂ­tulo do card + ÃƒÂ­cone accent (estilo trust-badge da home) */
+/* título do card + ícone accent (estilo trust-badge da home) */
 .pagina-info .info-card h3 {
     display: flex;
     align-items: center;
@@ -286,7 +286,7 @@
     font-size: 1.05rem;
 }
 
-/* ---- ACORDEÃƒÆ’O DE PAÃƒÂSES ---- */
+/* ---- ACORDEÃO DE PAÍSES ---- */
 .accordion-pais {
     border-bottom: 1px solid var(--i-line);
 }
@@ -306,8 +306,8 @@
     background: var(--i-surface);
     color: inherit;
 }
-/* Realce arredondado e recolhido das margens Ã¢â‚¬â€ consistente em todas as linhas
-   (nÃƒÂ£o toca nos cantos do container, evitando o efeito meio-redondo na ÃƒÂºltima). */
+/* Realce arredondado e recolhido das margens - consistente em todas as linhas
+   (não toca nos cantos do container, evitando o efeito meio-redondo na última). */
 .accordion-header::before {
     content: "";
     position: absolute;
@@ -354,7 +354,7 @@
     padding-bottom: 18px;
 }
 
-/* ---- FORMULÃƒÂRIO (consultar-encomenda) ---- */
+/* ---- FORMULÁRIO (consultar-encomenda) ---- */
 .pagina-info .form-group {
     margin-bottom: 1.3rem;
 }
@@ -448,13 +448,13 @@
 }
 
 /* ===================================================================
-   MODO DE EDIÃƒâ€¡ÃƒÆ’O DA PÃƒÂGINA DE TROCAS (apenas admin com ediÃƒÂ§ÃƒÂ£o ativa)
-   Adiciona/remove cards e linhas + ediÃƒÂ§ÃƒÂ£o inline com auto-save. SÃƒÂ³ aplica
-   quando o markup de ediÃƒÂ§ÃƒÂ£o estÃƒÂ¡ presente (.troca-editavel).
+   MODO DE EDIÇÃO DA PÁGINA DE TROCAS (apenas admin com edição ativa)
+   Adiciona/remove cards e linhas + edição inline com auto-save. Só aplica
+   quando o markup de edição está presente (.troca-editavel).
    =================================================================== */
 
-/* Campos editÃƒÂ¡veis Ã¢â‚¬â€ contorno azul tracejado no hover, sÃƒÂ³lido no foco
-   (sem lÃƒÂ¡pis, porque a ediÃƒÂ§ÃƒÂ£o ÃƒÂ© inline e nÃƒÂ£o abre modal). */
+/* Campos editáveis - contorno azul tracejado no hover, sólido no foco
+   (sem lápis, porque a edição é inline e não abre modal). */
 .troca-editavel [contenteditable="true"] {
     position: relative;
     cursor: text;
@@ -478,7 +478,7 @@
     pointer-events: none;
 }
 
-/* Em ediÃƒÂ§ÃƒÂ£o o card nÃƒÂ£o "levanta" no hover e deixa o contorno transbordar
+/* Em edição o card não "levanta" no hover e deixa o contorno transbordar
    (o card normal tem overflow:hidden, que cortaria o outline-offset). */
 .troca-editavel .info-card.troca-card {
     overflow: visible;
@@ -487,7 +487,7 @@
     transform: none;
 }
 
-/* BotÃƒÂ£o remover card (canto superior direito) */
+/* Botão remover card (canto superior direito) */
 .troca-card .troca-del-card {
     position: absolute;
     top: 12px;
@@ -519,7 +519,7 @@
     color: var(--cor-branco);
 }
 
-/* Linhas editÃƒÂ¡veis: texto + botÃƒÂ£o remover lado a lado (mantÃƒÂ©m o bullet ::before) */
+/* Linhas editáveis: texto + botão remover lado a lado (mantém o bullet ::before) */
 .troca-editavel .info-card ul li.troca-item {
     display: flex;
     align-items: flex-start;
@@ -557,7 +557,7 @@
     color: var(--cor-erro);
 }
 
-/* BotÃƒÂ£o "adicionar linha" */
+/* Botão "adicionar linha" */
 .troca-card .troca-add-item {
     margin-top: 1rem;
     padding: .4rem .9rem;
@@ -576,7 +576,7 @@
     background: color-mix(in srgb, var(--cor-accent) 7%, transparent);
 }
 
-/* Tile "adicionar card" Ã¢â‚¬â€ ocupa uma cÃƒÂ©lula da grelha */
+/* Tile "adicionar card" - ocupa uma célula da grelha */
 .troca-add-card-tile {
     display: flex;
     flex-direction: column;
@@ -605,7 +605,7 @@
     line-height: 1;
 }
 
-/* BotÃƒÂ£o de ÃƒÂ­cone do card (abre o seletor) */
+/* Botão de ícone do card (abre o seletor) */
 .troca-icon-btn {
     padding: 0;
     border: 0;
@@ -620,9 +620,9 @@
     transform: translateY(-1px);
 }
 
-/* Popover de seleÃƒÂ§ÃƒÂ£o de ÃƒÂ­cones. As variÃƒÂ¡veis --i-* sÃƒÂ£o declaradas em .pagina-info;
-   como a popover ÃƒÂ© renderizada FORA do <main>, re-herdamos aqui os tokens do tema
-   (senÃƒÂ£o var(--i-ink) etc. nÃƒÂ£o resolvem e a popover fica transparente). */
+/* Popover de seleção de ícones. As variáveis --i-* são declaradas em .pagina-info;
+   como a popover é renderizada FORA do <main>, re-herdamos aqui os tokens do tema
+   (senão var(--i-ink) etc. não resolvem e a popover fica transparente). */
 .troca-icon-popover {
     --i-surface: var(--tema-superficie);
     --i-ink: var(--tema-ink);

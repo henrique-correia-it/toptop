@@ -41,7 +41,7 @@ main.sucesso-main {
     100% { transform: scale(1); opacity: 1; }
 }
 
-/* â”€â”€ Typography â”€â”€ */
+/* ── Typography ── */
 .sc-badge {
     display: inline-flex;
     align-items: center;
@@ -72,7 +72,7 @@ main.sucesso-main {
     margin: 0 0 10px;
 }
 
-/* â”€â”€ Divider â”€â”€ */
+/* ── Divider ── */
 .sc-divider {
     border: none;
     border-top: 1px solid var(--cor-cinza-claro);
@@ -91,3 +91,8 @@ main.sucesso-main {
     .sc-card h1 { font-size: 1.4rem; }
 }
 
+
+.sc-badge--erro {
+    color: var(--cor-erro);
+    background: var(--cor-perigo-bg);
+}

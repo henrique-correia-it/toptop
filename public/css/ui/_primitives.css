@@ -1070,8 +1070,7 @@ button.ui-badge {
 .admin-table td:not(.attr-subrow-cell):not(.portes-subrow-cell):not(.email-subrow-cell),
 .ui-table td,
 .cliente-orders-table td,
-.reservation-table td,
-#guia-conteudo td {
+.reservation-table td {
     font-family: var(--font-sans) !important;
     font-size: 0.9rem !important;
     font-weight: 400 !important;
@@ -1082,8 +1081,7 @@ button.ui-badge {
 .admin-table td:not(.attr-subrow-cell):not(.portes-subrow-cell):not(.email-subrow-cell) :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-badge__dot):not(.iso-badge):not(.ui-btn):not(.button):not([class*="btn-"]):not(.stock-zero-warning):not(.ui-checkbox__box):not(.ui-checkbox__label):not(.toggle-track):not(.toggle-thumb):not(.acoes-tabela):not(.gc-foto):not(.gc-foto-overlay):not(.gc-foto-placeholder),
 .ui-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-badge__dot):not(.iso-badge):not(.ui-btn):not(.button):not([class*="btn-"]):not(.ui-checkbox__box):not(.ui-checkbox__label):not(.toggle-track):not(.toggle-thumb),
 .cliente-orders-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-badge__dot):not(.ui-btn):not(.button):not([class*="btn-"]),
-.reservation-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-btn):not(.button):not([class*="btn-"]),
-#guia-conteudo td :is(span, strong, b, small, p, div, a, code) {
+.reservation-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-btn):not(.button):not([class*="btn-"]) {
     font-family: var(--font-sans) !important;
     font-size: 0.9rem !important;
     font-weight: 400 !important;
@@ -1096,12 +1094,10 @@ button.ui-badge {
     .ui-table td,
     .cliente-orders-table td,
     .reservation-table td,
-    #guia-conteudo td,
     .admin-table td:not(.attr-subrow-cell):not(.portes-subrow-cell):not(.email-subrow-cell) :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-badge__dot):not(.iso-badge):not(.ui-btn):not(.button):not([class*="btn-"]):not(.stock-zero-warning):not(.ui-checkbox__box):not(.ui-checkbox__label):not(.toggle-track):not(.toggle-thumb):not(.acoes-tabela):not(.gc-foto):not(.gc-foto-overlay):not(.gc-foto-placeholder),
     .ui-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-badge__dot):not(.iso-badge):not(.ui-btn):not(.button):not([class*="btn-"]):not(.ui-checkbox__box):not(.ui-checkbox__label):not(.toggle-track):not(.toggle-thumb),
     .cliente-orders-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-badge__dot):not(.ui-btn):not(.button):not([class*="btn-"]),
-    .reservation-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-btn):not(.button):not([class*="btn-"]),
-    #guia-conteudo td :is(span, strong, b, small, p, div, a, code) {
+    .reservation-table td :is(span, strong, b, small, p, div, a, code):not(.ui-badge):not(.badge):not(.badge-status):not(.ui-btn):not(.button):not([class*="btn-"]) {
         font-size: 0.84rem !important;
     }
 
@@ -1574,6 +1570,12 @@ table.is-sorting {
     animation: ui-spin 0.7s linear infinite;
 }
 
+.ui-spinner--lg {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+}
+
 @keyframes ui-spin {
     to { transform: rotate(360deg); }
 }
@@ -1879,3 +1881,31 @@ table.is-sorting {
 .btn-expand-single:hover { color: var(--cor-preto); background-color: var(--cor-slate-200); transform: translateY(-2px) scale(1.05); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
 .btn-expand-single.is-open { background-color: var(--cor-slate-200); color: var(--cor-preto-suave); }
 .btn-expand-single.is-open::after { transform: rotate(180deg); }
+
+/* Ícone no título dos cards de formulário (ui_card variant=form + title_html) */
+.form-card-header h3 > svg:first-child {
+    margin-right: 12px;
+}
+
+/* Variantes do corpo dos cards de formulário (ui_card body_class) */
+.form-card-body--flush {
+    padding: 0;
+}
+
+.form-card-body--tight-top {
+    padding-top: 10px;
+}
+
+/* Card de formulário sem moldura (usado dentro de modais de edição) */
+.form-card.form-card--plain {
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+}
+
+/* Formulário de pesquisa/filtro da toolbar das tabelas */
+.prod-toolbar-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

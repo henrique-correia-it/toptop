@@ -126,20 +126,10 @@ $fallback_copyright = '© ' . date("Y") . ' ' . brand('name') . ' - Todos os dir
 </div>
 
 <?php if (basename($_SERVER['PHP_SELF']) !== 'gerir_guias_tamanho.php'): ?>
-    <div id="modalGuiaTamanhos" class="qe-modal guia-modal" role="dialog" aria-modal="true" aria-labelledby="guia-titulo">
-        <div class="qe-card guia-modal-card">
-            <div class="guia-modal-header">
-                <div class="guia-modal-title-group">
-                    <span class="guia-modal-eyebrow">Guia de medidas</span>
-                    <h3 id="guia-titulo"></h3>
-                </div>
-                <button type="button" class="btn-fechar-guia" aria-label="Fechar guia de tamanhos" title="Fechar">&times;</button>
-            </div>
-            <div class="guia-modal-body">
-                <div id="guia-conteudo"></div>
-            </div>
-        </div>
-    </div>
+    <?php echo ui_modal('modalGuiaTamanhos', 'Guia de Tamanhos', '<div id="guia-conteudo"></div>', [
+        'class'  => 'guia-modal-wide',
+        'footer' => ui_button('Fechar', ['class' => 'btn-fechar-guia']),
+    ]); ?>
 <?php endif; ?>
 
 <?php if ($isAdminFooter) { include __DIR__ . '/partials/footer_global_edit.php'; } ?>

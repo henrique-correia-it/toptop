@@ -97,7 +97,7 @@ include '../templates/header.php';
                 'data-conteudo' => (string)$guia['conteudo'],
             ],
             'cells' => [
-                '<strong style="color:var(--cor-slate-800);">' . ui_e($guia['titulo']) . '</strong>',
+                '<strong>' . ui_e($guia['titulo']) . '</strong>',
                 '<span class="guia-estrutura-meta">' . ui_e($estrutura) . '</span>',
                 ui_badge($totalProd . ' ' . ($totalProd === 1 ? 'produto' : 'produtos'), $totalProd > 0 ? 'info' : 'neutral'),
                 $acoesCell,
@@ -112,7 +112,7 @@ include '../templates/header.php';
         'Ações',
     ], $guiaRows, [
         'wrap_id'       => 'table-wrapper',
-        'wrap_style'    => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'    => 'table-wrapper table-wrapper--page',
         'table_class'   => 'admin-table tabela-guias',
         'empty_message' => $filtro_q !== '' ? 'Nenhum guia encontrado com essa pesquisa.' : 'Ainda não foram criados guias de tamanho.',
         'sort'          => ['by' => $sort_by, 'dir' => $sort_dir],
@@ -159,7 +159,7 @@ $editorBody = '<form id="form-guia" class="guia-editor-form">'
     . '  </div>'
     . '  <div id="gerador-visual-wrapper"></div>'
     . '</div>'
-    . '<div style="display:none;">'
+    . '<div hidden>'
     . ui_textarea('conteudo', '', ['id' => 'guia-conteudo-input', 'rows' => 10])
     . '</div>'
     . '</form>';
@@ -362,6 +362,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const abrirPreview = (titulo, conteudo) => {
         previewTitulo.textContent = titulo;
         previewConteudo.innerHTML = conteudo;
+        previewConteudo.querySelectorAll('thead').forEach((thead) => {
+            if (!thead.textContent.trim()) thead.remove();
+        });
         modalPreview.classList.add('ativo');
         document.documentElement.classList.add('scroll-lock');
     };

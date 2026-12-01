@@ -1,4 +1,4 @@
-/* â”€â”€ Painel Dev Overrides â”€â”€ */
+/* ── Painel Dev Overrides ── */
 
 .dev-badge {
     background: var(--cor-superficie-cartao);
@@ -15,7 +15,7 @@
 }
 
 
-/* Estilo para simular o terminal no Ã­cone de atividade */
+/* Estilo para simular o terminal no ícone de atividade */
 .activity-icon-wrapper.dev-terminal {
     background: var(--tema-accent-tinte);
     color: var(--cor-accent);
@@ -31,7 +31,7 @@
     color: var(--cor-accent);
 }
 
-/* â”€â”€ Cores do Card Stripe â”€â”€ */
+/* ── Cores do Card Stripe ── */
 .stat-card.stripe-live .stat-card-icon {
     background: var(--cor-sucesso-bg);
     color: var(--cor-sucesso);
@@ -151,7 +151,7 @@
     line-height: 1.25;
 }
 
-/* â”€â”€ Fim das AÃ§Ãµes RÃ¡pidas â”€â”€ */
+/* ── Fim das Ações Rápidas ── */
 
 .btn-customer {
     background: var(--tema-accent-tinte);
@@ -162,4 +162,41 @@
 .btn-customer:hover {
     background: var(--tema-tinte);
     border-color: var(--cor-accent);
+}
+/* Ações do topo do painel dev */
+.dev-dashboard .header-actions #backup-db-form {
+    display: inline;
+    margin: 0;
+}
+
+.dev-dashboard .header-actions .ui-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.simulate-wrap {
+    position: relative;
+}
+
+/* Cores dos estados (mesmos tons dos badges de encomendas) */
+.sim-dot--success { background: var(--cor-sucesso); }
+.sim-dot--warning { background: var(--cor-aviso); }
+.sim-dot--info    { background: var(--cor-info); }
+.sim-dot--danger  { background: var(--cor-perigo); }
+.sim-dot--purple  { background: var(--cor-badge-purple-texto); }
+
+#simulate-chevron {
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+    transition: transform 0.2s;
+}
+
+#simulate-chevron.is-open {
+    transform: rotate(180deg);
+}
+
+#stripe-card-toggle {
+    cursor: pointer;
+    position: relative;
 }

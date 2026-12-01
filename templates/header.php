@@ -256,7 +256,7 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
 
                     <div class="account-dropdown-divider"></div>
                     
-                    <form method="post" action="/sair" style="margin:0; width:100%;">
+                    <form method="post" action="/sair" class="header-logout-form">
                         <?php echo csrf_input(); ?>
                         <button type="submit" class="account-dropdown-link logout">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
@@ -377,9 +377,9 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
             </li>
             <?php if ($clienteHeaderLogado): ?>
                 <li>
-                    <form method="post" action="/sair" style="margin:0; width:100%;">
+                    <form method="post" action="/sair" class="header-logout-form">
                         <?php echo csrf_input(); ?>
-                        <button type="submit" class="nav-mobile-logout-btn" style="display:flex; align-items:center; gap:12px; width:100%; padding:12px 16px; background:none; border:none; font:inherit; color:inherit; text-align:left; cursor:pointer;">
+                        <button type="submit" class="nav-mobile-logout-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                             Sair
                         </button>
@@ -404,9 +404,9 @@ $_og_image = (isset($produto) && !empty($produto['foto_principal']))
                 </li>
                 <?php endif; ?>
                 <li>
-                    <form method="post" action="/sair" style="margin:0; width:100%;">
+                    <form method="post" action="/sair" class="header-logout-form">
                         <?php echo csrf_input(); ?>
-                        <button type="submit" class="nav-mobile-logout-btn" style="display:flex; align-items:center; gap:12px; width:100%; padding:12px 16px; background:none; border:none; font:inherit; color:inherit; text-align:left; cursor:pointer;">
+                        <button type="submit" class="nav-mobile-logout-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                             Sair
                         </button>

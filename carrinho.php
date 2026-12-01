@@ -12,7 +12,7 @@ include 'templates/header.php';
     ]); ?>
 
     <noscript>
-        <div class="ui-alert ui-alert--warning" role="alert" style="max-width:900px;margin:0 auto 20px;">
+        <div class="ui-alert ui-alert--warning cart-noscript" role="alert">
             O JavaScript está desativado no teu navegador. Ativa-o para veres os artigos do carrinho e finalizares a tua encomenda.
         </div>
     </noscript>
@@ -22,7 +22,7 @@ include 'templates/header.php';
         <div class="cart-items-wrapper">
             <div id="itens-carrinho">
                 <div class="cart-loading">
-                    <div class="spinner"></div>
+                    <?php echo ui_spinner('A carregar itens do carrinho...', ['class' => 'ui-spinner--lg']); ?>
                     <p>A carregar itens do carrinho...</p>
                 </div>
             </div>

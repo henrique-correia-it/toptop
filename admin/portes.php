@@ -23,7 +23,7 @@ $portes_por_pais = $portes_js ?? [];
         'back_title' => 'Voltar ao Painel',
     ]); ?>
 
-    <div class="admin-container" style="max-width: 1200px; margin: 0 auto;">
+    <div class="admin-container">
         <?php
         $freeShippingHtml = ui_checkbox('', 'Portes grátis em Portugal Continental', (bool)$portes_gratis_ativo, [
             'id'    => 'portes-gratis-ativo',
@@ -72,7 +72,7 @@ $portes_por_pais = $portes_js ?? [];
             [],
             [
                 'wrap_id'     => 'table-wrapper',
-                'wrap_style'  => 'max-width: 1200px; margin: 0 auto;',
+                'wrap_class'  => 'table-wrapper table-wrapper--page',
                 'table_class' => 'admin-table tabela-portes',
                 'tbody_id'    => 'portes-tbody',
                 'client_sort' => true,

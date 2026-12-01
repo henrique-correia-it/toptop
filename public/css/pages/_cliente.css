@@ -1,5 +1,5 @@
 /* =============================================
-   ÃREA DE CLIENTE â€” DESIGN PREMIUM
+   ÁREA DE CLIENTE — DESIGN PREMIUM
    ============================================= */
 
 /* --- BASE --- */
@@ -287,11 +287,11 @@ main.cliente-area-page {
     /* Identical styles as defined above */
 }
 
-/* --- BOTÃ•ES TIPO PÃLULA (PADRÃƒO SITE) --- */
+/* --- BOTÕES TIPO PÍLULA (PADRÃO SITE) --- */
 
 
 /* =============================================
-   LAYOUT PRINCIPAL DA ÃREA DE CLIENTE
+   LAYOUT PRINCIPAL DA ÁREA DE CLIENTE
    ============================================= */
 
 .cliente-shell {
@@ -421,7 +421,7 @@ main.cliente-area-page {
 }
 
 /* =============================================
-   CONTEÃšDO PRINCIPAL
+   CONTEÚDO PRINCIPAL
    ============================================= */
 
 .cliente-content {
@@ -452,7 +452,7 @@ main.cliente-area-page {
     margin-bottom: 0;
 }
 
-/* --- CARDS SUMÃRIO --- */
+/* --- CARDS SUMÁRIO --- */
 .cliente-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -524,7 +524,7 @@ main.cliente-area-page {
     font-size: 0.82rem;
 }
 
-/* --- PAINÃ‰IS --- */
+/* --- PAINÉIS --- */
 .cliente-panel {
     margin-bottom: 24px;
     padding: 0;
@@ -607,7 +607,7 @@ main.cliente-area-page {
     color: var(--cor-gray-900);
 }
 
-/* PainÃ©is sem head  â€” padding direto */
+/* Painéis sem head  — padding direto */
 .cliente-panel>h2:first-child {
     padding: 20px 24px 16px;
     border-bottom: 1px solid var(--cor-slate-100);
@@ -1068,7 +1068,7 @@ main.cliente-area-page {
     font-weight: 600;
 }
 
-/* --- AÃ‡Ã•ES INLINE --- */
+/* --- AÇÕES INLINE --- */
 .cliente-inline-actions {
     display: flex;
     align-items: center;
@@ -1097,7 +1097,7 @@ main.cliente-area-page {
     }
 }
 
-/* --- FORMULÃRIOS --- */
+/* --- FORMULÁRIOS --- */
 .cliente-form-wrap {
     padding: 24px;
 }
@@ -1447,4 +1447,50 @@ main.cliente-area-page {
     .cliente-details span {
         font-size: 0.73rem;
     }
+}
+
+/* Texto das páginas de autenticação de cliente */
+.login-card .cliente-auth-copy--center {
+    text-align: center;
+}
+
+.login-card .cliente-auth-copy--erro {
+    text-align: center;
+    color: var(--cor-erro);
+}
+
+/* Área de cliente: campos de largura total, cabeçalho da encomenda e modais */
+.cliente-form-grid .cliente-field--full {
+    grid-column: 1 / -1;
+}
+
+.cliente-form-grid--modal {
+    margin-top: 16px;
+}
+
+#modal-apagar-conta .modal-confirmacao-conteudo {
+    max-width: 420px;
+}
+
+.cliente-back-link--spaced {
+    margin-bottom: 16px;
+}
+
+.cliente-page-head-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.cliente-page-head .order-status {
+    font-size: 0.8rem;
+}
+
+#painel-form-morada {
+    overflow: visible;
+}
+
+#bloco-mor-provincia {
+    grid-column: 1 / -1;
 }

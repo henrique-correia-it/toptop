@@ -177,7 +177,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <div class="contacto-mapa-head" data-reveal>
         <p class="contacto-kicker">Onde Estamos</p>
-        <h2 class="contacto-titulo" style="font-size:clamp(1.6rem,3vw,2.2rem);">Visite-nos</h2>
+        <h2 class="contacto-titulo">Visite-nos</h2>
     </div>
 
     <div class="mapa-wrapper-full" data-reveal>
@@ -186,7 +186,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             src="<?php echo htmlspecialchars((string)brand('map_embed_url'), ENT_QUOTES, 'UTF-8'); ?>"
             width="600"
             height="450"
-            style="border:0;"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">

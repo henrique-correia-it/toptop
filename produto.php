@@ -172,11 +172,11 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
             <h1 id="modalNome"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h1>
             <p id="modalPreco"><?php if ($em_promocao): ?><span class="preco-promocao"><del><?php echo $currency_symbol_esc . number_format($preco_normal, 2, ',', '.'); ?></del> <strong><?php echo $currency_symbol_esc . number_format($preco_promo, 2, ',', '.'); ?></strong></span><?php else: ?><?php echo $currency_symbol_esc . number_format($preco_seo, 2, ',', '.'); ?><?php endif; ?></p>
             <div class="produto-meta-info">
-                <span id="meta-referencia" class="meta-item" style="display: none;">
+                <span id="meta-referencia" class="meta-item" hidden>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
                     <span class="meta-texto"></span>
                 </span>
-                <span id="meta-stock" class="meta-item" style="display: none;">
+                <span id="meta-stock" class="meta-item" hidden>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
                     <span class="meta-texto"></span>
                 </span>

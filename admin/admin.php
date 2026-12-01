@@ -214,7 +214,7 @@ renderContextMenu([
 ?>
 
 <!-- ── Hidden Deletion Forms ── -->
-<form id="form-delete-activity" method="POST" style="display:none;">
+<form id="form-delete-activity" method="POST" hidden>
     <input type="hidden" name="id" id="delete-activity-id">
     <input type="hidden" name="action" value="apagar">
     <input type="hidden" name="return_to" value="admin.php">

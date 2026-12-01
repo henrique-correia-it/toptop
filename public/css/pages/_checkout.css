@@ -469,3 +469,45 @@ main.checkout-page {
     justify-content: center;
     gap: 14px;
 }
+
+/* Linha dos métodos de entrega, título do sumário, erros de pagamento e loading */
+.ck-row--metodos {
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.ck-summary-title {
+    font-size: .7rem;
+    font-weight: 700;
+    color: var(--cor-slate-400);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#payment-errors {
+    margin-top: 15px;
+}
+
+.ck-spin--lg {
+    width: 30px;
+    height: 30px;
+}
+
+.ck-item-qty-spacer {
+    height: 32px;
+}
+
+.ck-item-qty {
+    font-size: .82rem;
+    color: var(--cor-slate-500);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+#btn-voltar {
+    margin-bottom: 20px;
+}
+
+#btn-pagar {
+    margin-top: 18px;
+}

@@ -134,7 +134,7 @@ $result = $stmt->get_result();
             };
             $acoes = '<div class="acoes-tabela">'
                 . ui_icon_button('edit', ['href' => 'editar_admin.php?id=' . (int)$admin['id'] . '&return_to=listar_admins', 'title' => 'Editar admin'])
-                . '<form action="apagar_admin.php" method="POST" style="margin:0;">'
+                . '<form action="apagar_admin.php" method="POST">'
                 . '<input type="hidden" name="id" value="' . (int)$admin['id'] . '">'
                 . '<input type="hidden" name="csrf_token" value="' . ui_e($_SESSION['csrf_token']) . '">'
                 . ui_icon_button('delete', [
@@ -173,7 +173,7 @@ $result = $stmt->get_result();
         'selectable'        => true,
         'sel_hidden_inline' => true,
         'wrap_id'           => 'table-wrapper',
-        'wrap_style'        => 'max-width: 1200px; margin: 0 auto;',
+        'wrap_class'        => 'table-wrapper table-wrapper--page',
         'empty_message'     => 'Nenhum administrador encontrado.',
         'sort'              => ['by' => $sort_by, 'dir' => $sort_dir],
     ]);

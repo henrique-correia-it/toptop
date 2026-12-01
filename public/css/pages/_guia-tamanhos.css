@@ -9,11 +9,6 @@
     font-size: 0.85rem;
 }
 
-.guia-modal-wide .qe-card {
-    max-width: 780px;
-    width: calc(100% - 24px);
-}
-
 .guia-editor-form {
     display: flex;
     flex-direction: column;

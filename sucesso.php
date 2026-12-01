@@ -229,7 +229,7 @@ include 'templates/header.php';
             </div>
 
             <?php if ($encomenda_id): ?>
-                <div class="sc-badge" style="color: #c0392b; background: #fff0f0;">
+                <div class="sc-badge sc-badge--erro">
                     Encomenda #<?php echo $encomenda_id; ?> (Não Paga)
                 </div>
             <?php endif; ?>

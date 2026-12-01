@@ -150,26 +150,17 @@ include __DIR__ . '/templates/header.php';
                     <form method="post" class="cliente-form-grid">
                         <?php echo csrf_input(); ?>
                         <input type="hidden" name="acao" value="password">
-                        <label for="d-pw-atual" style="grid-column:1/-1;">
+                        <label for="d-pw-atual" class="cliente-field--full">
                             <span>Palavra-passe atual</span>
-                            <span class="password-wrapper">
-                                <?php echo ui_input('password_atual', ['type' => 'password', 'id' => 'd-pw-atual', 'required' => true, 'autocomplete' => 'current-password']); ?>
-                                <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="d-pw-atual" style="background:none;border:none;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                            </span>
+                            <?php echo ui_input('password_atual', ['type' => 'password', 'id' => 'd-pw-atual', 'required' => true, 'autocomplete' => 'current-password', 'password_toggle' => true, 'wrapper_tag' => 'span']); ?>
                         </label>
                         <label for="d-pw-nova">
                             <span>Nova palavra-passe</span>
-                            <span class="password-wrapper">
-                                <?php echo ui_input('password_nova', ['type' => 'password', 'id' => 'd-pw-nova', 'required' => true, 'autocomplete' => 'new-password', 'attrs' => ['maxlength' => '72']]); ?>
-                                <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="d-pw-nova" style="background:none;border:none;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                            </span>
+                            <?php echo ui_input('password_nova', ['type' => 'password', 'id' => 'd-pw-nova', 'required' => true, 'autocomplete' => 'new-password', 'attrs' => ['maxlength' => '72'], 'password_toggle' => true, 'wrapper_tag' => 'span']); ?>
                         </label>
                         <label for="d-pw-confirm">
                             <span>Confirmar nova</span>
-                            <span class="password-wrapper">
-                                <?php echo ui_input('password_confirm', ['type' => 'password', 'id' => 'd-pw-confirm', 'required' => true, 'autocomplete' => 'new-password', 'attrs' => ['maxlength' => '72']]); ?>
-                                <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar palavra-passe" data-target="d-pw-confirm" style="background:none;border:none;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                            </span>
+                            <?php echo ui_input('password_confirm', ['type' => 'password', 'id' => 'd-pw-confirm', 'required' => true, 'autocomplete' => 'new-password', 'attrs' => ['maxlength' => '72'], 'password_toggle' => true, 'wrapper_tag' => 'span']); ?>
                         </label>
                         <?php echo ui_button('Alterar palavra-passe', ['type' => 'submit', 'variant' => 'primary']); ?>
                     </form>
@@ -192,11 +183,11 @@ window.CSRF_TOKEN = <?php echo json_encode($_SESSION['csrf_token'] ?? '', JSON_H
 </script>
 
 <div id="modal-apagar-conta" class="modal-confirmacao" role="dialog" aria-modal="true" aria-labelledby="modal-apagar-conta-titulo">
-    <div class="modal-confirmacao-conteudo" style="max-width:420px;">
+    <div class="modal-confirmacao-conteudo">
         <h3 id="modal-apagar-conta-titulo">Apagar conta</h3>
         <p class="danger-zone-text">Esta ação é permanente e não pode ser desfeita. As tuas encomendas ficam guardadas.</p>
-        <div class="cliente-form-grid" style="margin-top:16px;">
-            <label for="apagar-conta-password" style="grid-column:1/-1;">
+        <div class="cliente-form-grid cliente-form-grid--modal">
+            <label for="apagar-conta-password" class="cliente-field--full">
                 <span>Palavra-passe atual</span>
                 <?php echo ui_input('', ['type' => 'password', 'id' => 'apagar-conta-password', 'placeholder' => 'Confirma a tua palavra-passe', 'autocomplete' => 'current-password']); ?>
             </label>

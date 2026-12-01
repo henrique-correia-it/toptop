@@ -44,7 +44,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
 
     <?php echo ui_page_header($titulo_pagina, ['layout' => 'admin', 'back_url' => $return_url, 'back_title' => 'Voltar']); ?>
 
-    <form id="formProduto" action="<?php echo $action_url; ?>" method="post" class="admin-form-container" style="max-width: 1200px;" novalidate>
+    <form id="formProduto" action="<?php echo $action_url; ?>" method="post" class="admin-form-container admin-form-container--wide" novalidate>
         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
         <input type="hidden" id="produto_id" value="<?php echo $produto_id_para_js; ?>">
 
@@ -64,25 +64,25 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
                 <?php
                 echo ui_card(ob_get_clean(), [
                     'variant'    => 'form',
-                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Informação Geral',
+                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Informação Geral',
                 ]);
                 ?>
 
                 <?php ob_start(); ?>
                 <div class="form-group">
-                    <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 15px;">A primeira imagem será a capa do produto. Pode carregar até 5 imagens.</p>
-                    <input type="file" id="fotosInput" multiple accept="image/*" style="display:none;">
+                    <p class="galeria-hint">A primeira imagem será a capa do produto. Pode carregar até 5 imagens.</p>
+                    <input type="file" id="fotosInput" multiple accept="image/*" hidden>
                     <?php echo ui_button('Carregar Fotos do Produto', [
                         'full'    => true,
                         'onclick' => "document.getElementById('fotosInput').click();",
-                        'icon'    => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> ',
+                        'icon'    => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> ',
                     ]); ?>
                     <div id="galeriaPreview" class="galeria-preview"></div>
                 </div>
                 <?php
                 echo ui_card(ob_get_clean(), [
                     'variant'    => 'form',
-                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Galeria de Imagens',
+                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Galeria de Imagens',
                 ]);
                 ?>
 
@@ -132,7 +132,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
                 <?php
                 echo ui_card(ob_get_clean(), [
                     'variant'    => 'form',
-                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Organização',
+                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Organização',
                 ]);
                 ?>
 
@@ -148,7 +148,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
                 <?php
                 echo ui_card(ob_get_clean(), [
                     'variant'    => 'form',
-                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Preços & Venda',
+                    'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Preços & Venda',
                 ]);
                 ?>
                 
@@ -156,7 +156,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
         </div>
 
         <?php ob_start(); ?>
-        <div class="atributos-container" style="border: none; padding: 0; background: none;">
+        <div class="atributos-container">
             <div class="atributos-standard-adder">
                 <?php
                 $opcoes_grupos_std = ['' => 'Escolher Atributo Padrão...'];
@@ -177,7 +177,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
         echo ui_card(ob_get_clean(), [
             'variant'    => 'form',
             'class'      => 'full-width-card',
-            'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Atributos & Características',
+            'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Atributos & Características',
         ]);
         ?>
 
@@ -200,7 +200,7 @@ $variacoes_guardadas_json = json_encode(is_array($_variacoes_dec) ? $_variacoes_
         echo ui_card(ob_get_clean(), [
             'variant'    => 'form',
             'class'      => 'full-width-card',
-            'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 12px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Gestão de Stock & Variações',
+            'title_html' => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Gestão de Stock & Variações',
         ]);
         ?>
 
