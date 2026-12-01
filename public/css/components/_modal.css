@@ -511,6 +511,7 @@
     text-align: left;
 }
 
+.modal #modalPreco del,
 .modal .preco-promocao del {
     margin-right: 10px;
     color: var(--cor-slate-400);

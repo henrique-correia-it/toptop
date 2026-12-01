@@ -90,6 +90,47 @@ $stmt_img->close();
 $fotos_json = htmlspecialchars(json_encode($imagens), ENT_QUOTES, 'UTF-8');
 $atributos_json_html = htmlspecialchars((string)($produto['atributos'] ?? '{}'), ENT_QUOTES, 'UTF-8');
 
+$variacoes_map = [];
+$stmt_var = $conn->prepare("SELECT id, atributos, quantidade, preco, referencia FROM produto_variacoes WHERE produto_id = ?");
+$stmt_var->bind_param("i", $produto['id']);
+$stmt_var->execute();
+$result_var = $stmt_var->get_result();
+while ($var_row = $result_var->fetch_assoc()) {
+    $var_row['atributos'] = json_decode((string)($var_row['atributos'] ?? '{}'), true);
+    $variacoes_map[(int)$var_row['id']] = $var_row;
+}
+$stmt_var->close();
+
+$imagens_variacoes_ssr = [];
+if (!empty($variacoes_map)) {
+    $var_ids = array_keys($variacoes_map);
+    $placeholders = implode(',', array_fill(0, count($var_ids), '?'));
+    $types = str_repeat('i', count($var_ids));
+    $stmt_vi = $conn->prepare("SELECT vi.variacao_id, pi.nome_ficheiro FROM variacao_imagens vi JOIN produto_imagens pi ON vi.imagem_id = pi.id WHERE vi.variacao_id IN ($placeholders)");
+    $stmt_vi->bind_param($types, ...$var_ids);
+    $stmt_vi->execute();
+    $result_vi = $stmt_vi->get_result();
+    while ($vi_row = $result_vi->fetch_assoc()) {
+        $vid = (int)$vi_row['variacao_id'];
+        if (isset($variacoes_map[$vid]) && !empty($vi_row['nome_ficheiro'])) {
+            $variacoes_map[$vid]['imagens'][] = $vi_row['nome_ficheiro'];
+            $imagens_variacoes_ssr[] = basename((string)$vi_row['nome_ficheiro']);
+        }
+    }
+    $stmt_vi->close();
+}
+$variacoes_ssr = array_values($variacoes_map);
+$galeria_ssr = array_values(array_unique(array_filter(array_merge($imagens, $imagens_variacoes_ssr))));
+if (empty($galeria_ssr) && !empty($produto['foto_principal'])) {
+    $galeria_ssr[] = (string)$produto['foto_principal'];
+}
+
+$atributos_arr = json_decode((string)($produto['atributos'] ?? '{}'), true);
+$tem_atributos_ssr = is_array($atributos_arr) && count($atributos_arr) > 0;
+$cta_label_ssr = $tem_atributos_ssr
+    ? 'Selecione as opções'
+    : ($stock_para_js > 0 ? 'Adicionar ao Carrinho' : 'Esgotado');
+
 // Capturamos todos os parâmetros GET para passar ao JavaScript
 $filtros_url = [];
 $query_string = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY);
@@ -117,12 +158,19 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
                 <img id="modalImagemPrincipal" src="/public/images/<?php echo rawurlencode($imagens[0] ?? $foto_principal_segura); ?>" alt="<?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" fetchpriority="high">
             </div>
             <div id="modalThumbnails" class="modal-thumbnails">
-                </div>
+                <?php foreach ($galeria_ssr as $idx_img => $foto_nome):
+                    $foto_url_parte = implode('/', array_map('rawurlencode', explode('/', (string)$foto_nome)));
+                    $alt_thumb = htmlspecialchars((string)($produto['nome'] ?? 'Produto') . ' - imagem ' . ($idx_img + 1), ENT_QUOTES, 'UTF-8');
+                    $aria_thumb = htmlspecialchars('Ver imagem ' . ($idx_img + 1) . ' de ' . (string)($produto['nome'] ?? 'Produto'), ENT_QUOTES, 'UTF-8');
+                ?>
+                <img src="/public/images/<?php echo $foto_url_parte; ?>" class="modal-thumbnail<?php echo $idx_img === 0 ? ' ativa' : ''; ?>" alt="<?php echo $alt_thumb; ?>" loading="lazy" tabindex="0" role="button" aria-label="<?php echo $aria_thumb; ?>" data-foto-nome="<?php echo htmlspecialchars((string)$foto_nome, ENT_QUOTES, 'UTF-8'); ?>">
+                <?php endforeach; ?>
+            </div>
         </div>
 
         <div class="modal-info">
             <h1 id="modalNome"><?php echo htmlspecialchars((string)($produto['nome'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h1>
-            <p id="modalPreco"><?php if ($em_promocao): ?><del><?php echo $currency_symbol_esc . number_format($preco_normal, 2, ',', '.'); ?></del> <strong><?php echo $currency_symbol_esc . number_format($preco_promo, 2, ',', '.'); ?></strong><?php else: ?><?php echo $currency_symbol_esc . number_format($preco_seo, 2, ',', '.'); ?><?php endif; ?></p>
+            <p id="modalPreco"><?php if ($em_promocao): ?><span class="preco-promocao"><del><?php echo $currency_symbol_esc . number_format($preco_normal, 2, ',', '.'); ?></del> <strong><?php echo $currency_symbol_esc . number_format($preco_promo, 2, ',', '.'); ?></strong></span><?php else: ?><?php echo $currency_symbol_esc . number_format($preco_seo, 2, ',', '.'); ?><?php endif; ?></p>
             <div class="produto-meta-info">
                 <span id="meta-referencia" class="meta-item" style="display: none;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
@@ -146,7 +194,7 @@ $filtros_url_json = htmlspecialchars(json_encode($filtros_url), ENT_QUOTES, 'UTF
                     <div class="seletor-quantidade">
                         <?php echo ui_qty_stepper(1, ['variant' => 'product', 'id' => 'modalQuantidade', 'min' => 1, 'max' => 10]); ?>
                     </div>
-                    <?php echo ui_button('A carregar...', ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'full' => true, 'disabled' => true]); ?>
+                    <?php echo ui_button($cta_label_ssr, ['id' => 'adicionarCarrinhoBtn', 'variant' => 'primary', 'full' => true, 'disabled' => true]); ?>
                 </div>
                 <?php echo ui_button('Partilhar', [
                     'id'    => 'partilharProdutoBtn',
@@ -229,6 +277,12 @@ $schema_graph = [
     </script>
 </main>
 
+<script>
+window.__PRODUTO_VARIACOES_SSR__ = <?php echo json_encode([
+    'id' => (int)$produto['id'],
+    'variacoes' => $variacoes_ssr,
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+</script>
 <script src="/public/js/modalProduto.js?v=<?php echo isset($versao_global) ? $versao_global : (@filemtime(__DIR__ . '/public/js/modalProduto.js') ?: '1'); ?>"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {

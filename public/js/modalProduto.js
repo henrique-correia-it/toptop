@@ -171,31 +171,51 @@ document.addEventListener("DOMContentLoaded", function () {
         blocoAcoes.classList.add("sem-variacoes");
       }
 
-      const promessasDeDados = [];
-      const cacheBuster = `&t=${Date.now()}`;
-      promessasDeDados.push(
-        fetch(`/ajax_get_variacoes.php?id=${encodeURIComponent(produtoData.id || "")}${cacheBuster}`, { signal })
-          .then((response) =>
+      const temSsrVariacoes =
+        !modal &&
+        window.__PRODUTO_VARIACOES_SSR__ &&
+        Number(window.__PRODUTO_VARIACOES_SSR__.id) ===
+          Number(produtoData.id || 0);
+
+      let dadosVariacoes = null;
+      let relacionadosPromessa = null;
+      const relacionadosUrl = `/ajax_get_relacionados.php?id_atual=${encodeURIComponent(produtoData.id || "")}&categoria=${encodeURIComponent(produtoData.categoria || "")}`;
+
+      if (temSsrVariacoes) {
+        dadosVariacoes = {
+          variacoes: window.__PRODUTO_VARIACOES_SSR__.variacoes || [],
+          sucesso: true,
+        };
+        relacionadosPromessa = fetch(relacionadosUrl, { signal }).then(
+          (response) =>
             response.ok
               ? response.json()
-              : Promise.reject(new Error("Falha ao buscar variações.")),
+              : Promise.reject(new Error("Falha ao buscar relacionados.")),
+        );
+      } else {
+        const promessasDeDados = [];
+        const cacheBuster = `&t=${Date.now()}`;
+        promessasDeDados.push(
+          fetch(`/ajax_get_variacoes.php?id=${encodeURIComponent(produtoData.id || "")}${cacheBuster}`, { signal })
+            .then((response) =>
+              response.ok
+                ? response.json()
+                : Promise.reject(new Error("Falha ao buscar variações.")),
+            ),
+        );
+        promessasDeDados.push(
+          fetch(relacionadosUrl, { signal }).then((response) =>
+            response.ok
+              ? response.json()
+              : Promise.reject(new Error("Falha ao buscar relacionados.")),
           ),
-      );
-      promessasDeDados.push(
-        fetch(
-          `/ajax_get_relacionados.php?id_atual=${encodeURIComponent(produtoData.id || "")}&categoria=${encodeURIComponent(produtoData.categoria || "")}`,
-          { signal },
-        ).then((response) =>
-          response.ok
-            ? response.json()
-            : Promise.reject(new Error("Falha ao buscar relacionados.")),
-        ),
-      );
+        );
 
-      const resultados = await Promise.all(promessasDeDados);
-      if (currentReqId !== modalRequestId) return;
-      const dadosVariacoes = resultados[0];
-      const dadosRelacionados = resultados[1];
+        const resultados = await Promise.all(promessasDeDados);
+        if (currentReqId !== modalRequestId) return;
+        dadosVariacoes = resultados[0];
+        renderizarRelacionados(resultados[1]);
+      }
 
       if (dadosVariacoes) {
         estado.variacoes = dadosVariacoes.variacoes || [];
@@ -418,9 +438,21 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
-      renderizarRelacionados(dadosRelacionados);
-
       atualizarUIComBaseNaSelecao();
+
+      if (relacionadosPromessa) {
+        relacionadosPromessa
+          .then((dadosRelacionados) => {
+            if (currentReqId === modalRequestId) {
+              renderizarRelacionados(dadosRelacionados);
+            }
+          })
+          .catch((err) => {
+            if (!err || err.name !== "AbortError") {
+              console.error("Erro ao carregar relacionados:", err);
+            }
+          });
+      }
       // --- FIM DA CORREÇÃO ---
       if (modal) {
         atualizarURL(produtoData.slug, produtoData.nome);

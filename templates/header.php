@@ -113,7 +113,18 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Fontes combinadas num único pedido (cedo, paralelo, sem bloquear o texto: display=swap) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Playfair+Display:wght@700;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Playfair+Display:wght@700;900&display=swap">
+    <?php
+    $cssScope = 'public';
+    if ($isAdminLogado) {
+        $cssScope = $isDevPanelVisible ? 'full' : 'admin';
+    }
+    ?>
+    <link rel="stylesheet" href="/public/css/style.php?scope=<?php echo $cssScope; ?>&amp;v=<?php echo $versao_global; ?>">
+    <?php if (isset($_SESSION['admin_logado']) && $_SESSION['admin_logado'] === true): ?>
+    <!-- Cropper.js só é usado por admins (recorte de fotos de produto e logo no modo edição). -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <?php endif; ?>
     <?php if ($paginaAtual === 'index.php'): ?>
     <!-- Pré-carrega o hero da homepage (LCP) com prioridade alta. URL idêntico ao background-image para ser reutilizado. -->
     <link rel="preload" as="image" fetchpriority="high" href="<?php echo htmlspecialchars(getHeroBgUrl(), ENT_QUOTES, 'UTF-8'); ?>?v=<?php echo $versao_global; ?>">
@@ -141,18 +152,6 @@ if ($resCategoriasHeader && $resCategoriasHeader->num_rows > 0) {
             'currencySymbol' => (string)brand('currency_symbol', '€'),
         ]); ?>;
     </script>
-    
-    <?php
-    $cssScope = 'public';
-    if ($isAdminLogado) {
-        $cssScope = $isDevPanelVisible ? 'full' : 'admin';
-    }
-    ?>
-    <link rel="stylesheet" href="/public/css/style.php?scope=<?php echo $cssScope; ?>&amp;v=<?php echo $versao_global; ?>">
-    <?php if (isset($_SESSION['admin_logado']) && $_SESSION['admin_logado'] === true): ?>
-    <!-- Cropper.js só é usado por admins (recorte de fotos de produto e logo no modo edição). -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
-    <?php endif; ?>
 
     <?php foreach ((array)brand('google_site_verifications', []) as $_gsvCode): ?>
     <meta name="google-site-verification" content="<?php echo htmlspecialchars((string)$_gsvCode, ENT_QUOTES, 'UTF-8'); ?>" />

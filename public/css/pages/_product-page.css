@@ -195,6 +195,7 @@
     text-align: left;
 }
 
+.pagina-produto-detalhe #modalPreco del,
 .pagina-produto-detalhe .preco-promocao del {
     margin-right: 10px;
     color: var(--cor-slate-400);
